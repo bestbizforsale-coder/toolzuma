@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Remove Duplicate Lines — Deduplicate Lists Online | Toolzuma</title>
+<meta name="description" content="Free duplicate line remover: paste a list and remove repeated lines instantly. Case-sensitive option, trim whitespace, keep first occurrence order. No upload.">
+<link rel="canonical" href="https://toolzuma.com/remove-duplicate-lines.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which copy of a duplicated line is kept?", "acceptedAnswer": {"@type": "Answer", "text": "The first occurrence, exactly as written \u2014 including its capitalisation and spacing. Later copies are removed, and the original order of the surviving lines is preserved."}}, {"@type": "Question", "name": "Are 'Apple' and 'apple' treated as duplicates?", "acceptedAnswer": {"@type": "Answer", "text": "By default, yes: matching is case-insensitive. Turn on case-sensitive matching if capitalisation makes lines genuinely different in your data, such as codes or passwords."}}, {"@type": "Question", "name": "Why did lines I thought were identical survive?", "acceptedAnswer": {"@type": "Answer", "text": "They probably differ by invisible whitespace. The trim option (on by default) handles leading and trailing spaces; a difference in the middle of a line, or a non-breaking space pasted from a web page, will still make lines distinct."}}, {"@type": "Question", "name": "How large a list can I clean?", "acceptedAnswer": {"@type": "Answer", "text": "Lists of tens of thousands of lines are handled comfortably, because the work is done locally by your browser. Nothing is uploaded or stored."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<nav class="main">
+<a href="/#text-tools">Text Tools</a>
+<a href="/#date-time-calculators">Date &amp; Time</a>
+<a href="/#math-calculators">Math</a>
+<a href="/#fitness-calculators">Fitness</a>
+<a href="/about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#text-tools">Text Tools</a> &rsaquo; Remove Duplicate Lines</p>
+<h1 class="tool-title">Remove Duplicate Lines</h1>
+<p class="lede">Paste a list or block of text and remove every repeated line, keeping the first occurrence of each. Choose whether matching is case-sensitive and whether to trim spaces before comparing.</p>
+<div class="tool-box">
+<label for="rd-in" class="note" style="margin:0 0 6px;display:block">Input — one item per line</label>
+<textarea class="ta" id="rd-in" placeholder="Paste your list here, one item per line..."></textarea>
+<div class="options">
+<label><input type="checkbox" id="rd-case"> Case-sensitive matching</label>
+<label><input type="checkbox" id="rd-trim" checked> Trim spaces before comparing</label>
+<label><input type="checkbox" id="rd-blank"> Remove blank lines</label>
+</div>
+<div class="btn-row"><button class="btn" type="button" id="rd-go">Remove duplicates</button>
+<button class="btn secondary" type="button" id="rd-clear">Clear</button></div>
+<p class="note" id="rd-stats">Paste a list to see line statistics.</p>
+<div class="field"><label for="rd-out">Result</label>
+<textarea class="ta" id="rd-out" readonly placeholder="Your deduplicated list will appear here..."></textarea></div>
+<div class="btn-row"><button class="btn" type="button" id="rd-copy">Copy result</button>
+<button class="btn secondary" type="button" id="rd-download">Download .txt</button></div>
+</div>
+<article class="content">
+<h2>What this duplicate line remover does</h2>
+<p>This tool takes a list — one item per line — and removes every line that appears more than once, keeping the first occurrence and the original order of everything that remains. When it finishes it tells you exactly what happened: how many lines went in, how many unique lines came out, and how many were removed. That report matters, because a big difference between the in and out numbers is often the first sign that a list was dirtier than you thought. The whole job runs in your browser; your list is never uploaded.</p>
+<p>Duplicates creep into lists silently. Merge two spreadsheets, combine sign-ups from two forms, paste names from an email thread into a register — and the same entry arrives twice with no visual clue, because the copies are rarely next to each other. Checking by eye works for twenty lines. For two hundred, it does not.</p>
+<h2>How matching works — and the options</h2>
+<p>Two lines are duplicates when they match exactly after the options you choose are applied. <strong>Trim spaces before comparing</strong> (on by default) ignores leading and trailing whitespace, so <em>" Apple"</em> and <em>"Apple "</em> count as the same line — the right behaviour for almost all pasted data, since stray spaces are the number-one cause of duplicates that look different but are not. <strong>Case-sensitive matching</strong> (off by default) decides whether <em>Apple</em> and <em>apple</em> are the same line: with it off, they are duplicates; with it on, both survive. <strong>Remove blank lines</strong> drops empty lines from the result entirely instead of keeping a single one.</p>
+<p>The output keeps the first occurrence of each line exactly as written — including its original capitalisation and spacing — so deduplication never silently rewrites your data. Only the later copies disappear.</p>
+<h2>A worked example</h2>
+<p><div class="example"><p><strong>Input (7 lines):</strong> Milan, Rome, Milan, Naples, rome, Turin, Rome</p><p><strong>Result with default options (5 lines):</strong> Milan, Rome, Naples, rome, Turin — wait, with case-insensitive matching <em>rome</em> duplicates <em>Rome</em>, so the true result is 4 lines: Milan, Rome, Naples, Turin, with 3 lines removed.</p></div></p>
+<p>That example shows why the case option exists. For city names, case-insensitive is correct. For a list of codes or passwords where <em>Ab1</em> and <em>aB1</em> are genuinely different, switch case-sensitive matching on before you run the tool.</p>
+<h2>When to remove duplicate lines</h2>
+<p>The classic cases: cleaning an email or customer list before importing it into a mailing tool (duplicates mean double sends and annoyed customers), merging class registers, inventories and product lists, preparing unique values for a database, deduplicating keywords before an SEO campaign, and tidying any list assembled from more than one source. A good habit is to deduplicate before you sort: run this tool first, then take the clean output to the text sorter if you also need it alphabetised. Each tool does one job, and chaining them keeps every step checkable.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>Which copy of a duplicated line is kept?</summary><p>The first occurrence, exactly as written — including its capitalisation and spacing. Later copies are removed, and the original order of the surviving lines is preserved.</p></details><details><summary>Are &#x27;Apple&#x27; and &#x27;apple&#x27; treated as duplicates?</summary><p>By default, yes: matching is case-insensitive. Turn on case-sensitive matching if capitalisation makes lines genuinely different in your data, such as codes or passwords.</p></details><details><summary>Why did lines I thought were identical survive?</summary><p>They probably differ by invisible whitespace. The trim option (on by default) handles leading and trailing spaces; a difference in the middle of a line, or a non-breaking space pasted from a web page, will still make lines distinct.</p></details><details><summary>How large a list can I clean?</summary><p>Lists of tens of thousands of lines are handled comfortably, because the work is done locally by your browser. Nothing is uploaded or stored.</p></details></section>
+</article>
+<div class="related"><h2>Related text tools</h2><ul><li><a href="/word-counter.html">Word Counter</a> — Count words, characters, sentences and reading time in any text.</li><li><a href="/line-counter.html">Line Counter</a> — Count total lines and non-empty lines in any text or list.</li><li><a href="/case-converter.html">Case Converter</a> — Convert text to UPPERCASE, lowercase, Title Case, Sentence case and more.</li><li><a href="/text-sorter.html">Text Sorter</a> — Sort lines alphabetically, in reverse, by length or randomly.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+function go(){
+  var t=el("rd-in").value;
+  var cs=el("rd-case").checked, trim=el("rd-trim").checked, noblank=el("rd-blank").checked;
+  var lines=t===""?[]:t.split(/\r\n|\r|\n/);
+  var seen={},out=[],removed=0;
+  lines.forEach(function(line){
+    var cmp=trim?line.trim():line;
+    if(noblank&&cmp===""){removed++;return;}
+    var key=cs?cmp:cmp.toLowerCase();
+    if(Object.prototype.hasOwnProperty.call(seen,key)){removed++;}
+    else{seen[key]=true;out.push(line);}
+  });
+  el("rd-out").value=out.join("\n");
+  el("rd-stats").textContent=lines.length+" lines in · "+out.length+" unique lines out · "+removed+" lines removed.";
+}
+el("rd-go").addEventListener("click",go);
+["rd-case","rd-trim","rd-blank"].forEach(function(id){el(id).addEventListener("change",go);});
+el("rd-clear").addEventListener("click",function(){el("rd-in").value="";el("rd-out").value="";el("rd-stats").textContent="Paste a list to see line statistics.";el("rd-in").focus();});
+el("rd-copy").addEventListener("click",function(){var o=el("rd-out");o.select();if(navigator.clipboard){navigator.clipboard.writeText(o.value);}else{document.execCommand("copy");}});
+el("rd-download").addEventListener("click",function(){var blob=new Blob([el("rd-out").value],{type:"text/plain"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="toolzuma-deduplicated.txt";a.click();URL.revokeObjectURL(a.href);});
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Toolzuma — Free online tools &amp; calculators. Every tool runs in your browser: your text is never uploaded.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div>
+</div></footer>
+</body>
+</html>

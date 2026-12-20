@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Frequency Counter — Count Word Repetitions | Toolzuma</title>
+<meta name="description" content="Free word frequency counter: paste text and see how many times each word appears, with percentages. Options for case, minimum length and common words.">
+<link rel="canonical" href="https://toolzuma.com/word-frequency-counter.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are stopwords, and should I hide them?", "acceptedAnswer": {"@type": "Answer", "text": "Stopwords are the small grammar words \u2014 the, and, of, to \u2014 that dominate any text's raw frequency table. Hide them when you want the content vocabulary; leave them visible when you are analysing style or grammar itself."}}, {"@type": "Question", "name": "How are words with apostrophes or hyphens treated?", "acceptedAnswer": {"@type": "Answer", "text": "They count as single words: don't is one word, and well-known is one word. Numbers count as words too when they appear as tokens."}}, {"@type": "Question", "name": "Can I use this for keyword density checks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 the Share column is exactly keyword density: a word's count as a percentage of total words. It is a useful sanity check, though modern SEO values natural coverage of a topic over hitting a target percentage."}}, {"@type": "Question", "name": "Is there a limit on text size?", "acceptedAnswer": {"@type": "Answer", "text": "No practical limit \u2014 the counting runs in your browser, and long documents such as book chapters are handled comfortably. Your text is never uploaded."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<nav class="main">
+<a href="/#text-tools">Text Tools</a>
+<a href="/#date-time-calculators">Date &amp; Time</a>
+<a href="/#math-calculators">Math</a>
+<a href="/#fitness-calculators">Fitness</a>
+<a href="/about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#text-tools">Text Tools</a> &rsaquo; Word Frequency Counter</p>
+<h1 class="tool-title">Word Frequency Counter</h1>
+<p class="lede">Paste any text and get a table of every distinct word, how many times it appears, and its share of the whole text — sorted from most to least frequent.</p>
+<div class="tool-box">
+<label for="wf-in" class="note" style="margin:0 0 6px;display:block">Your text</label>
+<textarea class="ta" id="wf-in" placeholder="Paste an article, essay, transcript or any text here..."></textarea>
+<div class="options">
+<label><input type="checkbox" id="wf-case"> Case-sensitive (The ≠ the)</label>
+<label><input type="checkbox" id="wf-stop"> Hide common words (the, and, of...)</label>
+<label>Minimum word length <input type="number" id="wf-min" value="1" min="1" max="20" style="width:60px;padding:4px 8px;border:1px solid var(--border);border-radius:6px"></label>
+</div>
+<div class="btn-row"><button class="btn" type="button" id="wf-go">Count word frequency</button>
+<button class="btn secondary" type="button" id="wf-clear">Clear</button></div>
+<p class="note" id="wf-stats">Paste text and click Count to build the frequency table.</p>
+<div id="wf-table"></div>
+</div>
+<article class="content">
+<h2>What this word frequency counter does</h2>
+<p>A word frequency counter reads a whole text and reports how many times each distinct word appears. The result is a ranked table — most frequent word first — showing the count and each word's percentage share of the total. It is the fastest way to see what a text is actually about, as opposed to what its author thinks it is about. Paste an article, an essay, a transcript, a set of reviews or a keyword list and the table builds in your browser; nothing is uploaded.</p>
+<p>Frequency is a surprisingly honest mirror. Writers discover the filler word they lean on (<em>just</em>, <em>really</em>, <em>actually</em>) repeated forty times. Marketers discover that the product name they were sure dominated a page appears twice. Teachers discover which vocabulary a text will actually teach. None of that is visible from reading the text top to bottom, because the human eye is bad at tallying — and this tool exists precisely to do the tallying.</p>
+<h2>How words are counted</h2>
+<p>A word is a run of letters and digits, which may include internal apostrophes and hyphens, so <em>don't</em> and <em>well-known</em> each count as one word. By default, counting is <strong>case-insensitive</strong>: <em>The</em> and <em>the</em> are the same word, which is almost always what you want for prose. Switch on case-sensitive mode when capitalisation carries meaning — names, acronyms, codes. The <strong>minimum length</strong> filter drops short words entirely, a quick way to skip one- and two-letter noise.</p>
+<p>The <strong>hide common words</strong> option removes a built-in list of English function words — <em>the, and, of, to, in…</em> — known in text analysis as stopwords. In almost any English text, <em>the</em> alone is 5–7% of all words, so the raw table always starts with grammar rather than content. Hiding stopwords reveals the vocabulary that actually carries the meaning, which is why the option exists and why analysts use it by default.</p>
+<h2>A worked example</h2>
+<p><div class="example"><p><strong>Text:</strong> "the cat sat on the mat. The cat was happy."</p><p><strong>Raw result:</strong> the ×3 (30%) · cat ×2 (20%) · sat, on, mat, was, happy ×1 each.</p><p><strong>With common words hidden:</strong> cat ×2 · sat, mat, happy ×1 — the content words, immediately visible.</p></div></p>
+<p>Ten words is a toy example, but the pattern scales exactly: in a 2,000-word article the same table shows you the top fifty content words at a glance, and any word you expected to see near the top but do not is a gap in the text, not a counting error.</p>
+<h2>When to count word frequency</h2>
+<p>SEO writers use frequency to check that a page genuinely covers its topic — and to catch keyword stuffing before Google does. Editors use it to hunt overused words and accidental repetitions. Language teachers and learners use it to extract the real vocabulary of a text and build study lists from it. Researchers and analysts use it on reviews, survey answers and interview transcripts to find recurring themes without reading thousands of responses. In each case the workflow is identical: count first, then read the text again with the table beside you — the second read is always more informed than the first.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>What are stopwords, and should I hide them?</summary><p>Stopwords are the small grammar words — the, and, of, to — that dominate any text's raw frequency table. Hide them when you want the content vocabulary; leave them visible when you are analysing style or grammar itself.</p></details><details><summary>How are words with apostrophes or hyphens treated?</summary><p>They count as single words: don't is one word, and well-known is one word. Numbers count as words too when they appear as tokens.</p></details><details><summary>Can I use this for keyword density checks?</summary><p>Yes — the Share column is exactly keyword density: a word's count as a percentage of total words. It is a useful sanity check, though modern SEO values natural coverage of a topic over hitting a target percentage.</p></details><details><summary>Is there a limit on text size?</summary><p>No practical limit — the counting runs in your browser, and long documents such as book chapters are handled comfortably. Your text is never uploaded.</p></details></section>
+</article>
+<div class="related"><h2>Related text tools</h2><ul><li><a href="/word-counter.html">Word Counter</a> — Count words, characters, sentences and reading time in any text.</li><li><a href="/character-counter.html">Character Counter</a> — Count characters with and without spaces, plus words and lines.</li><li><a href="/letter-counter.html">Letter Counter</a> — Count letters, vowels, consonants, digits and letter case in text.</li><li><a href="/reading-time-calculator.html">Reading Time Calculator</a> — Estimate reading and speaking time from a word count and your speed.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+var STOP={the:1,a:1,an:1,and:1,or:1,but:1,if:1,of:1,at:1,by:1,for:1,with:1,to:1,in:1,on:1,is:1,are:1,was:1,were:1,be:1,been:1,it:1,its:1,this:1,that:1,as:1,from:1,not:1,no:1,so:1,we:1,you:1,they:1,he:1,she:1,his:1,her:1,their:1,our:1,your:1,my:1,me:1,him:1,them:1,us:1,have:1,has:1,had:1,do:1,does:1,did:1,will:1,would:1,can:1,could:1,should:1,than:1,then:1,there:1,here:1,what:1,which:1,who:1,when:1,where:1,how:1,all:1,any:1,each:1,other:1,some:1,such:1,only:1,also:1,into:1,over:1,after:1,before:1,about:1,between:1,through:1,during:1,out:1,up:1,down:1,off:1,again:1,once:1,very:1,just:1};
+function go(){
+  var t=el("wf-in").value;
+  var cs=el("wf-case").checked, hideStop=el("wf-stop").checked;
+  var minLen=parseInt(el("wf-min").value,10)||1;
+  var raw=t.match(/[\p{L}\p{N}]+(?:['\u2019-][\p{L}\p{N}]+)*/gu)||[];
+  var counts={},total=0;
+  raw.forEach(function(w){
+    var key=cs?w:w.toLowerCase();
+    if(key.length<minLen)return;
+    if(hideStop&&STOP[key.toLowerCase()])return;
+    counts[key]=(counts[key]||0)+1;total++;
+  });
+  var rows=Object.keys(counts).map(function(k){return [k,counts[k]];});
+  rows.sort(function(a,b){return b[1]-a[1]||(a[0]<b[0]?-1:1);});
+  el("wf-stats").textContent=total+" words counted · "+rows.length+" distinct words shown.";
+  if(!rows.length){el("wf-table").innerHTML="";return;}
+  var h='<table class="freq"><thead><tr><th>Word</th><th>Count</th><th>Share</th></tr></thead><tbody>';
+  rows.forEach(function(r){h+="<tr><td>"+r[0].replace(/</g,"&lt;")+"</td><td>"+r[1]+"</td><td>"+(Math.round(r[1]/total*1000)/10)+"%</td></tr>";});
+  h+="</tbody></table>";
+  el("wf-table").innerHTML=h;
+}
+el("wf-go").addEventListener("click",go);
+el("wf-in").addEventListener("input",function(){if(el("wf-in").value.trim().length>0)go();});
+["wf-case","wf-stop","wf-min"].forEach(function(id){el(id).addEventListener("change",go);});
+el("wf-clear").addEventListener("click",function(){el("wf-in").value="";el("wf-table").innerHTML="";el("wf-stats").textContent="Paste text and click Count to build the frequency table.";el("wf-in").focus();});
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Toolzuma — Free online tools &amp; calculators. Every tool runs in your browser: your text is never uploaded.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paragraph Counter — Count Paragraphs Online | Toolzuma</title>
+<meta name="description" content="Free paragraph counter: count paragraphs in any text, with sentences, words and average words per paragraph. Optional single-line-break mode. Instant and private.">
+<link rel="canonical" href="https://toolzuma.com/paragraph-counter.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What separates one paragraph from the next?", "acceptedAnswer": {"@type": "Answer", "text": "By default, a blank line. If your text uses a single Enter between paragraphs, enable the single-line-break option and each non-empty line counts as a paragraph."}}, {"@type": "Question", "name": "Why is my paragraph count lower than I expected?", "acceptedAnswer": {"@type": "Answer", "text": "Your text probably uses single line breaks between paragraphs while the tool is in blank-line mode. Tick the option above the results and the count will match what you see."}}, {"@type": "Question", "name": "How long should a paragraph be?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the medium: web paragraphs often run 40\u2013100 words, academic paragraphs 100\u2013200. Consistency matters more than any single number \u2014 watch for one paragraph that dwarfs the rest."}}, {"@type": "Question", "name": "Does the tool count empty lines as paragraphs?", "acceptedAnswer": {"@type": "Answer", "text": "No. Blocks with no visible text are always ignored, in both counting modes."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<nav class="main">
+<a href="/#text-tools">Text Tools</a>
+<a href="/#date-time-calculators">Date &amp; Time</a>
+<a href="/#math-calculators">Math</a>
+<a href="/#fitness-calculators">Fitness</a>
+<a href="/about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#text-tools">Text Tools</a> &rsaquo; Paragraph Counter</p>
+<h1 class="tool-title">Paragraph Counter</h1>
+<p class="lede">Count the paragraphs in your text and see how they break down — sentences, words and average paragraph length. Switch on single-line-break mode if your text uses one Enter per paragraph instead of a blank line.</p>
+<div class="tool-box">
+<label for="pc-in" class="note" style="margin:0 0 6px;display:block">Your text</label>
+<textarea class="ta" id="pc-in" placeholder="Paste your text here. Paragraphs are separated by a blank line..."></textarea>
+<div class="options"><label><input type="checkbox" id="pc-single"> Count every line break as a new paragraph</label></div>
+<div class="stats">
+<div class="stat"><b id="pc-para">0</b><span>Paragraphs</span></div>
+<div class="stat"><b id="pc-sent">0</b><span>Sentences</span></div>
+<div class="stat"><b id="pc-words">0</b><span>Words</span></div>
+<div class="stat"><b id="pc-avg">0</b><span>Avg words / paragraph</span></div>
+<div class="stat"><b id="pc-longest">0</b><span>Longest paragraph (words)</span></div>
+</div>
+<div class="btn-row"><button class="btn secondary" id="pc-clear" type="button">Clear text</button></div>
+</div>
+<article class="content">
+<h2>What this paragraph counter does</h2>
+<p>A paragraph counter counts the blocks your text is divided into, and shows the structure around them: total sentences, total words, the average number of words per paragraph, and the longest paragraph in the piece. Paragraphing is the most visible part of a text's structure — readers feel it before they read a word — yet it is rarely measured. A wall of text with two giant paragraphs and a well-broken page with the same words are the same content with completely different readability, and this tool makes that difference visible in numbers.</p>
+<p>The counter updates live in your browser as you type, paste or restructure. Nothing is uploaded, so you can safely check unpublished drafts, client work and application essays.</p>
+<h2>How paragraphs are detected</h2>
+<p>By default, a paragraph is a block of text separated from the next block by a <strong>blank line</strong> — the convention used by most editors, content systems and plain-text formats, where you press Enter twice between paragraphs. Lines within a block that are separated by a single Enter are treated as part of the same paragraph.</p>
+<p>Not all text is written that way. Poetry, addresses, lists, chat exports and many pasted documents use a <strong>single</strong> line break between paragraphs. For that text, switch on <em>Count every line break as a new paragraph</em> and each non-empty line becomes its own paragraph. If your count looks far too low, you almost certainly have single-break text being read in blank-line mode — flipping the switch fixes it. Empty blocks are never counted in either mode.</p>
+<h2>A worked example</h2>
+<p><div class="example"><p><strong>Text:</strong> two blocks — "Good writing respects the reader's time." followed by a blank line, then "Short paragraphs help. They give the eye a place to rest, and they make dense ideas feel approachable."</p><p><strong>Result:</strong> 2 paragraphs · 3 sentences · 24 words · average 12 words per paragraph · longest paragraph 18 words.</p></div></p>
+<p>Both paragraphs are short, which suits a web page. In a printed essay the same content might sit in a single paragraph — neither is wrong, but the counter lets you check your structure against the medium you are publishing in, instead of guessing.</p>
+<h2>When to count paragraphs</h2>
+<p>Paragraph limits appear in application essays, article briefs and exam rubrics (<em>answer in no more than four paragraphs</em>), and structure checks matter even when no limit exists. Web editors routinely break paragraphs longer than about 100–150 words because screens punish dense text; book editors allow far longer blocks. Translators and content migrators use paragraph counts to verify that a converted document kept its structure — if the original has 40 paragraphs and the import has 12, something merged along the way. The longest-paragraph figure is the quickest audit: it finds the one block your readers are most likely to skip.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>What separates one paragraph from the next?</summary><p>By default, a blank line. If your text uses a single Enter between paragraphs, enable the single-line-break option and each non-empty line counts as a paragraph.</p></details><details><summary>Why is my paragraph count lower than I expected?</summary><p>Your text probably uses single line breaks between paragraphs while the tool is in blank-line mode. Tick the option above the results and the count will match what you see.</p></details><details><summary>How long should a paragraph be?</summary><p>It depends on the medium: web paragraphs often run 40–100 words, academic paragraphs 100–200. Consistency matters more than any single number — watch for one paragraph that dwarfs the rest.</p></details><details><summary>Does the tool count empty lines as paragraphs?</summary><p>No. Blocks with no visible text are always ignored, in both counting modes.</p></details></section>
+</article>
+<div class="related"><h2>Related text tools</h2><ul><li><a href="/word-counter.html">Word Counter</a> — Count words, characters, sentences and reading time in any text.</li><li><a href="/line-counter.html">Line Counter</a> — Count total lines and non-empty lines in any text or list.</li><li><a href="/sentence-counter.html">Sentence Counter</a> — Count sentences, words per sentence and average sentence length.</li><li><a href="/reading-time-calculator.html">Reading Time Calculator</a> — Estimate reading and speaking time from a word count and your speed.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+function update(){
+  var t=el("pc-in").value;
+  var single=el("pc-single").checked;
+  var blocks;
+  if(t.trim()===""){blocks=[];}
+  else if(single){blocks=t.split(/\r\n|\r|\n/).filter(function(x){return x.trim().length>0;});}
+  else{blocks=t.split(/\n\s*\n/).filter(function(x){return x.trim().length>0;});}
+  var w=t.trim().match(/\S+/g);var wc=w?w.length:0;
+  var s=t.match(/[^.!?]+[.!?]+["')\]]*|[^.!?]+$/g);
+  var sc=t.trim()===""?0:(s?s.filter(function(x){return x.trim().length>0;}).length:0);
+  var longest=0;
+  blocks.forEach(function(b){var c=(b.trim().match(/\S+/g)||[]).length;if(c>longest)longest=c;});
+  el("pc-para").textContent=blocks.length;
+  el("pc-sent").textContent=sc;
+  el("pc-words").textContent=wc;
+  el("pc-avg").textContent=blocks.length?Math.round((wc/blocks.length)*10)/10:0;
+  el("pc-longest").textContent=longest;
+}
+el("pc-in").addEventListener("input",update);
+el("pc-single").addEventListener("change",update);
+el("pc-clear").addEventListener("click",function(){el("pc-in").value="";update();el("pc-in").focus();});
+update();
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Toolzuma — Free online tools &amp; calculators. Every tool runs in your browser: your text is never uploaded.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading Time Calculator — Reading &amp; Speaking Time | Toolzuma</title>
+<meta name="description" content="Free reading time calculator: paste text or enter a word count to estimate reading time and speaking time at slow, average and fast speeds.">
+<link rel="canonical" href="https://toolzuma.com/reading-time-calculator.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the average reading speed?", "acceptedAnswer": {"@type": "Answer", "text": "About 200 words per minute for adults reading English non-fiction with comprehension. Careful study of difficult material is closer to 150 wpm; light, familiar text can be read at 250 wpm or more."}}, {"@type": "Question", "name": "How many words is a 5-minute speech?", "acceptedAnswer": {"@type": "Answer", "text": "Roughly 650 words at a clear presentation pace of 130 words per minute. For a slower, emphatic delivery at 110 wpm, plan on about 550 words."}}, {"@type": "Question", "name": "Why is speaking time longer than reading time?", "acceptedAnswer": {"@type": "Answer", "text": "Speaking aloud is physically slower than silent reading, and good delivery adds pauses, emphasis and breathing room. The calculator uses 130 wpm for normal speaking and 110 wpm for slow, deliberate delivery."}}, {"@type": "Question", "name": "Can I calculate time from a word count without pasting text?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Type the number directly into the word count box and the times update immediately \u2014 handy when your text lives in a document you cannot paste from."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<nav class="main">
+<a href="/#text-tools">Text Tools</a>
+<a href="/#date-time-calculators">Date &amp; Time</a>
+<a href="/#math-calculators">Math</a>
+<a href="/#fitness-calculators">Fitness</a>
+<a href="/about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#text-tools">Text Tools</a> &rsaquo; Reading Time Calculator</p>
+<h1 class="tool-title">Reading Time Calculator</h1>
+<p class="lede">Paste your text — or just type a word count — and get its reading time and speaking time at slow, average and fast speeds, plus the time for each section if you are planning a talk.</p>
+<div class="tool-box">
+<label for="rt-in" class="note" style="margin:0 0 6px;display:block">Your text (or leave empty and enter a word count below)</label>
+<textarea class="ta" id="rt-in" placeholder="Paste your article, script or speech here..."></textarea>
+<div class="field"><label for="rt-words">Word count (used when the box above is empty, or edit to override)</label>
+<input type="number" id="rt-words" min="0" value="0" style="width:160px"></div>
+<div class="stats">
+<div class="stat"><b id="rt-words-out">0</b><span>Words</span></div>
+<div class="stat"><b id="rt-slow">0 min</b><span>Reading · slow (150 wpm)</span></div>
+<div class="stat"><b id="rt-avg">0 min</b><span>Reading · average (200 wpm)</span></div>
+<div class="stat"><b id="rt-fast">0 min</b><span>Reading · fast (250 wpm)</span></div>
+<div class="stat"><b id="rt-speak">0 min</b><span>Speaking (130 wpm)</span></div>
+<div class="stat"><b id="rt-speakslow">0 min</b><span>Speaking slowly (110 wpm)</span></div>
+</div>
+<div class="btn-row"><button class="btn secondary" type="button" id="rt-clear">Clear</button></div>
+<p class="note">Tip: a 5-minute talk needs roughly 650 words at an average speaking pace.</p>
+</div>
+<article class="content">
+<h2>What this reading time calculator does</h2>
+<p>A reading time calculator converts a word count into the time a real person needs to get through the text. Paste an article, essay or script and this tool counts the words for you, then shows reading time at three speeds — slow, average and fast — plus speaking time at two presentation paces. If you already know the word count, type it directly into the box and skip the pasting. Everything updates live, in your browser.</p>
+<p>Time is the currency readers actually spend, which is why <em>5 min read</em> labels sit on top of so many articles: they let a reader decide whether to start now, save for later, or skip. For speakers the stakes are higher — a talk that runs eight minutes over its slot is not a small embarrassment but a scheduling problem for everyone after you. This calculator exists to remove the guesswork from both decisions.</p>
+<h2>The speeds behind the numbers</h2>
+<p>Reading speeds are measured in words per minute (wpm). Research on adult readers of English puts the average for non-fiction at roughly <strong>200 wpm</strong> for comprehension reading, with <strong>150 wpm</strong> representing careful reading of dense or technical material and <strong>250 wpm</strong> a brisk pace for light, familiar content. Skimming can exceed 400 wpm, but so little is retained that it is not a useful planning figure, so it is not offered here.</p>
+<p><strong>Speaking is slower than reading</strong> — much slower than most first-time presenters expect. Clear, deliberate presentation pace is about <strong>130 wpm</strong>; 110 wpm suits emphasis, non-native audiences and material people must absorb as they hear it. Conversational speech runs 140–160 wpm but leaves no room to breathe, pause or let a point land. The useful rule of thumb: <strong>about 130 words per minute of talk</strong>, so a 10-minute slot means a script of roughly 1,300 words — most people draft twice that and discover the problem in rehearsal.</p>
+<h2>A worked example</h2>
+<p><div class="example"><p><strong>Text:</strong> a 1,000-word article or script.</p><p><strong>Reading time:</strong> about 6 min 40 sec slowly · 5 min at average speed · 4 min fast.</p><p><strong>Speaking time:</strong> about 7 min 42 sec at 130 wpm · about 9 min 5 sec at a slow 110 wpm.</p></div></p>
+<p>Notice the gap between the two rows: the same 1,000 words that a reader finishes in five minutes takes nearly eight to present well. If your slot is five minutes, the script must come down to roughly 650 words — it is far kinder to cut text at your desk than to start talking faster in front of an audience.</p>
+<h2>When to calculate reading time</h2>
+<p>Bloggers and content teams use reading time to label articles honestly and to match length to intent — a news update should be three minutes, a definitive guide can ask for fifteen. Speakers, teachers, podcasters and video creators use speaking time to fit scripts to slots, lessons and episode formats before recording. Students use it to plan revision: 30 pages of notes at a careful 150 wpm is a known quantity, not a surprise. And anyone recording a voiceover or an audiobook audition can price and schedule the job from the word count alone. In every case, the earlier the number is known, the cheaper it is to act on.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>What is the average reading speed?</summary><p>About 200 words per minute for adults reading English non-fiction with comprehension. Careful study of difficult material is closer to 150 wpm; light, familiar text can be read at 250 wpm or more.</p></details><details><summary>How many words is a 5-minute speech?</summary><p>Roughly 650 words at a clear presentation pace of 130 words per minute. For a slower, emphatic delivery at 110 wpm, plan on about 550 words.</p></details><details><summary>Why is speaking time longer than reading time?</summary><p>Speaking aloud is physically slower than silent reading, and good delivery adds pauses, emphasis and breathing room. The calculator uses 130 wpm for normal speaking and 110 wpm for slow, deliberate delivery.</p></details><details><summary>Can I calculate time from a word count without pasting text?</summary><p>Yes. Type the number directly into the word count box and the times update immediately — handy when your text lives in a document you cannot paste from.</p></details></section>
+</article>
+<div class="related"><h2>Related text tools</h2><ul><li><a href="/word-counter.html">Word Counter</a> — Count words, characters, sentences and reading time in any text.</li><li><a href="/sentence-counter.html">Sentence Counter</a> — Count sentences, words per sentence and average sentence length.</li><li><a href="/paragraph-counter.html">Paragraph Counter</a> — Count paragraphs, sentences, words and average paragraph length.</li><li><a href="/word-frequency-counter.html">Word Frequency Counter</a> — Count how often each word appears, with percentages and totals.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+function fmt(words,wpm){
+  if(words<=0)return "0 min";
+  var mins=words/wpm;
+  if(mins<1){var s=Math.max(1,Math.round(words/wpm*60));return s+" sec";}
+  var m=Math.floor(mins),s=Math.round((mins-m)*60);
+  if(s===60){m++;s=0;}
+  return s>0?m+" min "+s+" sec":m+" min";
+}
+function update(fromWords){
+  var t=el("rt-in").value;
+  var w=(t.trim().match(/\S+/g)||[]).length;
+  if(!fromWords){el("rt-words").value=w;}
+  else{w=parseInt(el("rt-words").value,10)||0;}
+  el("rt-words-out").textContent=w;
+  el("rt-slow").textContent=fmt(w,150);
+  el("rt-avg").textContent=fmt(w,200);
+  el("rt-fast").textContent=fmt(w,250);
+  el("rt-speak").textContent=fmt(w,130);
+  el("rt-speakslow").textContent=fmt(w,110);
+}
+el("rt-in").addEventListener("input",function(){update(false);});
+el("rt-words").addEventListener("input",function(){update(true);});
+el("rt-clear").addEventListener("click",function(){el("rt-in").value="";el("rt-words").value=0;update(false);el("rt-in").focus();});
+update(false);
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Toolzuma — Free online tools &amp; calculators. Every tool runs in your browser: your text is never uploaded.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div>
+</div></footer>
+</body>
+</html>

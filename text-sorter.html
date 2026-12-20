@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Text Sorter — Sort Lines Alphabetically Online | Toolzuma</title>
+<meta name="description" content="Free text sorter: sort lines A–Z, Z–A, by length, numerically or randomly. Options for natural number sorting, case sensitivity and removing duplicates.">
+<link rel="canonical" href="https://toolzuma.com/text-sorter.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is natural sorting?", "acceptedAnswer": {"@type": "Answer", "text": "Natural sort compares numbers inside text as values rather than digit by digit, so item2 sorts before item10. It is the right choice for file names, versions and numbered labels, and it is on by default."}}, {"@type": "Question", "name": "How does numeric sorting treat lines without numbers?", "acceptedAnswer": {"@type": "Answer", "text": "It extracts the first number in each line and sorts by that value. Lines containing no number are placed at the end, ordered alphabetically among themselves."}}, {"@type": "Question", "name": "Can I sort by line length?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 choose Shortest first or Longest first. Lines of equal length are ordered alphabetically so the result is fully deterministic (except in Shuffle mode)."}}, {"@type": "Question", "name": "Is my list uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Sorting happens entirely in your browser; your text never leaves your device and is not stored."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<nav class="main">
+<a href="/#text-tools">Text Tools</a>
+<a href="/#date-time-calculators">Date &amp; Time</a>
+<a href="/#math-calculators">Math</a>
+<a href="/#fitness-calculators">Fitness</a>
+<a href="/about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#text-tools">Text Tools</a> &rsaquo; Text Sorter</p>
+<h1 class="tool-title">Text Sorter</h1>
+<p class="lede">Paste a list and sort its lines: A–Z, Z–A, by length, numerically, or shuffled at random. Natural sorting handles numbers inside text correctly, so item2 comes before item10.</p>
+<div class="tool-box">
+<label for="ts-in" class="note" style="margin:0 0 6px;display:block">Input — one item per line</label>
+<textarea class="ta" id="ts-in" placeholder="Paste your list here, one item per line..."></textarea>
+<div class="options">
+<label><input type="checkbox" id="ts-natural" checked> Natural sort (2 before 10)</label>
+<label><input type="checkbox" id="ts-case"> Case-sensitive</label>
+<label><input type="checkbox" id="ts-dupe"> Remove duplicates</label>
+<label><input type="checkbox" id="ts-blank" checked> Remove blank lines</label>
+</div>
+<div class="btn-row">
+<button class="btn" type="button" data-sort="az">Sort A–Z</button>
+<button class="btn" type="button" data-sort="za">Sort Z–A</button>
+<button class="btn" type="button" data-sort="lenasc">Shortest first</button>
+<button class="btn" type="button" data-sort="lendesc">Longest first</button>
+<button class="btn" type="button" data-sort="numasc">Numbers: low–high</button>
+<button class="btn" type="button" data-sort="numdesc">Numbers: high–low</button>
+<button class="btn" type="button" data-sort="shuffle">Shuffle</button>
+<button class="btn secondary" type="button" id="ts-clear">Clear</button>
+</div>
+<p class="note" id="ts-stats">Paste a list, then choose a sort order.</p>
+<div class="field"><label for="ts-out">Result</label>
+<textarea class="ta" id="ts-out" readonly placeholder="Your sorted list will appear here..."></textarea></div>
+<div class="btn-row"><button class="btn" type="button" id="ts-copy">Copy result</button>
+<button class="btn secondary" type="button" id="ts-download">Download .txt</button></div>
+</div>
+<article class="content">
+<h2>What this text sorter does</h2>
+<p>A text sorter puts a list in order — one item per line. This tool offers seven orders: A–Z, Z–A, shortest first, longest first, numeric low-to-high, numeric high-to-low, and a random shuffle for when you want no order at all. Options let you remove duplicates and blank lines as part of the same pass, and the result can be copied or downloaded as a text file. Everything runs in your browser, so even long, private lists are safe to sort here.</p>
+<p>Sorting sounds trivial until a list reaches a few hundred lines, at which point doing it by hand stops being slow and starts being impossible to verify. A sorted list is also a diagnostic tool: duplicates sit next to each other, gaps in a sequence become obvious, and the item you were looking for is where the alphabet says it should be.</p>
+<h2>Sorting methods, explained</h2>
+<p><strong>Alphabetical (A–Z)</strong> compares lines letter by letter. With <strong>natural sort</strong> switched on (the default), runs of digits inside a line are compared as numbers, so <em>item2</em> correctly comes before <em>item10</em> — a plain character sort would put item10 first, because it compares the <em>1</em> before the <em>2</em>. Natural sort is what you want for file names, versions, chapters and product codes. <strong>Case-sensitive</strong> sorting separates capitalised entries from lowercase ones; leaving it off treats <em>Apple</em> and <em>apple</em> as neighbours, which suits most real-world lists.</p>
+<p><strong>Length sorts</strong> order lines by character count — shortest first is handy for spotting stubs and near-empty entries, longest first for finding the entries that will break a layout. <strong>Numeric sorts</strong> extract the first number found in each line and order by its value, which handles prices, scores and quantities embedded in text; lines with no number are placed at the end, in alphabetical order among themselves. <strong>Shuffle</strong> randomises the list — the fair way to order a draw, a playlist or a revision queue.</p>
+<h2>A worked example</h2>
+<p><div class="example"><p><strong>Input:</strong> chapter10, chapter2, chapter1, chapter20</p><p><strong>Plain A–Z:</strong> chapter1, chapter10, chapter2, chapter20 (wrong — the 1 of 10 beats the 2)</p><p><strong>Natural A–Z:</strong> chapter1, chapter2, chapter10, chapter20 (right)</p></div></p>
+<p>That single example is the reason natural sort exists, and it is the default here. If your list is pure numbers with labels attached — <em>£45 print, £9 digital, £120 framed</em> — use the numeric sort instead, which reads the 45, 9 and 120 as values and orders the lines 9, 45, 120.</p>
+<h2>When to sort lines</h2>
+<p>Sorting is the finishing step for almost every list task: alphabetising a bibliography, a class register or an index; ordering SKUs, file names or version numbers; ranking scores and prices; randomising a giveaway fairly; and preparing data for import, where most systems expect or reward ordered input. A practical workflow is to clean first and sort second — remove duplicates, then sort — because sorting a dirty list just arranges the dirt neatly. The duplicate-removal option built into this tool covers simple cases; for full control over how duplicates are matched, run the list through our duplicate line remover first.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>What is natural sorting?</summary><p>Natural sort compares numbers inside text as values rather than digit by digit, so item2 sorts before item10. It is the right choice for file names, versions and numbered labels, and it is on by default.</p></details><details><summary>How does numeric sorting treat lines without numbers?</summary><p>It extracts the first number in each line and sorts by that value. Lines containing no number are placed at the end, ordered alphabetically among themselves.</p></details><details><summary>Can I sort by line length?</summary><p>Yes — choose Shortest first or Longest first. Lines of equal length are ordered alphabetically so the result is fully deterministic (except in Shuffle mode).</p></details><details><summary>Is my list uploaded anywhere?</summary><p>No. Sorting happens entirely in your browser; your text never leaves your device and is not stored.</p></details></section>
+</article>
+<div class="related"><h2>Related text tools</h2><ul><li><a href="/word-counter.html">Word Counter</a> — Count words, characters, sentences and reading time in any text.</li><li><a href="/line-counter.html">Line Counter</a> — Count total lines and non-empty lines in any text or list.</li><li><a href="/case-converter.html">Case Converter</a> — Convert text to UPPERCASE, lowercase, Title Case, Sentence case and more.</li><li><a href="/remove-duplicate-lines.html">Remove Duplicate Lines</a> — Remove duplicate lines from a list or text, keeping first occurrences.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+function sortLines(mode){
+  var t=el("ts-in").value;
+  var lines=t===""?[]:t.split(/\r\n|\r|\n/);
+  if(el("ts-blank").checked){lines=lines.filter(function(l){return l.trim().length>0;});}
+  if(el("ts-dupe").checked){var seen={},u=[];lines.forEach(function(l){var k=l.toLowerCase();if(!seen[k]){seen[k]=1;u.push(l);}});lines=u;}
+  var cs=el("ts-case").checked, nat=el("ts-natural").checked;
+  function key(s){return cs?s:s.toLowerCase();}
+  function natCmp(a,b){return key(a).localeCompare(key(b),undefined,{numeric:nat,sensitivity:cs?"variant":"base"});}
+  function numOf(s){var m=s.replace(/,/g,"").match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):null;}
+  if(mode==="az")lines.sort(natCmp);
+  else if(mode==="za")lines.sort(function(a,b){return natCmp(b,a);});
+  else if(mode==="lenasc")lines.sort(function(a,b){return a.length-b.length||natCmp(a,b);});
+  else if(mode==="lendesc")lines.sort(function(a,b){return b.length-a.length||natCmp(a,b);});
+  else if(mode==="numasc"||mode==="numdesc"){lines.sort(function(a,b){var x=numOf(a),y=numOf(b);if(x===null&&y===null)return natCmp(a,b);if(x===null)return 1;if(y===null)return -1;return mode==="numasc"?x-y:y-x;});}
+  else if(mode==="shuffle"){for(var i=lines.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=lines[i];lines[i]=lines[j];lines[j]=tmp;}}
+  el("ts-out").value=lines.join("\n");
+  el("ts-stats").textContent=lines.length+" lines in the result.";
+}
+document.querySelectorAll("[data-sort]").forEach(function(b){b.addEventListener("click",function(){sortLines(b.getAttribute("data-sort"));});});
+["ts-natural","ts-case","ts-dupe","ts-blank"].forEach(function(id){el(id).addEventListener("change",function(){});});
+el("ts-clear").addEventListener("click",function(){el("ts-in").value="";el("ts-out").value="";el("ts-stats").textContent="Paste a list, then choose a sort order.";el("ts-in").focus();});
+el("ts-copy").addEventListener("click",function(){var o=el("ts-out");o.select();if(navigator.clipboard){navigator.clipboard.writeText(o.value);}else{document.execCommand("copy");}});
+el("ts-download").addEventListener("click",function(){var blob=new Blob([el("ts-out").value],{type:"text/plain"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="toolzuma-sorted.txt";a.click();URL.revokeObjectURL(a.href);});
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Toolzuma — Free online tools &amp; calculators. Every tool runs in your browser: your text is never uploaded.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div>
+</div></footer>
+</body>
+</html>

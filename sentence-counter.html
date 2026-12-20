@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sentence Counter — Count Sentences Online | Toolzuma</title>
+<meta name="description" content="Free sentence counter: count sentences in any text and see total words, average sentence length and the longest sentence. Instant, private, in your browser.">
+<link rel="canonical" href="https://toolzuma.com/sentence-counter.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does the counter handle abbreviations like Dr. or U.S.A.?", "acceptedAnswer": {"@type": "Answer", "text": "Full stops inside abbreviations can be mistaken for sentence endings, which may raise the count slightly in abbreviation-heavy text. For ordinary prose the count is accurate; treat it as a close estimate for technical or legal text full of abbreviations."}}, {"@type": "Question", "name": "Does text without final punctuation count as a sentence?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A final fragment with visible text but no ending punctuation is counted as one sentence, which is the sensible behaviour for drafts and pasted excerpts."}}, {"@type": "Question", "name": "What is a good average sentence length?", "acceptedAnswer": {"@type": "Answer", "text": "For general audiences, an average of about 15\u201320 words per sentence with plenty of variation is a common editorial target. Much above 25, readers start to struggle; much below 10, writing can feel choppy."}}, {"@type": "Question", "name": "Is my text uploaded or stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. All counting happens in your browser; your text never leaves your device."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<nav class="main">
+<a href="/#text-tools">Text Tools</a>
+<a href="/#date-time-calculators">Date &amp; Time</a>
+<a href="/#math-calculators">Math</a>
+<a href="/#fitness-calculators">Fitness</a>
+<a href="/about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#text-tools">Text Tools</a> &rsaquo; Sentence Counter</p>
+<h1 class="tool-title">Sentence Counter</h1>
+<p class="lede">Paste your text to count its sentences — and see the average sentence length and longest sentence, two numbers that say a lot about how readable your writing is.</p>
+<div class="tool-box">
+<label for="sc-in" class="note" style="margin:0 0 6px;display:block">Your text</label>
+<textarea class="ta" id="sc-in" placeholder="Start typing or paste your text here..."></textarea>
+<div class="stats">
+<div class="stat"><b id="sc-sent">0</b><span>Sentences</span></div>
+<div class="stat"><b id="sc-words">0</b><span>Words</span></div>
+<div class="stat"><b id="sc-avg">0</b><span>Avg words / sentence</span></div>
+<div class="stat"><b id="sc-longest">0</b><span>Longest sentence (words)</span></div>
+<div class="stat"><b id="sc-chars">0</b><span>Characters</span></div>
+</div>
+<div class="btn-row"><button class="btn secondary" id="sc-clear" type="button">Clear text</button></div>
+</div>
+<article class="content">
+<h2>What this sentence counter does</h2>
+<p>A sentence counter counts the sentences in a passage and measures how they are built. Alongside the sentence total, this tool shows the overall word count, the average number of words per sentence, and the length of the longest sentence in the text. Those three extra figures are where the real value lies: sentence length is one of the strongest signals of how easy a text is to read, and it is almost impossible to judge accurately by eye in a long document. Everything is counted live, in your browser, as you type or paste.</p>
+<p>Short sentences are not automatically better — a page of five-word sentences reads like a telegram — but long averages almost always mean hard work for the reader. Most professional editors aim for an average between roughly 15 and 20 words per sentence for general audiences, with plenty of variety around that average. This tool lets you check where your draft actually sits.</p>
+<h2>How sentences are detected</h2>
+<p>A sentence is counted each time a run of text ends with terminal punctuation: a full stop, a question mark or an exclamation mark. A final fragment without punctuation — common when you paste an unfinished draft — is counted as a sentence too, as long as it contains visible text. Consecutive punctuation such as <em>...</em> or <em>?!</em> is treated as a single sentence ending, not several.</p>
+<p>One honest limitation: abbreviations and decimal numbers contain full stops that are not sentence endings. A text full of <em>Dr. Smith paid 3.50 on Jan. 5</em> can inflate the count, because no simple counter can always tell an abbreviation from an ending. For ordinary prose — essays, articles, stories, emails — the count is dependable. If your text is dense with abbreviations, treat the figure as a close estimate and scan the longest-sentence figure, which is unaffected by most abbreviation splits.</p>
+<h2>A worked example</h2>
+<p><div class="example"><p><strong>Text:</strong> "Writing clearly takes practice. Short sentences help the reader. But variety matters too, because a text where every sentence has exactly the same length quickly becomes monotonous and dull!"</p><p><strong>Result:</strong> 3 sentences · 29 words · average 9.7 words per sentence · longest sentence 20 words.</p></div></p>
+<p>The average of 9.7 hides the real story, which the longest-sentence figure reveals: two crisp sentences and one that does all the heavy lifting. That pattern — mostly short, occasionally long — is exactly what readable writing looks like in numbers.</p>
+<h2>When to count sentences</h2>
+<p>Sentence counts are required in their own right more often than people expect: exam answers and abstracts with sentence limits, social posts and captions written to a formula, language exercises, and scripts where each sentence becomes a subtitle line or a text-to-speech segment. Editors and content teams also use average sentence length as a quick quality gate before a human read-through, and legal and medical writers use the longest-sentence figure to hunt down the one sentence in a document that nobody will understand on first reading. If a draft feels heavy but you cannot see why, the numbers here usually point straight at the problem.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>How does the counter handle abbreviations like Dr. or U.S.A.?</summary><p>Full stops inside abbreviations can be mistaken for sentence endings, which may raise the count slightly in abbreviation-heavy text. For ordinary prose the count is accurate; treat it as a close estimate for technical or legal text full of abbreviations.</p></details><details><summary>Does text without final punctuation count as a sentence?</summary><p>Yes. A final fragment with visible text but no ending punctuation is counted as one sentence, which is the sensible behaviour for drafts and pasted excerpts.</p></details><details><summary>What is a good average sentence length?</summary><p>For general audiences, an average of about 15–20 words per sentence with plenty of variation is a common editorial target. Much above 25, readers start to struggle; much below 10, writing can feel choppy.</p></details><details><summary>Is my text uploaded or stored?</summary><p>No. All counting happens in your browser; your text never leaves your device.</p></details></section>
+</article>
+<div class="related"><h2>Related text tools</h2><ul><li><a href="/word-counter.html">Word Counter</a> — Count words, characters, sentences and reading time in any text.</li><li><a href="/character-counter.html">Character Counter</a> — Count characters with and without spaces, plus words and lines.</li><li><a href="/paragraph-counter.html">Paragraph Counter</a> — Count paragraphs, sentences, words and average paragraph length.</li><li><a href="/reading-time-calculator.html">Reading Time Calculator</a> — Estimate reading and speaking time from a word count and your speed.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+function sentencesOf(t){
+  var m=t.match(/[^.!?]+[.!?]+["')\]]*|[^.!?]+$/g);
+  if(!m)return [];
+  return m.filter(function(x){return x.trim().length>0;});
+}
+function update(){
+  var t=el("sc-in").value;
+  var s=sentencesOf(t);
+  var w=t.trim().match(/\S+/g);
+  var wc=w?w.length:0;
+  var longest=0;
+  s.forEach(function(x){var c=(x.trim().match(/\S+/g)||[]).length;if(c>longest)longest=c;});
+  el("sc-sent").textContent=s.length;
+  el("sc-words").textContent=wc;
+  el("sc-avg").textContent=s.length?Math.round((wc/s.length)*10)/10:0;
+  el("sc-longest").textContent=longest;
+  el("sc-chars").textContent=t.length;
+}
+el("sc-in").addEventListener("input",update);
+el("sc-clear").addEventListener("click",function(){el("sc-in").value="";update();el("sc-in").focus();});
+update();
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Toolzuma — Free online tools &amp; calculators. Every tool runs in your browser: your text is never uploaded.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div>
+</div></footer>
+</body>
+</html>

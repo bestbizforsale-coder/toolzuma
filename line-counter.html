@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Line Counter — Count Lines of Text Online | Toolzuma</title>
+<meta name="description" content="Free line counter: instantly count total lines, non-empty lines and blank lines in any text, list or code. Runs entirely in your browser.">
+<link rel="canonical" href="https://toolzuma.com/line-counter.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is my line count one more than expected?", "acceptedAnswer": {"@type": "Answer", "text": "Your text probably ends with a final line break (an Enter at the very end), which starts a new empty line. That trailing line is counted in the total and blank figures. Delete the final Enter to remove it."}}, {"@type": "Question", "name": "Does a long paragraph that wraps on screen count as several lines?", "acceptedAnswer": {"@type": "Answer", "text": "No. Visual wrapping is not a line break. A paragraph with no Enter in it is one line, however many rows it occupies on screen \u2014 this matches how files and data imports see the text."}}, {"@type": "Question", "name": "What counts as a blank line?", "acceptedAnswer": {"@type": "Answer", "text": "A line containing nothing, or only spaces and tabs. Lines with any visible character count as non-empty."}}, {"@type": "Question", "name": "Can I count lines in code or CSV data?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Paste the code or data straight in \u2014 the counter handles Windows, Mac and Unix line endings, so files from any system count correctly."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<nav class="main">
+<a href="/#text-tools">Text Tools</a>
+<a href="/#date-time-calculators">Date &amp; Time</a>
+<a href="/#math-calculators">Math</a>
+<a href="/#fitness-calculators">Fitness</a>
+<a href="/about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#text-tools">Text Tools</a> &rsaquo; Line Counter</p>
+<h1 class="tool-title">Line Counter</h1>
+<p class="lede">Paste any text, list or code and instantly see how many lines it contains — total lines, non-empty lines and blank lines, counted live as you edit.</p>
+<div class="tool-box">
+<label for="lc-in" class="note" style="margin:0 0 6px;display:block">Your text</label>
+<textarea class="ta" id="lc-in" placeholder="Paste your text, list or code here..."></textarea>
+<div class="stats">
+<div class="stat"><b id="lc-total">0</b><span>Total lines</span></div>
+<div class="stat"><b id="lc-nonempty">0</b><span>Non-empty lines</span></div>
+<div class="stat"><b id="lc-blank">0</b><span>Blank lines</span></div>
+<div class="stat"><b id="lc-words">0</b><span>Words</span></div>
+<div class="stat"><b id="lc-chars">0</b><span>Characters</span></div>
+</div>
+<div class="btn-row"><button class="btn secondary" id="lc-clear" type="button">Clear text</button></div>
+</div>
+<article class="content">
+<h2>What this line counter does</h2>
+<p>A line counter answers a deceptively simple question: how many lines are in this text? Paste in a list, a block of code, a set of names, a CSV column or a poem, and the tool reports three figures — total lines, lines that contain something, and blank lines. The distinction matters more than it first appears. A spreadsheet import, a mailing list or a data file cares about the non-empty lines, because blank lines are usually accidents. A programmer estimating the size of a file cares about the total. This tool shows all three, live, as you type or edit.</p>
+<p>Unlike a word processor, which wraps long lines visually and makes manual counting hopeless, this counter works on the actual line breaks in the text. A paragraph pasted as one long wrapped line counts as one line, because that is what it is in the data — exactly the behaviour you want when preparing lists and files for other software.</p>
+<h2>How lines are counted</h2>
+<p>A line is defined by its ending: every time the text contains a line break (the Enter key), a new line begins. The tool recognises all three line-ending conventions — the Windows style (CRLF), the classic Mac style (CR) and the Unix style (LF) — so files copied from any system count correctly. A line is <strong>blank</strong> if it contains nothing but spaces or tabs, and <strong>non-empty</strong> if it holds at least one visible character.</p>
+<p>One edge case to be aware of: if your text ends with a final Enter, most editors treat that as starting a new, empty last line, and this counter does the same — the trailing empty line is included in the total and in the blank count. If your total is exactly one more than you expected, a trailing line break is almost always the reason. Removing it brings the count in line with the number of items you can see.</p>
+<h2>A worked example</h2>
+<p><div class="example"><p><strong>Text:</strong> a shopping list of "Apples", "Bread", a blank line, then "Milk" — four rows in the box.</p><p><strong>Result:</strong> 4 total lines · 3 non-empty lines · 1 blank line.</p></div></p>
+<p>If you were about to paste that list into a system that charges per entry or expects one item per row, the non-empty figure (3) is your true item count, and the blank line is a stray entry worth deleting first. Spotting it here takes a second; spotting it after an import error costs much longer.</p>
+<h2>When to count lines</h2>
+<p>Line counts come up constantly in practical work: checking how many email addresses or usernames are in a list before importing them, verifying that a translated file kept the same line structure as the original, counting entries in a raffle or a class register, estimating lines of code, or preparing subtitles and lyrics where each line is a unit. Writers use it too — for poetry, song lyrics and scripts, where the line, not the word, is the building block. In every case the pattern is the same: you need the number before the text goes somewhere else, and counting by eye is slow and error-prone.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>Why is my line count one more than expected?</summary><p>Your text probably ends with a final line break (an Enter at the very end), which starts a new empty line. That trailing line is counted in the total and blank figures. Delete the final Enter to remove it.</p></details><details><summary>Does a long paragraph that wraps on screen count as several lines?</summary><p>No. Visual wrapping is not a line break. A paragraph with no Enter in it is one line, however many rows it occupies on screen — this matches how files and data imports see the text.</p></details><details><summary>What counts as a blank line?</summary><p>A line containing nothing, or only spaces and tabs. Lines with any visible character count as non-empty.</p></details><details><summary>Can I count lines in code or CSV data?</summary><p>Yes. Paste the code or data straight in — the counter handles Windows, Mac and Unix line endings, so files from any system count correctly.</p></details></section>
+</article>
+<div class="related"><h2>Related text tools</h2><ul><li><a href="/word-counter.html">Word Counter</a> — Count words, characters, sentences and reading time in any text.</li><li><a href="/character-counter.html">Character Counter</a> — Count characters with and without spaces, plus words and lines.</li><li><a href="/remove-duplicate-lines.html">Remove Duplicate Lines</a> — Remove duplicate lines from a list or text, keeping first occurrences.</li><li><a href="/text-sorter.html">Text Sorter</a> — Sort lines alphabetically, in reverse, by length or randomly.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+function update(){
+  var t=el("lc-in").value;
+  if(t===""){el("lc-total").textContent=0;el("lc-nonempty").textContent=0;el("lc-blank").textContent=0;el("lc-words").textContent=0;el("lc-chars").textContent=0;return;}
+  var lines=t.split(/\r\n|\r|\n/);
+  var ne=lines.filter(function(l){return l.trim().length>0;}).length;
+  el("lc-total").textContent=lines.length;
+  el("lc-nonempty").textContent=ne;
+  el("lc-blank").textContent=lines.length-ne;
+  var w=t.trim().match(/\S+/g);
+  el("lc-words").textContent=w?w.length:0;
+  el("lc-chars").textContent=t.length;
+}
+el("lc-in").addEventListener("input",update);
+el("lc-clear").addEventListener("click",function(){el("lc-in").value="";update();el("lc-in").focus();});
+update();
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Toolzuma — Free online tools &amp; calculators. Every tool runs in your browser: your text is never uploaded.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div>
+</div></footer>
+</body>
+</html>

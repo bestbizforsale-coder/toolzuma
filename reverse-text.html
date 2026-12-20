@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reverse Text Generator — Reverse Words &amp; Letters | Toolzuma</title>
+<meta name="description" content="Free reverse text tool: reverse all characters, reverse word order, reverse each line, or reverse every word in place. Instant, in your browser.">
+<link rel="canonical" href="https://toolzuma.com/reverse-text.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between reversing characters and reversing word order?", "acceptedAnswer": {"@type": "Answer", "text": "Character reversal flips every letter, so words themselves read backwards. Word-order reversal keeps each word spelled correctly but puts the last word first. For a list of items, word order (or line reversal) is usually what you want."}}, {"@type": "Question", "name": "Can reversing break emoji or accented letters?", "acceptedAnswer": {"@type": "Answer", "text": "Not here. The reversal is Unicode-aware: accented letters and emoji are treated as whole characters and come through intact."}}, {"@type": "Question", "name": "How do I undo a reversal?", "acceptedAnswer": {"@type": "Answer", "text": "Apply the same mode again to the result \u2014 reversing is its own inverse. The 'Use result as input' button moves the output back into the input box for exactly this."}}, {"@type": "Question", "name": "Is my text stored or sent to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. All reversing is done locally in your browser; nothing is uploaded."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<nav class="main">
+<a href="/#text-tools">Text Tools</a>
+<a href="/#date-time-calculators">Date &amp; Time</a>
+<a href="/#math-calculators">Math</a>
+<a href="/#fitness-calculators">Fitness</a>
+<a href="/about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#text-tools">Text Tools</a> &rsaquo; Reverse Text</p>
+<h1 class="tool-title">Reverse Text</h1>
+<p class="lede">Reverse text four ways: flip every character, reverse the order of the words, reverse each line of a list, or flip every word in place while keeping the sentence order. Pick a mode and the result appears instantly.</p>
+<div class="tool-box">
+<label for="rv-in" class="note" style="margin:0 0 6px;display:block">Your text</label>
+<textarea class="ta" id="rv-in" placeholder="Type or paste your text here..."></textarea>
+<div class="btn-row">
+<button class="btn" type="button" data-rev="chars">Reverse characters</button>
+<button class="btn" type="button" data-rev="words">Reverse word order</button>
+<button class="btn" type="button" data-rev="lines">Reverse lines</button>
+<button class="btn" type="button" data-rev="eachword">Reverse each word</button>
+<button class="btn secondary" type="button" id="rv-clear">Clear</button>
+</div>
+<div class="field"><label for="rv-out">Result</label>
+<textarea class="ta" id="rv-out" readonly placeholder="Your reversed text will appear here..."></textarea></div>
+<div class="btn-row"><button class="btn" type="button" id="rv-copy">Copy result</button>
+<button class="btn secondary" type="button" id="rv-download">Download .txt</button>
+<button class="btn secondary" type="button" id="rv-swap">Use result as input</button></div>
+</div>
+<article class="content">
+<h2>What this reverse text tool does</h2>
+<p>Reversing text sounds like one job, but it is really four different ones — and picking the wrong one produces gibberish when you wanted a tidy flip. This tool offers all four modes. <strong>Reverse characters</strong> flips the entire text end to end, punctuation and all. <strong>Reverse word order</strong> keeps every word intact but reads the sentence backwards. <strong>Reverse lines</strong> flips a list top to bottom without touching the lines themselves. <strong>Reverse each word</strong> flips the letters inside every word while the words stay in their original places. The result appears below, ready to copy or download, and everything happens in your browser.</p>
+<p>A useful property of every mode here: reversing is its own undo. Run any mode twice — the <em>Use result as input</em> button makes this a two-click job — and you get your original text back exactly.</p>
+<h2>The four modes, compared</h2>
+<p>Take the sentence <em>the quick brown fox</em>. Reverse characters gives <em>xof nworb kciuq eht</em> — a true mirror of the text, the mode used for palindromes, puzzles and backwards-text effects. Reverse word order gives <em>fox brown quick the</em> — the mode you want for flipping a sequence of items, a ranked list or the words of a title. Reverse each word gives <em>eht kciuq nworb xof</em> — every word flipped in place, a favourite for stylised social posts and for checking how a word reads backwards. Reverse lines works on multi-line text: a list reading <em>one, two, three</em> top to bottom becomes <em>three, two, one</em>.</p>
+<p>One technical detail worth knowing: character reversal here is Unicode-aware, so accented letters and emoji are treated as single characters and survive the flip intact instead of breaking into invalid symbols — a flaw in many simpler reversers.</p>
+<h2>A worked example</h2>
+<p><div class="example"><p><strong>Input:</strong> "Was it a car or a cat I saw?"</p><p><strong>Reverse characters:</strong> "?was I tac a ro rac a ti saW"</p><p><strong>Reverse word order:</strong> "saw? I cat a or car a it Was"</p></div></p>
+<p>The input is a famous near-palindrome: ignore spaces, case and the question mark and it reads the same backwards. Character mode is how you test a claimed palindrome honestly — if the flipped text matches the original letter for letter (allowing for case and spacing), it is a true palindrome.</p>
+<h2>When to reverse text</h2>
+<p>Practical uses come first: flipping a list that was exported in the wrong order (newest-first when you need oldest-first), reversing a ranking to show it from last to first, checking palindromes and wordplay, and preparing mirror text for printing on transparent materials, where the text must be flipped to read correctly from the other side. Then the playful ones: backwards messages for puzzles, games and social posts. Developers also reverse strings when testing software that handles right-to-left languages or when debugging text-processing code — a reversed string is a brutally effective test case.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>What is the difference between reversing characters and reversing word order?</summary><p>Character reversal flips every letter, so words themselves read backwards. Word-order reversal keeps each word spelled correctly but puts the last word first. For a list of items, word order (or line reversal) is usually what you want.</p></details><details><summary>Can reversing break emoji or accented letters?</summary><p>Not here. The reversal is Unicode-aware: accented letters and emoji are treated as whole characters and come through intact.</p></details><details><summary>How do I undo a reversal?</summary><p>Apply the same mode again to the result — reversing is its own inverse. The 'Use result as input' button moves the output back into the input box for exactly this.</p></details><details><summary>Is my text stored or sent to a server?</summary><p>No. All reversing is done locally in your browser; nothing is uploaded.</p></details></section>
+</article>
+<div class="related"><h2>Related text tools</h2><ul><li><a href="/word-counter.html">Word Counter</a> — Count words, characters, sentences and reading time in any text.</li><li><a href="/case-converter.html">Case Converter</a> — Convert text to UPPERCASE, lowercase, Title Case, Sentence case and more.</li><li><a href="/remove-duplicate-lines.html">Remove Duplicate Lines</a> — Remove duplicate lines from a list or text, keeping first occurrences.</li><li><a href="/text-sorter.html">Text Sorter</a> — Sort lines alphabetically, in reverse, by length or randomly.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+function rev(mode){
+  var t=el("rv-in").value;var r="";
+  if(mode==="chars"){r=Array.from(t).reverse().join("");}
+  else if(mode==="words"){r=t.split(/(\s+)/).filter(function(x){return x.trim().length>0;}).reverse().join(" ");}
+  else if(mode==="lines"){r=t.split(/\r\n|\r|\n/).reverse().join("\n");}
+  else if(mode==="eachword"){r=t.replace(/\S+/g,function(w){return Array.from(w).reverse().join("");});}
+  el("rv-out").value=r;
+}
+document.querySelectorAll("[data-rev]").forEach(function(b){b.addEventListener("click",function(){rev(b.getAttribute("data-rev"));});});
+el("rv-clear").addEventListener("click",function(){el("rv-in").value="";el("rv-out").value="";el("rv-in").focus();});
+el("rv-copy").addEventListener("click",function(){var o=el("rv-out");o.select();if(navigator.clipboard){navigator.clipboard.writeText(o.value);}else{document.execCommand("copy");}});
+el("rv-download").addEventListener("click",function(){var blob=new Blob([el("rv-out").value],{type:"text/plain"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="toolzuma-reversed.txt";a.click();URL.revokeObjectURL(a.href);});
+el("rv-swap").addEventListener("click",function(){el("rv-in").value=el("rv-out").value;el("rv-in").focus();});
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Toolzuma — Free online tools &amp; calculators. Every tool runs in your browser: your text is never uploaded.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div>
+</div></footer>
+</body>
+</html>

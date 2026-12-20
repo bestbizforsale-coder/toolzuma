@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Character Counter — Count Characters Online | Toolzuma</title>
+<meta name="description" content="Free character counter: count characters with spaces, without spaces, letters only, words, sentences and lines in any text — instantly, as you type.">
+<link rel="canonical" href="https://toolzuma.com/character-counter.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between characters with and without spaces?", "acceptedAnswer": {"@type": "Answer", "text": "The total counts every character including spaces and line breaks. The no-spaces figure removes all whitespace but keeps letters, digits and punctuation. Guidelines specify one or the other \u2014 this tool shows both so you can check the right one."}}, {"@type": "Question", "name": "Do punctuation and numbers count as characters?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in the total and no-spaces counts. Only the letters-only figure excludes them, counting alphabetic characters (including accented letters) and nothing else."}}, {"@type": "Question", "name": "How many characters fit in a text message?", "acceptedAnswer": {"@type": "Answer", "text": "A single SMS segment holds 160 characters using the standard GSM alphabet. Messages with special characters or emoji use a different encoding and fit about 70 characters per segment."}}, {"@type": "Question", "name": "Is my text stored or sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Counting happens locally in your browser; nothing is uploaded, saved or tracked."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<nav class="main">
+<a href="/#text-tools">Text Tools</a>
+<a href="/#date-time-calculators">Date &amp; Time</a>
+<a href="/#math-calculators">Math</a>
+<a href="/#fitness-calculators">Fitness</a>
+<a href="/about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#text-tools">Text Tools</a> &rsaquo; Character Counter</p>
+<h1 class="tool-title">Character Counter</h1>
+<p class="lede">Count characters with spaces, without spaces, and letters only — together with words, sentences and lines. The numbers update live as you type or paste, right in your browser.</p>
+<div class="tool-box">
+<label for="cc-in" class="note" style="margin:0 0 6px;display:block">Your text</label>
+<textarea class="ta" id="cc-in" placeholder="Start typing or paste your text here..."></textarea>
+<div class="stats">
+<div class="stat"><b id="cc-total">0</b><span>Characters</span></div>
+<div class="stat"><b id="cc-nospace">0</b><span>No spaces</span></div>
+<div class="stat"><b id="cc-letters">0</b><span>Letters only</span></div>
+<div class="stat"><b id="cc-words">0</b><span>Words</span></div>
+<div class="stat"><b id="cc-sent">0</b><span>Sentences</span></div>
+<div class="stat"><b id="cc-lines">0</b><span>Lines</span></div>
+</div>
+<div class="btn-row"><button class="btn secondary" id="cc-clear" type="button">Clear text</button></div>
+</div>
+<article class="content">
+<h2>What this character counter does</h2>
+<p>A character counter measures text in its smallest unit: individual characters. This tool reports three character figures side by side — the total count including spaces, the count with all whitespace removed, and a letters-only count that ignores digits, punctuation and spaces entirely. Each answers a different question, and confusing them is the most common reason people miss a limit by a handful of characters. All figures update live as you type, and the text never leaves your browser.</p>
+<p>Character limits are stricter than word limits because they are mechanical: a form field, an SMS segment or a search snippet is cut off at an exact number, with no editor's discretion. Knowing the precise count before you submit or publish is the difference between a message that arrives whole and one that is silently truncated.</p>
+<h2>How characters are counted</h2>
+<p>The <strong>total</strong> counts every character you can type, including spaces, punctuation and line breaks, using the same method as a standard text editor. The <strong>no-spaces</strong> figure removes spaces, tabs and line breaks but keeps punctuation and digits — this is the count many academic and publishing guidelines mean when they say <em>characters excluding spaces</em>. The <strong>letters-only</strong> figure counts alphabetic characters in any language, including accented letters such as é or ü, and ignores everything else.</p>
+<p>One subtlety worth knowing: most platforms count an emoji as more than one character unit, because of how text is encoded behind the scenes. If you are counting text that contains emoji for a strict platform limit, check the message in the platform's own composer as a final step — every other character type is counted here exactly as those platforms count it.</p>
+<h2>A worked example</h2>
+<p><div class="example"><p><strong>Text:</strong> "Hello, world!"</p><p><strong>Result:</strong> 13 characters in total · 12 with no spaces · 10 letters only.</p></div></p>
+<p>The comma and the exclamation mark explain the gap between 13 and 10: punctuation counts toward the total and toward the no-spaces figure, but not toward letters only. If a submission form said <em>maximum 12 characters</em>, this text would pass on the no-spaces count and fail on the total — which is why this tool always shows you all three numbers at once.</p>
+<h2>When character counts matter</h2>
+<p>Search engines display roughly 155–160 characters of a meta description before cutting it off, so SEO writers count characters, not words. A single SMS segment holds 160 characters, and passing that boundary doubles the cost of a message. Social platforms, app-store descriptions, product titles on marketplaces, CV personal statements and database fields all impose their own exact limits. Writers working to a <em>characters including spaces</em> brief — common in journalism and translation, where work is often priced per 1,000 characters — rely on the total figure shown first in this tool.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>What is the difference between characters with and without spaces?</summary><p>The total counts every character including spaces and line breaks. The no-spaces figure removes all whitespace but keeps letters, digits and punctuation. Guidelines specify one or the other — this tool shows both so you can check the right one.</p></details><details><summary>Do punctuation and numbers count as characters?</summary><p>Yes, in the total and no-spaces counts. Only the letters-only figure excludes them, counting alphabetic characters (including accented letters) and nothing else.</p></details><details><summary>How many characters fit in a text message?</summary><p>A single SMS segment holds 160 characters using the standard GSM alphabet. Messages with special characters or emoji use a different encoding and fit about 70 characters per segment.</p></details><details><summary>Is my text stored or sent anywhere?</summary><p>No. Counting happens locally in your browser; nothing is uploaded, saved or tracked.</p></details></section>
+</article>
+<div class="related"><h2>Related text tools</h2><ul><li><a href="/word-counter.html">Word Counter</a> — Count words, characters, sentences and reading time in any text.</li><li><a href="/line-counter.html">Line Counter</a> — Count total lines and non-empty lines in any text or list.</li><li><a href="/letter-counter.html">Letter Counter</a> — Count letters, vowels, consonants, digits and letter case in text.</li><li><a href="/word-frequency-counter.html">Word Frequency Counter</a> — Count how often each word appears, with percentages and totals.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+function update(){
+  var t=el("cc-in").value;
+  el("cc-total").textContent=t.length;
+  el("cc-nospace").textContent=t.replace(/\s/g,"").length;
+  var letters=t.match(/\p{L}/gu);
+  el("cc-letters").textContent=letters?letters.length:0;
+  var w=t.trim().match(/\S+/g);
+  el("cc-words").textContent=w?w.length:0;
+  var s=t.match(/[^.!?]+[.!?]+["')\]]*|[^.!?]+$/g);
+  el("cc-sent").textContent=t.trim()===""?0:(s?s.filter(function(x){return x.trim().length>0;}).length:0);
+  el("cc-lines").textContent=t===""?0:t.split(/\r\n|\r|\n/).length;
+}
+el("cc-in").addEventListener("input",update);
+el("cc-clear").addEventListener("click",function(){el("cc-in").value="";update();el("cc-in").focus();});
+update();
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Toolzuma — Free online tools &amp; calculators. Every tool runs in your browser: your text is never uploaded.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div>
+</div></footer>
+</body>
+</html>
