@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Days Calculator — Working Days Between Dates | Toolzuma</title>
+<meta name="description" content="Free business days calculator: count working days (Monday to Friday) between two dates, with weekend days and calendar days shown for comparison.">
+<link rel="canonical" href="https://toolzuma.com/business-days-calculator.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What counts as a business day?", "acceptedAnswer": {"@type": "Answer", "text": "Monday to Friday, excluding Saturday and Sunday. That is the near-universal convention in contracts and delivery terms. Public holidays are not excluded automatically because they vary by country and region \u2014 subtract any that fall inside your span."}}, {"@type": "Question", "name": "Why is the start date not counted by default?", "acceptedAnswer": {"@type": "Answer", "text": "Because 'within 5 business days of Monday' conventionally means the count begins on Tuesday, the first business day after the trigger day. If you need the start day included \u2014 for example, annual leave that begins on the start date \u2014 tick the option provided."}}, {"@type": "Question", "name": "How do I allow for public holidays?", "acceptedAnswer": {"@type": "Answer", "text": "Count how many public holidays (for the relevant country or region) fall on weekdays inside your span, and subtract that number from the business-days result. The page shows the calendar span clearly to make that check easy."}}, {"@type": "Question", "name": "Can I count business days backwards from a deadline?", "acceptedAnswer": {"@type": "Answer", "text": "Enter the earlier date as the start and the deadline as the end, regardless of which you know first \u2014 if the end is earlier, the calculator swaps the dates and tells you. The count is the size of the working window between them either way."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<nav class="main">
+<a href="/#text-tools">Text Tools</a>
+<a href="/#date-time-calculators">Date &amp; Time</a>
+<a href="/#math-calculators">Math</a>
+<a href="/#fitness-calculators">Fitness</a>
+<a href="/about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#date-time-calculators">Date &amp; Time Calculators</a> &rsaquo; Business Days Calculator</p>
+<h1 class="tool-title">Business Days Calculator</h1>
+<p class="lede">Count the working days between two dates — Monday to Friday, weekends excluded — with the calendar days and weekend days in the same span shown alongside.</p>
+<div class="tool-box">
+<div class="fields">
+<div class="field"><label for="bd-start">Start date</label><input type="date" id="bd-start" value="2026-01-05"></div>
+<div class="field"><label for="bd-end">End date</label><input type="date" id="bd-end" value="2026-01-16"></div>
+</div>
+<div class="options"><label><input type="checkbox" id="bd-incl"> Also count the start day (if it is a business day)</label></div>
+<div class="result" id="bd-main">—</div>
+<div class="stats">
+<div class="stat"><b id="bd-cal">0</b><span>Calendar days counted</span></div>
+<div class="stat"><b id="bd-wknd">0</b><span>Weekend days</span></div>
+<div class="stat"><b id="bd-weeks">0</b><span>Full weeks</span></div>
+</div>
+<p class="note" id="bd-note"></p>
+<p class="note">Public holidays are not deducted — they differ by country and region. Count the holidays inside your span and subtract them from the result if you need working days net of holidays.</p>
+</div>
+<article class="content">
+<h2>What this business days calculator does</h2>
+<p>A business day is a day when normal work happens — Monday to Friday, excluding weekends. Contracts, delivery terms, notice periods and service-level agreements are all written in business days, and converting them into real dates (or a span of real dates into business days) is fiddly enough that it is routinely done wrong. Enter a start and end date and this calculator counts the business days between them, showing the calendar days and weekend days in the span so you can see exactly where the non-working days went.</p>
+<p>By default the count follows the standard 'within N business days' convention: the start day itself is not counted, and the end day is. If your period should include its first day — for example, leave booked from Monday to Friday — tick the option to count the start day as well.</p>
+<h2>How business days are counted</h2>
+<p>The calculator walks the calendar from the day after the start date through the end date, one day at a time, and counts every day that falls on a Monday, Tuesday, Wednesday, Thursday or Friday. Weekend days are counted separately so the arithmetic is transparent: business days plus weekend days always equals the number of calendar days counted. Spans are handled as pure calendar dates, so leap days are included automatically and time zones cannot shift a result.</p>
+<p>One thing it deliberately does <strong>not</strong> do is deduct public holidays. Holiday calendars differ by country, by region and sometimes by industry — a day that is a holiday in Scotland may be a working day in England, and US federal holidays differ from both. No single built-in calendar would be right for everyone, so the honest approach is to count the holidays inside your span yourself and subtract them from the result.</p>
+<h2>A worked example</h2>
+<p><div class="example"><p><strong>From:</strong> Monday 5 January 2026 · <strong>To:</strong> Friday 16 January 2026</p><p><strong>Result:</strong> 9 business days · 11 calendar days counted · 2 weekend days. With the start day also counted: 10 business days.</p></div></p>
+<p>Walk it through: the counted days run from Tuesday 6 January to Friday 16 January. The first week contributes four business days (Tuesday to Friday), the weekend of 10–11 January contributes none, and the second week contributes five (Monday to Friday) — nine in total. A '10 business days' task set on that Monday morning therefore lands at the end of Friday the 16th only if the start day counts; under the standard convention it lands on Monday the 19th.</p>
+<h2>When to count business days</h2>
+<p>Delivery and payment terms are the classic case: 'delivered within 5 business days' and 'invoices payable in 10 business days' both need converting into calendar reality before anyone can plan around them. The same count serves notice periods, cooling-off windows, visa and permit processing estimates, project timelines that only advance on working days, and leave planning — where the reverse question, how much leave a trip actually costs, is answered by exactly this calculation.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>What counts as a business day?</summary><p>Monday to Friday, excluding Saturday and Sunday. That is the near-universal convention in contracts and delivery terms. Public holidays are not excluded automatically because they vary by country and region — subtract any that fall inside your span.</p></details><details><summary>Why is the start date not counted by default?</summary><p>Because 'within 5 business days of Monday' conventionally means the count begins on Tuesday, the first business day after the trigger day. If you need the start day included — for example, annual leave that begins on the start date — tick the option provided.</p></details><details><summary>How do I allow for public holidays?</summary><p>Count how many public holidays (for the relevant country or region) fall on weekdays inside your span, and subtract that number from the business-days result. The page shows the calendar span clearly to make that check easy.</p></details><details><summary>Can I count business days backwards from a deadline?</summary><p>Enter the earlier date as the start and the deadline as the end, regardless of which you know first — if the end is earlier, the calculator swaps the dates and tells you. The count is the size of the working window between them either way.</p></details></section>
+</article>
+<div class="related"><h2>Related date &amp; time calculators</h2><ul><li><a href="/age-calculator.html">Age Calculator</a> — Work out an exact age in years, months and days from a date of birth.</li><li><a href="/days-between-dates.html">Days Between Dates</a> — Count the days between two dates, with weekdays and weekends split out.</li><li><a href="/time-duration-calculator.html">Time Duration Calculator</a> — Find the time between two clock times, in hours, minutes and seconds.</li><li><a href="/week-number-calculator.html">Week Number Calculator</a> — Find the ISO week number of any date, plus its day of the year.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+function num(n){return n.toLocaleString("en-US");}
+function parseD(v){var p=v.split("-");if(p.length!==3)return null;return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));}
+function isBiz(d){var g=d.getUTCDay();return g>=1&&g<=5;}
+function update(){
+  var s=parseD(el("bd-start").value), e=parseD(el("bd-end").value);
+  if(!s||!e){el("bd-main").textContent="Please enter both dates.";return;}
+  el("bd-note").textContent="";
+  if(e<s){var t=s;s=e;e=t;el("bd-note").textContent="The end date was before the start date, so the two dates were swapped.";}
+  var total=Math.round((e-s)/86400000);
+  var biz=0;
+  for(var i=1;i<=total;i++){if(isBiz(new Date(s.getTime()+i*86400000)))biz++;}
+  if(el("bd-incl").checked&&isBiz(s))biz++;
+  var counted=total+(el("bd-incl").checked?1:0);
+  el("bd-main").innerHTML="<b>"+num(biz)+"</b> business days";
+  el("bd-cal").textContent=num(counted);
+  el("bd-wknd").textContent=num(counted-biz);
+  el("bd-weeks").textContent=num(Math.floor(counted/7));
+}
+el("bd-start").addEventListener("input",update);
+el("bd-end").addEventListener("input",update);
+el("bd-incl").addEventListener("change",update);
+update();
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Toolzuma — Free online tools &amp; calculators. Every tool runs in your browser: your text is never uploaded.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div>
+</div></footer>
+</body>
+</html>

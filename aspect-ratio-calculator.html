@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aspect Ratio Calculator — Ratio from Width &amp; Height | Toolzuma</title>
+<meta name="description" content="Free aspect ratio calculator: enter a width and height to get the simplified ratio (like 16:9), and work out the missing dimension when resizing an image or video.">
+<link rel="canonical" href="https://toolzuma.com/aspect-ratio-calculator.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What aspect ratio is 1920\u00d71080?", "acceptedAnswer": {"@type": "Answer", "text": "16:9 \u2014 divide both numbers by their greatest common divisor, 120, to get 16 and 9. It is the standard widescreen ratio for HD and 4K television, most monitors, and YouTube video. 1280\u00d7720 (720p) is also exactly 16:9."}}, {"@type": "Question", "name": "How do I resize an image without distorting it?", "acceptedAnswer": {"@type": "Answer", "text": "Keep the ratio fixed: new height = new width \u00d7 (original height \u00f7 original width). To make a 1920\u00d71080 image 800 px wide, the height must be 800 \u00d7 1080 \u00f7 1920 = 450 px. The resizer on this page does the calculation for any ratio."}}, {"@type": "Question", "name": "What ratio are phone videos and Shorts?", "acceptedAnswer": {"@type": "Answer", "text": "9:16 \u2014 the 16:9 widescreen ratio turned on its side, matching a phone held upright. In pixels that is typically 1080 \u00d7 1920. Filming or exporting vertical content at any other ratio leaves bars or forces a crop on most phones."}}, {"@type": "Question", "name": "Is aspect ratio the same as resolution?", "acceptedAnswer": {"@type": "Answer", "text": "No. Resolution is the actual pixel count (1920 \u00d7 1080); aspect ratio is the shape those pixels form (16:9). Two screens can share a ratio at very different resolutions \u2014 1280\u00d7720 and 3840\u00d72160 are both 16:9 \u2014 and the same resolution in a different shape is a different ratio entirely."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<nav class="main">
+<a href="/#text-tools">Text Tools</a>
+<a href="/#date-time-calculators">Date &amp; Time</a>
+<a href="/#math-calculators">Math</a>
+<a href="/#fitness-calculators">Fitness</a>
+<a href="/about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#creator-gaming-tools">Creator &amp; Gaming Tools</a> &rsaquo; Aspect Ratio Calculator</p>
+<h1 class="tool-title">Aspect Ratio Calculator</h1>
+<p class="lede">Enter any width and height to get the simplified aspect ratio — then use the resizer to find the missing dimension when you scale an image, video or screen without distorting it.</p>
+<div class="tool-box">
+<div class="fields">
+<div class="field"><label for="ar-w">Width</label><input type="number" id="ar-w" value="1920" step="any"></div>
+<div class="field"><label for="ar-h">Height</label><input type="number" id="ar-h" value="1080" step="any"></div>
+</div>
+<div class="result" id="ar-out">—</div>
+<div class="stats">
+<div class="stat"><b id="ar-dec">—</b><span>Width ÷ height</span></div>
+<div class="stat"><b id="ar-name">—</b><span>Common name</span></div>
+</div>
+<div class="fields">
+<div class="field"><label for="ar2-rw">Ratio width</label><input type="number" id="ar2-rw" value="16" step="any"></div>
+<div class="field"><label for="ar2-rh">Ratio height</label><input type="number" id="ar2-rh" value="9" step="any"></div>
+<div class="field"><label for="ar2-w">New width</label><input type="number" id="ar2-w" value="1280" step="any"></div>
+<div class="field"><label for="ar2-h">New height</label><input type="number" id="ar2-h" value="720" step="any"></div>
+</div>
+<div class="result" id="ar2-out">—</div>
+<p class="note">The resizer keeps the ratio fixed: give it a new width to get the matching height, or a new height to get the matching width.</p>
+</div>
+<article class="content">
+<h2>What this aspect ratio calculator does</h2>
+<p>An aspect ratio describes the shape of a rectangle — an image, a video, a screen — as a proportion: 16 units wide for every 9 units tall. This calculator finds that ratio from any width and height, reducing it to its simplest form and naming it if it is a standard one, and then answers the follow-up question that makes ratios useful: <strong>if I change one dimension, what must the other become to keep the same shape?</strong> That second calculation is what prevents stretched faces, squashed logos and letterboxed videos.</p>
+<p>The ratio is independent of size, which is its whole power. A thumbnail at 320 × 180, a laptop screen at 1920 × 1080 and a 4K television at 3840 × 2160 are all the same shape — 16:9 — so content made in that shape fits all three perfectly, and content made in any other shape fits none of them without cropping or distortion.</p>
+<h2>How aspect ratios are worked out</h2>
+<p>Finding the ratio is the same operation as simplifying a fraction: divide width and height by their <strong>greatest common divisor</strong>. For 1920 × 1080 the divisor is 120, giving 16 and 9 — the ratio 16:9. The decimal form is width divided by height (1.78 for 16:9), which is how some software expresses it. Resizing keeps the proportion fixed with the rule <code>new height = new width × (ratio height ÷ ratio width)</code>, and the mirror-image rule for finding a width from a height.</p>
+<p>One caution about near-misses: not every size that looks like a standard ratio is one. 1920 × 1080 is exactly 16:9, but 1366 × 768 — a common laptop resolution — is a hair off (about 16:8.99), and 4K 'cinema' DCI resolution, 4096 × 2160, is actually about 17:9. When a video almost fits a screen but leaves a sliver of black bar, a near-miss ratio like these is usually the reason, and this calculator will show it immediately.</p>
+<h2>Worked examples</h2>
+<p><div class="example"><p><strong>1920 × 1080</strong> → ratio <strong>16 : 9</strong> · decimal 1.78 : 1 · Widescreen</p><p><strong>Resize at 16 : 9:</strong> width 1280 → height <strong>720</strong> · height 720 → width <strong>1280</strong></p></div></p>
+<p>Those two sizes are the familiar 1080p and 720p HD standards, and the example shows why they pair up: both reduce to 16:9, so a video exported at either resolution plays full-screen on the same television with no bars and no stretching. Change one number carelessly — export at 1280 × 800, say — and the shape becomes 16:10, and every screen it plays on has to choose between cropping the picture or adding bars.</p>
+<h2>When to use an aspect ratio calculator</h2>
+<p>Video work leads: choosing export settings for YouTube (16:9), Shorts and Reels (9:16), or a cinema crop (about 2.39:1). Photography follows — print sizes are ratios (6×4 is 3:2, 7×5 is 7:5), and ordering a print in the wrong ratio means the lab crops your composition for you. Web and app design uses ratios for responsive video embeds and image placeholders; screens and projectors are sold by them; and anyone resizing an image for a social platform is solving exactly the resizer's problem, whether they call it that or not.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>What aspect ratio is 1920×1080?</summary><p>16:9 — divide both numbers by their greatest common divisor, 120, to get 16 and 9. It is the standard widescreen ratio for HD and 4K television, most monitors, and YouTube video. 1280×720 (720p) is also exactly 16:9.</p></details><details><summary>How do I resize an image without distorting it?</summary><p>Keep the ratio fixed: new height = new width × (original height ÷ original width). To make a 1920×1080 image 800 px wide, the height must be 800 × 1080 ÷ 1920 = 450 px. The resizer on this page does the calculation for any ratio.</p></details><details><summary>What ratio are phone videos and Shorts?</summary><p>9:16 — the 16:9 widescreen ratio turned on its side, matching a phone held upright. In pixels that is typically 1080 × 1920. Filming or exporting vertical content at any other ratio leaves bars or forces a crop on most phones.</p></details><details><summary>Is aspect ratio the same as resolution?</summary><p>No. Resolution is the actual pixel count (1920 × 1080); aspect ratio is the shape those pixels form (16:9). Two screens can share a ratio at very different resolutions — 1280×720 and 3840×2160 are both 16:9 — and the same resolution in a different shape is a different ratio entirely.</p></details></section>
+</article>
+<div class="related"><h2>Related creator &amp; gaming tools</h2><ul><li><a href="/fraction-calculator.html">Fraction Calculator</a> — Add, subtract, multiply and divide fractions, with simplified results.</li><li><a href="/ratio-calculator.html">Ratio Calculator</a> — Simplify ratios, see each part as a percentage, and solve for a missing value.</li><li><a href="/minecraft-circle-generator.html">Minecraft Circle Generator</a> — Generate a block-by-block circle or disc for Minecraft, any diameter.</li><li><a href="/ppi-calculator.html">PPI Calculator</a> — Calculate pixels per inch for any screen from its resolution and diagonal size.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t;}return a||1;}
+function trimNum(x){if(!isFinite(x))return "—";return String(Math.round(x*100)/100);}
+var NAMES={"16:9":"Widescreen (HD / Full HD / 4K)","4:3":"Classic TV & older monitors","3:2":"Photos & some tablets","1:1":"Square (social posts)","21:9":"Ultrawide","9:16":"Vertical video (Shorts / Reels)","16:10":"Laptop displays","5:4":"Older LCD monitors","2:1":"Modern phone screens","3:1":"Panoramic banners"};
+function update(){
+  var w=parseFloat(el("ar-w").value), h=parseFloat(el("ar-h").value);
+  if(isNaN(w)||isNaN(h)||w<=0||h<=0){el("ar-out").textContent="Enter a width and height above zero.";el("ar-dec").textContent="—";el("ar-name").textContent="—";}
+  else{
+    var wi=Math.round(w), hi=Math.round(h), g=gcd(wi,hi);
+    var key=(wi/g)+":"+(hi/g);
+    el("ar-out").innerHTML="Aspect ratio: <b>"+(wi/g)+" : "+(hi/g)+"</b>";
+    el("ar-dec").textContent=trimNum(w/h)+" : 1";
+    el("ar-name").textContent=NAMES[key]||"Custom ratio";
+  }
+  var rw=parseFloat(el("ar2-rw").value), rh=parseFloat(el("ar2-rh").value);
+  var nw=parseFloat(el("ar2-w").value), nh=parseFloat(el("ar2-h").value);
+  if(isNaN(rw)||isNaN(rh)||rw<=0||rh<=0){el("ar2-out").textContent="Enter the ratio to resize by.";return;}
+  var parts=[];
+  if(!isNaN(nw))parts.push("width "+trimNum(nw)+" → height <b>"+trimNum(nw*rh/rw)+"</b>");
+  if(!isNaN(nh))parts.push("height "+trimNum(nh)+" → width <b>"+trimNum(nh*rw/rh)+"</b>");
+  el("ar2-out").innerHTML=parts.length?("At "+trimNum(rw)+" : "+trimNum(rh)+" — "+parts.join(" · ")):"Enter a new width or height.";
+}
+["ar-w","ar-h","ar2-rw","ar2-rh","ar2-w","ar2-h"].forEach(function(id){el(id).addEventListener("input",update);});
+update();
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Toolzuma — Free online tools &amp; calculators. Every tool runs in your browser: your text is never uploaded.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div>
+</div></footer>
+</body>
+</html>

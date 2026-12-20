@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Download Time Calculator — How Long Will It Take? | Toolzuma</title>
+<meta name="description" content="Free download time calculator: enter a file size and connection speed to estimate download time, with a realistic figure that allows for real-world overhead.">
+<link rel="canonical" href="https://toolzuma.com/download-time-calculator.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my 100 Mbps connection only download at about 12 MB/s?", "acceptedAnswer": {"@type": "Answer", "text": "Because the units differ. Speeds are sold in megabits per second and files are measured in megabytes; dividing by eight converts one to the other. 100 Mbps \u00f7 8 = 12.5 MB/s at the theoretical maximum."}}, {"@type": "Question", "name": "Why is my real download slower than the ideal time?", "acceptedAnswer": {"@type": "Answer", "text": "Overhead. Protocol headers, Wi-Fi interference, other devices sharing the connection, and the speed of the server sending the file all reduce throughput. The realistic figure on this page assumes 90% efficiency, which matches most home connections."}}, {"@type": "Question", "name": "Does this calculator use 1,000 or 1,024 MB per GB?", "acceptedAnswer": {"@type": "Answer", "text": "It uses 1,000 MB per GB, the decimal convention used by internet providers and by Windows and most download managers when they display progress. The difference versus the 1,024 convention is about 7% at gigabyte scale."}}, {"@type": "Question", "name": "How do I find my actual connection speed?", "acceptedAnswer": {"@type": "Answer", "text": "Run any online speed test and enter the download figure it reports. Test at the time of day you plan to download \u2014 evening speeds on shared networks are often well below morning speeds."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<nav class="main">
+<a href="/#text-tools">Text Tools</a>
+<a href="/#date-time-calculators">Date &amp; Time</a>
+<a href="/#math-calculators">Math</a>
+<a href="/#fitness-calculators">Fitness</a>
+<a href="/about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#date-time-calculators">Date &amp; Time Calculators</a> &rsaquo; Download Time Calculator</p>
+<h1 class="tool-title">Download Time Calculator</h1>
+<p class="lede">Enter a file size and your connection speed to see how long the download should take — both the ideal time and a realistic estimate that allows for everyday overhead.</p>
+<div class="tool-box">
+<div class="fields">
+<div class="field"><label for="dl-size">File size</label><input type="number" id="dl-size" value="10" min="0" step="any"></div>
+<div class="field"><label for="dl-sizeunit">Size unit</label><select id="dl-sizeunit"><option value="0.001">KB</option><option value="1">MB</option><option value="1000" selected>GB</option><option value="1000000">TB</option></select></div>
+<div class="field"><label for="dl-speed">Connection speed</label><input type="number" id="dl-speed" value="100" min="0" step="any"></div>
+<div class="field"><label for="dl-speedunit">Speed unit</label><select id="dl-speedunit"><option value="0.001">Kbps</option><option value="1" selected>Mbps</option><option value="1000">Gbps</option></select></div>
+</div>
+<div class="result" id="dl-main">—</div>
+<div class="stats">
+<div class="stat"><b id="dl-seconds">0</b><span>Total seconds</span></div>
+<div class="stat"><b id="dl-real">—</b><span>Realistic time (90%)</span></div>
+<div class="stat"><b id="dl-mbits">0</b><span>Data (megabits)</span></div>
+</div>
+<p class="note">The realistic figure assumes your connection delivers about 90% of its headline speed, which is typical once protocol overhead, Wi-Fi and server limits are included.</p>
+</div>
+<article class="content">
+<h2>What this download time calculator does</h2>
+<p>This calculator answers the question everyone asks when a progress bar appears: how long is this actually going to take? Enter the size of the file — a game, a film, an operating-system image, a cloud backup — and the speed of your connection, and it converts both into a time: the ideal time if your connection ran at full speed throughout, and a realistic time that allows for the overheads of the real world. Both update live as you change the numbers.</p>
+<p>It is just as useful before you start as during. Checking that a 90 GB game will take two hours on your connection — before you clear space and begin — tells you whether to start it now, leave it overnight, or wait until you are somewhere with faster Wi-Fi.</p>
+<h2>The maths: bits, bytes and the divide-by-eight trap</h2>
+<p>File sizes are measured in <strong>bytes</strong> (MB, GB), while connection speeds are measured in <strong>bits</strong> per second (Mbps). One byte is eight bits, so the first step is always to multiply the file size by eight: a 10 GB file is 80,000 megabits of data. The time is then simply <code>time = (file size in megabits) ÷ (speed in Mbps)</code>, in seconds. This is why a '100 Mbps' connection downloads at most 12.5 MB per second, not 100 — the divide-by-eight trap catches almost everyone the first time.</p>
+<p>This calculator uses the decimal units your provider and your operating system advertise: 1 GB = 1,000 MB. The <strong>realistic</strong> figure then assumes you actually receive about 90% of the headline speed. Protocol overhead, Wi-Fi losses, other devices on the network and the server at the other end all take their cut; 90% is a fair planning figure, and genuinely congested connections can be slower still.</p>
+<h2>A worked example</h2>
+<p><div class="example"><p><strong>File:</strong> 10 GB · <strong>Connection:</strong> 100 Mbps</p><p><strong>Ideal time:</strong> 13 min 20 sec (800 seconds) · <strong>Realistic time:</strong> 14 min 49 sec</p></div></p>
+<p>By hand: 10 GB is 10,000 MB, which is 80,000 megabits. Dividing by 100 Mbps gives 800 seconds — 13 minutes 20 seconds. Dividing instead by an effective 90 Mbps gives about 889 seconds, the realistic 14 minutes 49 seconds. If your real download lands between the two figures, your connection is behaving normally.</p>
+<h2>When to estimate download time</h2>
+<p>Game launches are the classic case — modern titles run to 50–150 GB, and knowing the time in advance decides whether a preload is worth it. The same maths covers operating-system updates on a metered connection, films downloaded for a flight, large work files on hotel Wi-Fi, and cloud photo libraries syncing for the first time. It also exposes unrealistic expectations: if a speed test promises 1 Gbps but a download is crawling, comparing the actual time against the ideal figure here tells you whether the bottleneck is your connection or the server.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>Why does my 100 Mbps connection only download at about 12 MB/s?</summary><p>Because the units differ. Speeds are sold in megabits per second and files are measured in megabytes; dividing by eight converts one to the other. 100 Mbps ÷ 8 = 12.5 MB/s at the theoretical maximum.</p></details><details><summary>Why is my real download slower than the ideal time?</summary><p>Overhead. Protocol headers, Wi-Fi interference, other devices sharing the connection, and the speed of the server sending the file all reduce throughput. The realistic figure on this page assumes 90% efficiency, which matches most home connections.</p></details><details><summary>Does this calculator use 1,000 or 1,024 MB per GB?</summary><p>It uses 1,000 MB per GB, the decimal convention used by internet providers and by Windows and most download managers when they display progress. The difference versus the 1,024 convention is about 7% at gigabyte scale.</p></details><details><summary>How do I find my actual connection speed?</summary><p>Run any online speed test and enter the download figure it reports. Test at the time of day you plan to download — evening speeds on shared networks are often well below morning speeds.</p></details></section>
+</article>
+<div class="related"><h2>Related date &amp; time calculators</h2><ul><li><a href="/reading-time-calculator.html">Reading Time Calculator</a> — Estimate reading and speaking time from a word count and your speed.</li><li><a href="/days-between-dates.html">Days Between Dates</a> — Count the days between two dates, with weekdays and weekends split out.</li><li><a href="/upload-time-calculator.html">Upload Time Calculator</a> — Estimate how long a file will take to upload at a given connection speed.</li><li><a href="/time-duration-calculator.html">Time Duration Calculator</a> — Find the time between two clock times, in hours, minutes and seconds.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+function num(n){return n.toLocaleString("en-US");}
+function fmtDur(s){
+  s=Math.round(s);
+  if(s<=0)return "0 sec";
+  var d=Math.floor(s/86400);s-=d*86400;
+  var h=Math.floor(s/3600);s-=h*3600;
+  var m=Math.floor(s/60);var sec=s-m*60;
+  var parts=[];
+  if(d)parts.push(d+(d===1?" day":" days"));
+  if(h)parts.push(h+" h");
+  if(m)parts.push(m+" min");
+  if(sec||!parts.length)parts.push(sec+" sec");
+  return parts.join(" ");
+}
+function update(){
+  var size=parseFloat(el("dl-size").value)||0;
+  var mb=size*(parseFloat(el("dl-sizeunit").value)||0);
+  var speed=parseFloat(el("dl-speed").value)||0;
+  var mbps=speed*(parseFloat(el("dl-speedunit").value)||0);
+  var mbits=mb*8;
+  el("dl-mbits").textContent=num(Math.round(mbits));
+  if(mbps<=0||mb<=0){el("dl-main").textContent="Enter a file size and a speed above zero.";el("dl-seconds").textContent="0";el("dl-real").textContent="—";return;}
+  var secs=mbits/mbps;
+  el("dl-main").innerHTML="Download time: <b>"+fmtDur(secs)+"</b>";
+  el("dl-seconds").textContent=num(Math.round(secs));
+  el("dl-real").textContent=fmtDur(secs/0.9);
+}
+["dl-size","dl-sizeunit","dl-speed","dl-speedunit"].forEach(function(id){el(id).addEventListener("input",update);el(id).addEventListener("change",update);});
+update();
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Toolzuma — Free online tools &amp; calculators. Every tool runs in your browser: your text is never uploaded.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div>
+</div></footer>
+</body>
+</html>

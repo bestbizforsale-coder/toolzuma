@@ -77,6 +77,13 @@ footer.site{background:#10231c;color:#9db8ab;margin-top:20px}
 footer.site .wrap{padding:26px 16px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
 footer.site a{color:#cfe6da}
 footer.site .flinks{display:flex;gap:16px;flex-wrap:wrap}
+.fields{display:flex;gap:12px;flex-wrap:wrap}
+.fields .field{flex:1 1 140px;margin-top:12px}
+.fields .field input,.fields .field select{width:100%}
+.result{margin-top:14px;background:#eef6f2;border:1px solid #d7e9df;border-radius:8px;padding:12px 16px;font-size:1.05rem}
+.result b{color:var(--accent-dark)}
+canvas.mc{max-width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:#fff;image-rendering:pixelated;display:block;margin-top:14px}
+pre.gridmap{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;line-height:1.25;overflow:auto;background:#fbfcfd;border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:14px}
 @media (max-width:560px){
   .hero h1{font-size:1.55rem} h1.tool-title{font-size:1.45rem}
   article.content{padding:18px 16px} .tool-box{padding:14px}

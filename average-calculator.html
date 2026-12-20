@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Average Calculator — Mean, Median, Mode &amp; Range | Toolzuma</title>
+<meta name="description" content="Free average calculator: paste a list of numbers to get the mean (average), median, mode, sum, count, minimum, maximum and range — updated live.">
+<link rel="canonical" href="https://toolzuma.com/average-calculator.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between mean and average?", "acceptedAnswer": {"@type": "Answer", "text": "In everyday language they are the same thing: 'average' usually means the mean \u2014 the sum divided by the count. Statisticians use 'average' more loosely for any measure of centre, which is why this page also shows the median and mode."}}, {"@type": "Question", "name": "How is the median calculated with an even number of values?", "acceptedAnswer": {"@type": "Answer", "text": "Sort the list and average the two middle values. For 10, 20, 30, 40 the median is (20 + 30) \u00f7 2 = 25 \u2014 a value that need not appear in the list itself."}}, {"@type": "Question", "name": "What if two values tie for the mode?", "acceptedAnswer": {"@type": "Answer", "text": "The data is bimodal and both values are shown. If every value appears exactly once, there is no mode and the tool says so rather than picking one arbitrarily."}}, {"@type": "Question", "name": "Can I paste numbers from a spreadsheet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Copy a row or column and paste it in \u2014 values separated by tabs, spaces, commas or line breaks are all understood. Anything that is not a number is ignored and counted in a note under the results."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<nav class="main">
+<a href="/#text-tools">Text Tools</a>
+<a href="/#date-time-calculators">Date &amp; Time</a>
+<a href="/#math-calculators">Math</a>
+<a href="/#fitness-calculators">Fitness</a>
+<a href="/about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#math-calculators">Math Calculators</a> &rsaquo; Average Calculator</p>
+<h1 class="tool-title">Average Calculator</h1>
+<p class="lede">Paste or type a list of numbers — separated by commas, spaces or lines — to get the mean, median, mode, sum, count, minimum, maximum and range, all updated live.</p>
+<div class="tool-box">
+<label for="av-in" class="note" style="margin:0 0 6px;display:block">Your numbers (separated by commas, spaces or new lines)</label>
+<textarea class="ta" id="av-in" style="min-height:90px">12, 15, 20, 25, 28</textarea>
+<div class="stats">
+<div class="stat"><b id="av-mean">0</b><span>Mean (average)</span></div>
+<div class="stat"><b id="av-median">0</b><span>Median</span></div>
+<div class="stat"><b id="av-mode">—</b><span>Mode</span></div>
+<div class="stat"><b id="av-sum">0</b><span>Sum</span></div>
+<div class="stat"><b id="av-count">0</b><span>Count</span></div>
+<div class="stat"><b id="av-min">0</b><span>Minimum</span></div>
+<div class="stat"><b id="av-max">0</b><span>Maximum</span></div>
+<div class="stat"><b id="av-range">0</b><span>Range</span></div>
+</div>
+<p class="note" id="av-note"></p>
+</div>
+<article class="content">
+<h2>What this average calculator does</h2>
+<p>'Average' can mean several different numbers, and they do not always agree — so this calculator reports all of them from one list. The <strong>mean</strong> is the everyday average: everything added up and divided by how many values there are. The <strong>median</strong> is the middle value when the list is sorted. The <strong>mode</strong> is the value that appears most often. Around those it shows the working parts — sum, count, minimum, maximum and range — so you can see the shape of the data, not just a single headline figure.</p>
+<p>Paste numbers in whatever format you have them: separated by commas, spaces, semicolons or line breaks, copied from a spreadsheet column or typed by hand. Entries that are not numbers are ignored and the tool tells you how many it skipped, so a stray label in pasted data never silently corrupts the result.</p>
+<h2>Mean, median and mode — which one is &#x27;the average&#x27;?</h2>
+<p>The mean is the right summary when values are evenly spread: typical temperatures, test scores in a class of similar students, average daily steps. Its weakness is sensitivity to extremes — one very large value drags it upward, which is why average income figures mislead: a few very high earners pull the mean far above what a typical person earns. The <strong>median</strong> is immune to that, because it only cares about position, which is why house prices and incomes are usually reported as medians.</p>
+<p>The <strong>mode</strong> answers a different question — what is most common — and is the only one of the three that works for non-numeric ideas like the most common shoe size or rating. The <strong>range</strong> (maximum minus minimum) completes the picture by showing spread: two classes can share a mean of 20 while one ranges from 18 to 22 and the other from 2 to 39, and they are not the same class at all.</p>
+<h2>A worked example</h2>
+<p><div class="example"><p><strong>Numbers:</strong> 12, 15, 20, 25, 28</p><p><strong>Mean:</strong> 20 · <strong>Median:</strong> 20 · <strong>Mode:</strong> none (every value appears once) · <strong>Sum:</strong> 100 · <strong>Count:</strong> 5 · <strong>Min:</strong> 12 · <strong>Max:</strong> 28 · <strong>Range:</strong> 16</p></div></p>
+<p>This list is deliberately tidy: the sum is exactly 100, so the mean is 100 ÷ 5 = 20, and the middle value of the sorted list is also 20 — mean and median agree because the values are evenly spread. Add one extreme value, say 200, and the mean jumps to 50 while the median only moves to 22.5; that contrast is the fastest way to feel why the choice of average matters.</p>
+<h2>When to calculate an average</h2>
+<p>Grades are the everyday case — a term's scores into a mean, with the median as a sanity check after one disastrous test. Beyond school: average speed and fuel consumption, mean daily spending, typical delivery times, average ratings (where the mode of the scores is often more honest than the mean), sports statistics, and any spreadsheet column someone has asked you to 'just average'. The professional habit this tool encourages is to look at the median and the range before quoting the mean — three numbers that take seconds and prevent the most common statistical embarrassment.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>What is the difference between mean and average?</summary><p>In everyday language they are the same thing: 'average' usually means the mean — the sum divided by the count. Statisticians use 'average' more loosely for any measure of centre, which is why this page also shows the median and mode.</p></details><details><summary>How is the median calculated with an even number of values?</summary><p>Sort the list and average the two middle values. For 10, 20, 30, 40 the median is (20 + 30) ÷ 2 = 25 — a value that need not appear in the list itself.</p></details><details><summary>What if two values tie for the mode?</summary><p>The data is bimodal and both values are shown. If every value appears exactly once, there is no mode and the tool says so rather than picking one arbitrarily.</p></details><details><summary>Can I paste numbers from a spreadsheet?</summary><p>Yes. Copy a row or column and paste it in — values separated by tabs, spaces, commas or line breaks are all understood. Anything that is not a number is ignored and counted in a note under the results.</p></details></section>
+</article>
+<div class="related"><h2>Related math calculators</h2><ul><li><a href="/reading-time-calculator.html">Reading Time Calculator</a> — Estimate reading and speaking time from a word count and your speed.</li><li><a href="/percentage-calculator.html">Percentage Calculator</a> — Calculate percentages three ways: part of a number, proportion, and change.</li><li><a href="/fraction-calculator.html">Fraction Calculator</a> — Add, subtract, multiply and divide fractions, with simplified results.</li><li><a href="/ratio-calculator.html">Ratio Calculator</a> — Simplify ratios, see each part as a percentage, and solve for a missing value.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+function trimNum(x){
+  if(!isFinite(x))return "—";
+  var r=Math.round(x*100)/100;
+  return String(r);
+}
+function update(){
+  var raw=el("av-in").value;
+  var parts=raw.split(/[\s,;]+/).filter(function(x){return x.length>0;});
+  var nums=[], bad=0;
+  parts.forEach(function(x){var n=Number(x);if(isNaN(n))bad++;else nums.push(n);});
+  el("av-note").textContent=bad>0?("Ignored "+bad+" entr"+(bad===1?"y":"ies")+" that were not numbers."):"";
+  if(!nums.length){
+    ["av-mean","av-median","av-sum","av-count","av-min","av-max","av-range"].forEach(function(id){el(id).textContent="0";});
+    el("av-mode").textContent="—";return;
+  }
+  var sum=nums.reduce(function(a,b){return a+b;},0);
+  var sorted=nums.slice().sort(function(a,b){return a-b;});
+  var mid=Math.floor(sorted.length/2);
+  var median=sorted.length%2?sorted[mid]:(sorted[mid-1]+sorted[mid])/2;
+  var freq={}, best=0;
+  nums.forEach(function(n){freq[n]=(freq[n]||0)+1;if(freq[n]>best)best=freq[n];});
+  var modes=Object.keys(freq).filter(function(k){return freq[k]===best;}).map(Number).sort(function(a,b){return a-b;});
+  el("av-mean").textContent=trimNum(sum/nums.length);
+  el("av-median").textContent=trimNum(median);
+  el("av-mode").textContent=best<=1?"None":modes.map(trimNum).join(", ");
+  el("av-sum").textContent=trimNum(sum);
+  el("av-count").textContent=nums.length;
+  el("av-min").textContent=trimNum(sorted[0]);
+  el("av-max").textContent=trimNum(sorted[sorted.length-1]);
+  el("av-range").textContent=trimNum(sorted[sorted.length-1]-sorted[0]);
+}
+el("av-in").addEventListener("input",update);
+update();
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Toolzuma — Free online tools &amp; calculators. Every tool runs in your browser: your text is never uploaded.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div>
+</div></footer>
+</body>
+</html>

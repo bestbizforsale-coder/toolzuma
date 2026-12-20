@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week Number Calculator — ISO Week of Any Date | Toolzuma</title>
+<meta name="description" content="Free week number calculator: enter any date to find its ISO 8601 week number and week-year, the day of the week, the day of the year and how many weeks the year has.">
+<link rel="canonical" href="https://toolzuma.com/week-number-calculator.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the ISO week numbering system?", "acceptedAnswer": {"@type": "Answer", "text": "ISO 8601 defines weeks starting on Monday, with week 1 being the week that contains the year's first Thursday (or 4 January). Each date belongs to a week-year based on the Thursday of its week, which can differ from its calendar year near New Year."}}, {"@type": "Question", "name": "Why does this week number differ from my calendar app?", "acceptedAnswer": {"@type": "Answer", "text": "Probably a different convention. The main alternative is the US system, where weeks start on Sunday and week 1 contains 1 January. This calculator always uses ISO 8601, the European and business standard."}}, {"@type": "Question", "name": "How many weeks are there in a year?", "acceptedAnswer": {"@type": "Answer", "text": "An ISO year has 52 or 53 weeks. There are 53 when the year starts on a Thursday, or on a Wednesday in a leap year \u2014 2026 is a 53-week year. Over the long run, about one year in five or six has 53 weeks."}}, {"@type": "Question", "name": "Can dates near New Year belong to a different year?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 in week terms. A date like 30 December can be in week 1 of the next ISO week-year, and 1 January can be in week 52 or 53 of the previous one. The calculator shows the ISO week-year explicitly so there is no ambiguity."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<nav class="main">
+<a href="/#text-tools">Text Tools</a>
+<a href="/#date-time-calculators">Date &amp; Time</a>
+<a href="/#math-calculators">Math</a>
+<a href="/#fitness-calculators">Fitness</a>
+<a href="/about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#date-time-calculators">Date &amp; Time Calculators</a> &rsaquo; Week Number Calculator</p>
+<h1 class="tool-title">Week Number Calculator</h1>
+<p class="lede">Enter any date to see its ISO week number and week-year, the day of the week it falls on, its day of the year, and how many ISO weeks its year contains.</p>
+<div class="tool-box">
+<div class="fields">
+<div class="field"><label for="wn-date">Date</label><input type="date" id="wn-date" value="2026-12-20"></div>
+</div>
+<div class="result" id="wn-main">—</div>
+<div class="stats">
+<div class="stat"><b id="wn-year">—</b><span>ISO week-year</span></div>
+<div class="stat"><b id="wn-dow">—</b><span>Day of week</span></div>
+<div class="stat"><b id="wn-doy">0</b><span>Day of year</span></div>
+<div class="stat"><b id="wn-left">0</b><span>Days left in year</span></div>
+<div class="stat"><b id="wn-weeks">0</b><span>ISO weeks in year</span></div>
+</div>
+<p class="note">Week numbers follow the ISO 8601 standard used across Europe and in most business calendars: weeks start on Monday, and week 1 is the week containing the year's first Thursday.</p>
+</div>
+<article class="content">
+<h2>What this week number calculator does</h2>
+<p>Much of the business world runs on week numbers rather than dates: production schedules, delivery promises, school terms, rental periods and project plans are all quoted as 'week 34' or 'by week 51'. This calculator converts any date into its week number under the ISO 8601 standard, and shows the supporting facts alongside — the ISO week-year (which is not always the calendar year), the day of the week, the day of the year, and how many weeks the year contains in total.</p>
+<p>Week numbers are a notorious source of off-by-one errors, because there are competing conventions. This calculator uses the ISO system throughout and says so plainly, so a week number quoted from here matches the one in European calendars, most project software and the week view of major calendar apps.</p>
+<h2>How ISO week numbers work</h2>
+<p>The ISO rules are precise. <strong>Weeks start on Monday.</strong> <strong>Week 1</strong> of a year is the week that contains the year's first Thursday — equivalently, the week containing 4 January, or the first week with at least four days in the new year. Every date is then assigned to a week, and to the <strong>week-year</strong> of the Thursday of its week. That last rule is why 29–31 December can belong to week 1 of the following year, and 1–3 January can belong to the last week of the previous one.</p>
+<p>An ISO year has either <strong>52 or 53 weeks</strong>: 53 when the year starts on a Thursday, or on a Wednesday in a leap year. The calculator finds the total by looking at 28 December, which always falls in the year's final ISO week. The day-of-year figure is a plain count from 1 January, and days-left simply subtracts it from 365 (or 366 in a leap year).</p>
+<h2>A worked example</h2>
+<p><div class="example"><p><strong>Date:</strong> 20 December 2026</p><p><strong>ISO week:</strong> 51 of 2026 · <strong>Day of week:</strong> Sunday · <strong>Day of year:</strong> 354 · <strong>Days left in the year:</strong> 11 · <strong>ISO weeks in 2026:</strong> 53</p></div></p>
+<p>Check the week by its Thursday: the Thursday of that week is 17 December, and counting Thursdays from the first week of 2026 — whose Thursday is 1 January itself — lands on week 51. And 2026 earns its 53rd week because it begins on a Thursday, which pushes a full extra week into the ISO calendar.</p>
+<h2>When to look up a week number</h2>
+<p>Anyone who receives a deadline as a week number needs the conversion in the other direction too — 'delivery in week 20' only becomes a date when you know which week a date falls in. Week numbers drive manufacturing and logistics schedules, agricultural and seasonal work, school and university terms in much of Europe, holiday-let pricing, and sprint and release planning in software teams. They also settle arguments: two colleagues looking at different calendar apps with different week conventions can both be 'right' until the ISO definition is applied.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>What is the ISO week numbering system?</summary><p>ISO 8601 defines weeks starting on Monday, with week 1 being the week that contains the year's first Thursday (or 4 January). Each date belongs to a week-year based on the Thursday of its week, which can differ from its calendar year near New Year.</p></details><details><summary>Why does this week number differ from my calendar app?</summary><p>Probably a different convention. The main alternative is the US system, where weeks start on Sunday and week 1 contains 1 January. This calculator always uses ISO 8601, the European and business standard.</p></details><details><summary>How many weeks are there in a year?</summary><p>An ISO year has 52 or 53 weeks. There are 53 when the year starts on a Thursday, or on a Wednesday in a leap year — 2026 is a 53-week year. Over the long run, about one year in five or six has 53 weeks.</p></details><details><summary>Can dates near New Year belong to a different year?</summary><p>Yes — in week terms. A date like 30 December can be in week 1 of the next ISO week-year, and 1 January can be in week 52 or 53 of the previous one. The calculator shows the ISO week-year explicitly so there is no ambiguity.</p></details></section>
+</article>
+<div class="related"><h2>Related date &amp; time calculators</h2><ul><li><a href="/age-calculator.html">Age Calculator</a> — Work out an exact age in years, months and days from a date of birth.</li><li><a href="/days-between-dates.html">Days Between Dates</a> — Count the days between two dates, with weekdays and weekends split out.</li><li><a href="/time-duration-calculator.html">Time Duration Calculator</a> — Find the time between two clock times, in hours, minutes and seconds.</li><li><a href="/business-days-calculator.html">Business Days Calculator</a> — Count working days between two dates, excluding weekends.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+function parseD(v){var p=v.split("-");if(p.length!==3)return null;return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));}
+var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function isoWeek(date){
+  var d=new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate()));
+  var dayNum=d.getUTCDay()||7;
+  d.setUTCDate(d.getUTCDate()+4-dayNum);
+  var yearStart=new Date(Date.UTC(d.getUTCFullYear(),0,1));
+  var week=Math.ceil(((d-yearStart)/86400000+1)/7);
+  return [d.getUTCFullYear(),week];
+}
+function update(){
+  var d=parseD(el("wn-date").value);
+  if(!d){el("wn-main").textContent="Please enter a date.";return;}
+  var r=isoWeek(d);
+  el("wn-main").innerHTML="This date is in <b>week "+r[1]+"</b> of "+r[0];
+  el("wn-year").textContent=r[0];
+  el("wn-dow").textContent=DAYS[d.getUTCDay()];
+  var jan1=new Date(Date.UTC(d.getUTCFullYear(),0,1));
+  var doy=Math.round((d-jan1)/86400000)+1;
+  el("wn-doy").textContent=doy;
+  var leap=(d.getUTCFullYear()%4===0&&d.getUTCFullYear()%100!==0)||d.getUTCFullYear()%400===0;
+  el("wn-left").textContent=(leap?366:365)-doy;
+  var dec28=new Date(Date.UTC(r[0],11,28));
+  el("wn-weeks").textContent=isoWeek(dec28)[1];
+}
+el("wn-date").addEventListener("input",update);
+update();
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Toolzuma — Free online tools &amp; calculators. Every tool runs in your browser: your text is never uploaded.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div>
+</div></footer>
+</body>
+</html>

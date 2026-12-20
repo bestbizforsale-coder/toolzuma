@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Days Between Dates Calculator — Day Counter | Toolzuma</title>
+<meta name="description" content="Free day counter: find how many days there are between two dates, including the split into weekdays and weekend days, full weeks, and an option to include the end date.">
+<link rel="canonical" href="https://toolzuma.com/days-between-dates.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the calculator include both the start and end dates?", "acceptedAnswer": {"@type": "Answer", "text": "By default it counts the days between the dates, which excludes the start day \u2014 that is the standard 'how many days until' answer. Tick 'Include the end date' to add one more day and get the inclusive count used for stays and rentals."}}, {"@type": "Question", "name": "Why is the answer one less than I expected?", "acceptedAnswer": {"@type": "Answer", "text": "Usually the off-by-one difference between distance and inclusive counting. The distance from 1 January to 31 December in a 365-day year is 364 days, even though the period touches 365 calendar days. The include-end-date option shows the other figure."}}, {"@type": "Question", "name": "Are leap days counted?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The count walks actual calendar days, so any 29 February inside your span is included automatically."}}, {"@type": "Question", "name": "What if the end date is earlier than the start date?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator swaps the two dates and tells you it did so, giving the positive distance between them. That is the useful answer for 'how far apart are these dates' in either direction."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<nav class="main">
+<a href="/#text-tools">Text Tools</a>
+<a href="/#date-time-calculators">Date &amp; Time</a>
+<a href="/#math-calculators">Math</a>
+<a href="/#fitness-calculators">Fitness</a>
+<a href="/about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#date-time-calculators">Date &amp; Time Calculators</a> &rsaquo; Days Between Dates</p>
+<h1 class="tool-title">Days Between Dates</h1>
+<p class="lede">Pick a start date and an end date to see exactly how many days separate them — with the total broken down into full weeks, weekdays and weekend days.</p>
+<div class="tool-box">
+<div class="fields">
+<div class="field"><label for="db-start">Start date</label><input type="date" id="db-start" value="2026-01-01"></div>
+<div class="field"><label for="db-end">End date</label><input type="date" id="db-end" value="2026-12-31"></div>
+</div>
+<div class="options"><label><input type="checkbox" id="db-incl"> Include the end date (+1 day)</label></div>
+<div class="result" id="db-main">—</div>
+<div class="stats">
+<div class="stat"><b id="db-weeks">0</b><span>Full weeks</span></div>
+<div class="stat"><b id="db-weekdays">0</b><span>Weekdays</span></div>
+<div class="stat"><b id="db-weekends">0</b><span>Weekend days</span></div>
+<div class="stat"><b id="db-remain">0</b><span>Extra days</span></div>
+</div>
+<p class="note" id="db-note"></p>
+</div>
+<article class="content">
+<h2>What this day counter does</h2>
+<p>This calculator counts the exact number of days between two dates and then breaks that span down into the pieces people usually need next: full weeks, weekdays, weekend days and leftover days. It is the quickest way to answer questions like how many days are left until a deadline, how long a project actually ran, or how many days of a year remain — without counting calendar squares by hand and losing track somewhere in October.</p>
+<p>One option changes the answer by a day, so it is worth understanding: by default the count measures the <em>distance</em> between the dates, so the start day itself is not counted. Tick 'include the end date' when you want the inclusive count used for things like hotel stays, rental periods and event durations, where both the first and last day are paid for or attended.</p>
+<h2>How the counting works</h2>
+<p>The day count is the difference between the two dates in whole days, and it automatically includes any leap days inside the span — a period covering 29 February is one day longer than the same period a year earlier. Weekdays and weekend days are found by walking through the counted days one by one and noting which day of the week each falls on: Monday to Friday are weekdays, Saturday and Sunday are weekend days. Full weeks is the total divided by seven, rounded down, and 'extra days' is what remains.</p>
+<p>Because the count walks real calendar days rather than assuming 30-day months, spans that cross month boundaries, year boundaries and daylight-saving changes all come out right. The dates are handled as pure calendar dates, with no time-of-day involved, so the time zone you are in cannot shift the answer.</p>
+<h2>A worked example</h2>
+<p><div class="example"><p><strong>From:</strong> 1 January 2026 · <strong>To:</strong> 31 December 2026</p><p><strong>Result:</strong> 364 days · 52 full weeks and 0 extra days · 260 weekdays · 104 weekend days. With ‘include the end date’ ticked: 365 days.</p></div></p>
+<p>A non-leap year holds 365 days, so the distance from its first day to its last is 364 — the classic off-by-one trap this calculator exists to prevent. The weekday split is a neat check, too: 52 complete weeks contain exactly 52 of every weekday, giving 260 weekdays and 104 weekend days.</p>
+<h2>When to count days between dates</h2>
+<p>Countdowns and deadlines are the everyday uses: days until a wedding, a flight, a product launch or a visa expiry. Project managers count elapsed and remaining days; landlords and hotels price stays by inclusive day counts; gardeners count days between frost dates; and anyone tracking a habit, a pregnancy, a notice period or a warranty ends up needing the exact span eventually. The weekday split earns its keep whenever a '90-day' period turns out to contain far fewer usable working days than expected.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>Does the calculator include both the start and end dates?</summary><p>By default it counts the days between the dates, which excludes the start day — that is the standard 'how many days until' answer. Tick 'Include the end date' to add one more day and get the inclusive count used for stays and rentals.</p></details><details><summary>Why is the answer one less than I expected?</summary><p>Usually the off-by-one difference between distance and inclusive counting. The distance from 1 January to 31 December in a 365-day year is 364 days, even though the period touches 365 calendar days. The include-end-date option shows the other figure.</p></details><details><summary>Are leap days counted?</summary><p>Yes. The count walks actual calendar days, so any 29 February inside your span is included automatically.</p></details><details><summary>What if the end date is earlier than the start date?</summary><p>The calculator swaps the two dates and tells you it did so, giving the positive distance between them. That is the useful answer for 'how far apart are these dates' in either direction.</p></details></section>
+</article>
+<div class="related"><h2>Related date &amp; time calculators</h2><ul><li><a href="/age-calculator.html">Age Calculator</a> — Work out an exact age in years, months and days from a date of birth.</li><li><a href="/time-duration-calculator.html">Time Duration Calculator</a> — Find the time between two clock times, in hours, minutes and seconds.</li><li><a href="/week-number-calculator.html">Week Number Calculator</a> — Find the ISO week number of any date, plus its day of the year.</li><li><a href="/business-days-calculator.html">Business Days Calculator</a> — Count working days between two dates, excluding weekends.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+function num(n){return n.toLocaleString("en-US");}
+function parseD(v){var p=v.split("-");if(p.length!==3)return null;return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));}
+function update(){
+  var s=parseD(el("db-start").value), e=parseD(el("db-end").value);
+  if(!s||!e){el("db-main").textContent="Please enter both dates.";return;}
+  el("db-note").textContent="";
+  if(e<s){var t=s;s=e;e=t;el("db-note").textContent="The end date was before the start date, so the two dates were swapped.";}
+  var diff=Math.round((e-s)/86400000);
+  var total=diff+(el("db-incl").checked?1:0);
+  var wd=0;
+  for(var i=1;i<=total;i++){var d=new Date(s.getTime()+i*86400000);var g=d.getUTCDay();if(g>=1&&g<=5)wd++;}
+  el("db-main").innerHTML="<b>"+num(total)+"</b> days between the two dates";
+  el("db-weeks").textContent=num(Math.floor(total/7));
+  el("db-weekdays").textContent=num(wd);
+  el("db-weekends").textContent=num(total-wd);
+  el("db-remain").textContent=num(total%7);
+}
+el("db-start").addEventListener("input",update);
+el("db-end").addEventListener("input",update);
+el("db-incl").addEventListener("change",update);
+update();
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Toolzuma — Free online tools &amp; calculators. Every tool runs in your browser: your text is never uploaded.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div>
+</div></footer>
+</body>
+</html>

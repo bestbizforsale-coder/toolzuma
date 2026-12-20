@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fraction Calculator — Add, Subtract, Multiply, Divide | Toolzuma</title>
+<meta name="description" content="Free fraction calculator: add, subtract, multiply or divide two fractions and get the simplified fraction, the mixed number and the decimal value.">
+<link rel="canonical" href="https://toolzuma.com/fraction-calculator.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I add fractions with different denominators?", "acceptedAnswer": {"@type": "Answer", "text": "Give them a common denominator first: multiply each fraction's top and bottom so both bottoms match, then add the tops. 3/4 + 2/3 becomes 9/12 + 8/12 = 17/12. The calculator does this automatically."}}, {"@type": "Question", "name": "Why did dividing make the answer larger?", "acceptedAnswer": {"@type": "Answer", "text": "Dividing by a fraction means asking how many of those fractions fit into the first number. Dividing by 2/3 asks how many two-third portions there are \u2014 there are one and a half times as many as the original amount, so the result grows."}}, {"@type": "Question", "name": "What is an improper fraction?", "acceptedAnswer": {"@type": "Answer", "text": "A fraction whose numerator is larger than its denominator, like 17/12 \u2014 a value greater than one. It is a perfectly good answer; the mixed number (1 5/12) is simply the same value written with its whole part separated."}}, {"@type": "Question", "name": "Can I enter negative fractions or whole numbers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Negative values work in either box, with the sign normalised onto the numerator in the result. For a whole number, enter it as the numerator with a denominator of 1. A denominator of zero is rejected, since it has no meaning."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<nav class="main">
+<a href="/#text-tools">Text Tools</a>
+<a href="/#date-time-calculators">Date &amp; Time</a>
+<a href="/#math-calculators">Math</a>
+<a href="/#fitness-calculators">Fitness</a>
+<a href="/about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#math-calculators">Math Calculators</a> &rsaquo; Fraction Calculator</p>
+<h1 class="tool-title">Fraction Calculator</h1>
+<p class="lede">Add, subtract, multiply or divide two fractions and see the answer three ways: the simplified fraction, the mixed number, and the decimal.</p>
+<div class="tool-box">
+<div class="fields">
+<div class="field"><label for="fr-n1">First numerator</label><input type="number" id="fr-n1" value="3" step="any"></div>
+<div class="field"><label for="fr-d1">First denominator</label><input type="number" id="fr-d1" value="4" step="any"></div>
+<div class="field"><label for="fr-op">Operation</label><select id="fr-op"><option value="+" selected>Add (+)</option><option value="-">Subtract (−)</option><option value="*">Multiply (×)</option><option value="/">Divide (÷)</option></select></div>
+<div class="field"><label for="fr-n2">Second numerator</label><input type="number" id="fr-n2" value="2" step="any"></div>
+<div class="field"><label for="fr-d2">Second denominator</label><input type="number" id="fr-d2" value="3" step="any"></div>
+</div>
+<div class="result" id="fr-main">—</div>
+<div class="stats">
+<div class="stat"><b id="fr-mixed">—</b><span>Mixed number</span></div>
+<div class="stat"><b id="fr-dec">—</b><span>Decimal</span></div>
+</div>
+<p class="note" id="fr-note"></p>
+</div>
+<article class="content">
+<h2>What this fraction calculator does</h2>
+<p>Fractions resist mental arithmetic because every operation follows different rules — adding needs a common denominator, multiplying does not, and dividing means flipping the second fraction over. This calculator handles all four operations on two fractions and presents the answer in the three forms people actually need: the <strong>simplified fraction</strong>, the <strong>mixed number</strong> (a whole part plus a fraction, the form recipes and measurements use), and the <strong>decimal</strong>, for checking against a calculator or a tape measure.</p>
+<p>Results are always reduced to their lowest terms automatically, and signs are normalised — a negative result carries its minus on the numerator, never buried in the denominator. Improper fractions (where the top is larger than the bottom) are fine as inputs and as answers; the mixed-number figure translates them.</p>
+<h2>How fraction arithmetic works</h2>
+<p>To <strong>add or subtract</strong>, both fractions must share a denominator: multiply each top and bottom so both denominators become the same, then add or subtract the tops only. Three quarters plus two thirds becomes 9/12 + 8/12 = 17/12. To <strong>multiply</strong>, multiply tops together and bottoms together — no common denominator needed. To <strong>divide</strong>, flip the second fraction (its reciprocal) and multiply: dividing by 2/3 is multiplying by 3/2, which is why division so often makes the answer bigger.</p>
+<p><strong>Simplifying</strong> divides top and bottom by their greatest common divisor — the largest number that divides both. 18/24 divides by 6 to give 3/4. A <strong>mixed number</strong> splits an improper fraction: 17/12 is 1 whole (12/12) with 5/12 left over, written 1 5/12. The decimal is the fraction evaluated: 17 ÷ 12 = 1.4167 to four decimal places.</p>
+<h2>A worked example</h2>
+<p><div class="example"><p><strong>Calculation:</strong> 3/4 + 2/3</p><p><strong>Result:</strong> 17/12 · <strong>Mixed number:</strong> 1 5/12 · <strong>Decimal:</strong> 1.4167</p></div></p>
+<p>By hand: the common denominator of 4 and 3 is 12. Three quarters is 9/12 and two thirds is 8/12, so the sum is 17/12. Nothing divides into both 17 and 12, so the fraction is already in its lowest terms — and since 17 is larger than 12, the answer is more than one whole, which the mixed number 1 5/12 makes obvious at a glance.</p>
+<h2>When to use a fraction calculator</h2>
+<p>Cooking is the famous case — halving a recipe written in cups and thirds, or doubling one written in quarters — followed closely by the workshop: measurements in inches live in halves, eighths and sixteenths, and adding 3/4 to 5/16 in your head is nobody's idea of fun. Homework checking, music (note values are fractions of a bar), sewing patterns, and medication or material splits all run on the same arithmetic. The mixed number is usually the form you want at the end; the decimal is the form to check it with.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>How do I add fractions with different denominators?</summary><p>Give them a common denominator first: multiply each fraction's top and bottom so both bottoms match, then add the tops. 3/4 + 2/3 becomes 9/12 + 8/12 = 17/12. The calculator does this automatically.</p></details><details><summary>Why did dividing make the answer larger?</summary><p>Dividing by a fraction means asking how many of those fractions fit into the first number. Dividing by 2/3 asks how many two-third portions there are — there are one and a half times as many as the original amount, so the result grows.</p></details><details><summary>What is an improper fraction?</summary><p>A fraction whose numerator is larger than its denominator, like 17/12 — a value greater than one. It is a perfectly good answer; the mixed number (1 5/12) is simply the same value written with its whole part separated.</p></details><details><summary>Can I enter negative fractions or whole numbers?</summary><p>Yes. Negative values work in either box, with the sign normalised onto the numerator in the result. For a whole number, enter it as the numerator with a denominator of 1. A denominator of zero is rejected, since it has no meaning.</p></details></section>
+</article>
+<div class="related"><h2>Related math calculators</h2><ul><li><a href="/percentage-calculator.html">Percentage Calculator</a> — Calculate percentages three ways: part of a number, proportion, and change.</li><li><a href="/average-calculator.html">Average Calculator</a> — Get the mean, median, mode, sum, count and range of a list of numbers.</li><li><a href="/ratio-calculator.html">Ratio Calculator</a> — Simplify ratios, see each part as a percentage, and solve for a missing value.</li><li><a href="/aspect-ratio-calculator.html">Aspect Ratio Calculator</a> — Find the aspect ratio of any resolution or size, and resize without distortion.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t;}return a||1;}
+function update(){
+  var n1=parseFloat(el("fr-n1").value), d1=parseFloat(el("fr-d1").value);
+  var n2=parseFloat(el("fr-n2").value), d2=parseFloat(el("fr-d2").value);
+  var op=el("fr-op").value;
+  el("fr-note").textContent="";
+  if([n1,d1,n2,d2].some(isNaN)){el("fr-main").textContent="Enter all four numbers.";return;}
+  if(d1===0||d2===0){el("fr-main").textContent="A denominator cannot be zero.";el("fr-mixed").textContent="—";el("fr-dec").textContent="—";return;}
+  if(op==="/"&&n2===0){el("fr-main").textContent="Cannot divide by a fraction with a zero numerator (that is dividing by zero).";el("fr-mixed").textContent="—";el("fr-dec").textContent="—";return;}
+  var n,d;
+  if(op==="+"){n=n1*d2+n2*d1;d=d1*d2;}
+  else if(op==="-"){n=n1*d2-n2*d1;d=d1*d2;}
+  else if(op==="*"){n=n1*n2;d=d1*d2;}
+  else{n=n1*d2;d=d1*n2;}
+  if(d<0){d=-d;n=-n;}
+  var g=gcd(n,d);n=n/g;d=d/g;
+  el("fr-main").innerHTML="Result: <b>"+(d===1?String(n):n+"/"+d)+"</b>";
+  var dec=Math.round((n/d)*10000)/10000;
+  el("fr-dec").textContent=String(dec);
+  if(d===1||n===0){el("fr-mixed").textContent=String(n);}
+  else if(Math.abs(n)>d){var w=Math.trunc(n/d);var r=Math.abs(n-w*d);el("fr-mixed").textContent=w+" "+r+"/"+d;}
+  else{el("fr-mixed").textContent=n+"/"+d;}
+}
+["fr-n1","fr-d1","fr-n2","fr-d2","fr-op"].forEach(function(id){el(id).addEventListener("input",update);el(id).addEventListener("change",update);});
+update();
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Toolzuma — Free online tools &amp; calculators. Every tool runs in your browser: your text is never uploaded.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div>
+</div></footer>
+</body>
+</html>

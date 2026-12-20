@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calorie Deficit Calculator — Calories for Weight Loss | Toolzuma</title>
+<meta name="description" content="Free calorie deficit calculator: estimate your maintenance calories (TDEE) with the Mifflin-St Jeor formula, set a daily deficit, and see target calories and expected weekly loss.">
+<link rel="canonical" href="https://toolzuma.com/calorie-deficit-calculator.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How big should my calorie deficit be?", "acceptedAnswer": {"@type": "Answer", "text": "For most people, 250\u2013500 kcal per day is the sustainable range, implying roughly 0.25\u20130.45 kg of loss per week. Larger deficits work faster on paper but increase hunger, muscle loss and the chance of giving up \u2014 and targets below 1,200 kcal (women) or 1,500 kcal (men) should only be used under medical supervision."}}, {"@type": "Question", "name": "How accurate is the maintenance figure?", "acceptedAnswer": {"@type": "Answer", "text": "Mifflin-St Jeor is typically within about 10% for most people, but it is still an estimate \u2014 individual metabolism, medication, and how honestly the activity level is chosen all move the real number. Use the target for two to three weeks, watch the trend, and adjust by 100\u2013200 kcal if the trend disagrees."}}, {"@type": "Question", "name": "Why has my weight loss stalled even in a deficit?", "acceptedAnswer": {"@type": "Answer", "text": "Usually one of three reasons: water retention masking fat loss (common in the first weeks and after hard training), the deficit quietly shrinking as portions creep, or maintenance calories having fallen with your new, lower weight. Recalculate at your current weight before cutting further."}}, {"@type": "Question", "name": "Is this calculator medical advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It applies standard published formulas to the numbers you enter and provides general information. It does not diagnose anything and is not a substitute for a clinician or dietitian, especially if you are pregnant, under 18, or managing a medical condition."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<nav class="main">
+<a href="/#text-tools">Text Tools</a>
+<a href="/#date-time-calculators">Date &amp; Time</a>
+<a href="/#math-calculators">Math</a>
+<a href="/#fitness-calculators">Fitness</a>
+<a href="/about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#fitness-calculators">Fitness Calculators</a> &rsaquo; Calorie Deficit Calculator</p>
+<h1 class="tool-title">Calorie Deficit Calculator</h1>
+<p class="lede">Estimate your maintenance calories from your age, sex, size and activity level, then apply a daily deficit to see your target intake and the weekly weight loss that deficit implies.</p>
+<div class="tool-box">
+<div class="fields">
+<div class="field"><label for="cd-sex">Sex</label><select id="cd-sex"><option value="female" selected>Female</option><option value="male">Male</option></select></div>
+<div class="field"><label for="cd-age">Age (years)</label><input type="number" id="cd-age" value="30" min="10" max="100"></div>
+<div class="field"><label for="cd-unit">Units</label><select id="cd-unit"><option value="metric" selected>Metric (kg, cm)</option><option value="imperial">Imperial (lb, in)</option></select></div>
+<div class="field"><label id="cd-wlabel" for="cd-weight">Weight (kg)</label><input type="number" id="cd-weight" value="70" step="any"></div>
+<div class="field"><label id="cd-hlabel" for="cd-height">Height (cm)</label><input type="number" id="cd-height" value="165" step="any"></div>
+<div class="field"><label for="cd-activity">Activity level</label><select id="cd-activity"><option value="1.2">Sedentary (desk job, little exercise)</option><option value="1.375">Light (exercise 1–3 days/week)</option><option value="1.55" selected>Moderate (exercise 3–5 days/week)</option><option value="1.725">Active (exercise 6–7 days/week)</option><option value="1.9">Very active (physical job or twice-daily training)</option></select></div>
+<div class="field"><label for="cd-deficit">Daily deficit (kcal)</label><input type="number" id="cd-deficit" value="500" min="0" max="1500" step="50"></div>
+</div>
+<div class="result" id="cd-main">—</div>
+<div class="stats">
+<div class="stat"><b id="cd-bmr">0</b><span>BMR (kcal/day)</span></div>
+<div class="stat"><b id="cd-tdee">0</b><span>Maintenance / TDEE</span></div>
+<div class="stat"><b id="cd-week">—</b><span>Expected loss per week</span></div>
+</div>
+<p class="note" id="cd-warn"></p>
+<p class="note">General information only, based on standard formulas — not medical advice. If you have a medical condition, are pregnant, or are under 18, speak to a clinician before restricting calories.</p>
+</div>
+<article class="content">
+<h2>What this calorie deficit calculator does</h2>
+<p>Weight change is governed by energy balance: eat below the calories you burn and the shortfall — the deficit — is made up from body stores. This calculator works the chain in three steps. It estimates your <strong>BMR</strong> (the calories your body uses at complete rest), scales it by your activity level to get your <strong>maintenance calories</strong> (often called TDEE), then subtracts the daily deficit you choose to give a <strong>target intake</strong> — plus the weekly rate of loss that deficit implies at the standard conversion.</p>
+<p>It also applies a sanity check: if the target falls below 1,200 kcal per day for women or 1,500 for men — the floors commonly cited in clinical guidance — it says so and suggests a smaller deficit. Aggressive deficits are the main reason diets fail or cause harm, and a calculator that will happily output 700 kcal targets is not doing its job.</p>
+<h2>The formulas: Mifflin-St Jeor and the 7,700 rule</h2>
+<p>BMR is estimated with the <strong>Mifflin-St Jeor equation</strong>, the formula found most accurate for the general population in validation studies: for men, <code>10 × weight (kg) + 6.25 × height (cm) − 5 × age + 5</code>; for women, the same with <strong>−161</strong> at the end instead of +5. Multiplying by an activity factor from 1.2 (sedentary) to 1.9 (very active) gives maintenance calories. The deficit arithmetic is then plain subtraction.</p>
+<p>The expected loss uses the standard approximation that <strong>one kilogram of body fat stores about 7,700 kcal</strong> (about 3,500 kcal per pound). A 500 kcal daily deficit therefore sums to 3,500 kcal a week, or roughly 0.45 kg. Treat this as a planning average, not a promise: real weight moves unevenly, water shifts mask fat loss for days at a time, and the body adapts over months. The trend over four weeks is the signal; any single week is mostly noise.</p>
+<h2>A worked example</h2>
+<p><div class="example"><p><strong>Profile:</strong> woman, 30 years, 70 kg, 165 cm, moderately active</p><p><strong>BMR:</strong> 1,420 kcal · <strong>Maintenance (TDEE):</strong> 2,201 kcal · <strong>Target with a 500 kcal deficit:</strong> 1,701 kcal per day · <strong>Expected loss:</strong> about 0.45 kg per week</p></div></p>
+<p>By hand: BMR = 700 + 1,031.25 − 150 − 161 = 1,420.25, rounded to 1,420. Maintenance multiplies that by 1.55 for moderate activity, giving 2,201. The target is 2,201 − 500 = 1,701 kcal. Notice how much room the moderate deficit leaves compared with crash diets: at 1,701 kcal there is space for normal meals, which is precisely why moderate deficits are the ones people actually sustain.</p>
+<h2>When to use a calorie deficit calculator</h2>
+<p>At the start of any structured weight-loss attempt, to set a target from your own numbers instead of a generic 1,500 kcal copied from a magazine. Again when progress stalls — maintenance calories fall as weight falls, so a target set at 90 kg is too generous at 75 kg, and recalculating explains most plateaus. And when choosing the deficit itself: 250 kcal a day is slow but nearly painless, 500 is the standard sustainable choice, and anything approaching 1,000 belongs in a conversation with a professional, not a web page. This calculator gives general information only and is not medical advice.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>How big should my calorie deficit be?</summary><p>For most people, 250–500 kcal per day is the sustainable range, implying roughly 0.25–0.45 kg of loss per week. Larger deficits work faster on paper but increase hunger, muscle loss and the chance of giving up — and targets below 1,200 kcal (women) or 1,500 kcal (men) should only be used under medical supervision.</p></details><details><summary>How accurate is the maintenance figure?</summary><p>Mifflin-St Jeor is typically within about 10% for most people, but it is still an estimate — individual metabolism, medication, and how honestly the activity level is chosen all move the real number. Use the target for two to three weeks, watch the trend, and adjust by 100–200 kcal if the trend disagrees.</p></details><details><summary>Why has my weight loss stalled even in a deficit?</summary><p>Usually one of three reasons: water retention masking fat loss (common in the first weeks and after hard training), the deficit quietly shrinking as portions creep, or maintenance calories having fallen with your new, lower weight. Recalculate at your current weight before cutting further.</p></details><details><summary>Is this calculator medical advice?</summary><p>No. It applies standard published formulas to the numbers you enter and provides general information. It does not diagnose anything and is not a substitute for a clinician or dietitian, especially if you are pregnant, under 18, or managing a medical condition.</p></details></section>
+</article>
+<div class="related"><h2>Related fitness calculators</h2><ul><li><a href="/percentage-calculator.html">Percentage Calculator</a> — Calculate percentages three ways: part of a number, proportion, and change.</li><li><a href="/tdee-calculator.html">TDEE Calculator</a> — Calculate your total daily energy expenditure at every activity level.</li><li><a href="/bmi-calculator.html">BMI Calculator</a> — Calculate your body mass index and see the healthy weight range for your height.</li><li><a href="/running-pace-calculator.html">Running Pace Calculator</a> — Calculate pace from distance and time, or finish time from distance and pace.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+function num(n){return n.toLocaleString("en-US");}
+function toKg(w){return el("cd-unit").value==="imperial"?w*0.45359237:w;}
+function toCm(h){return el("cd-unit").value==="imperial"?h*2.54:h;}
+function update(){
+  var sex=el("cd-sex").value;
+  var age=parseFloat(el("cd-age").value)||0;
+  var w=toKg(parseFloat(el("cd-weight").value)||0);
+  var h=toCm(parseFloat(el("cd-height").value)||0);
+  var act=parseFloat(el("cd-activity").value)||1.2;
+  var def=parseFloat(el("cd-deficit").value)||0;
+  if(w<=0||h<=0||age<=0){el("cd-main").textContent="Enter your age, weight and height.";return;}
+  var bmr=10*w+6.25*h-5*age+(sex==="male"?5:-161);
+  var tdee=bmr*act;
+  var target=tdee-def;
+  el("cd-bmr").textContent=num(Math.round(bmr));
+  el("cd-tdee").textContent=num(Math.round(tdee));
+  el("cd-main").innerHTML="Target intake: <b>"+num(Math.round(target))+" kcal per day</b>";
+  var wk=def*7/7700;
+  el("cd-week").textContent=el("cd-unit").value==="imperial"?(wk*2.20462).toFixed(2)+" lb":wk.toFixed(2)+" kg";
+  var floorKcal=sex==="male"?1500:1200;
+  el("cd-warn").textContent=target<floorKcal?("Note: this target is below "+num(floorKcal)+" kcal per day, a commonly cited minimum intake. Consider a smaller deficit."):("");
+}
+function convertUnits(){
+  var imp=el("cd-unit").value==="imperial";
+  var w=parseFloat(el("cd-weight").value), h=parseFloat(el("cd-height").value);
+  if(!isNaN(w))el("cd-weight").value=Math.round((imp?w*2.20462:w*0.45359237)*10)/10;
+  if(!isNaN(h))el("cd-height").value=Math.round((imp?h/2.54:h*2.54)*10)/10;
+  el("cd-wlabel").textContent=imp?"Weight (lb)":"Weight (kg)";
+  el("cd-hlabel").textContent=imp?"Height (in)":"Height (cm)";
+  update();
+}
+["cd-sex","cd-age","cd-weight","cd-height","cd-activity","cd-deficit"].forEach(function(id){el(id).addEventListener("input",update);el(id).addEventListener("change",update);});
+el("cd-unit").addEventListener("change",convertUnits);
+update();
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Toolzuma — Free online tools &amp; calculators. Every tool runs in your browser: your text is never uploaded.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div>
+</div></footer>
+</body>
+</html>

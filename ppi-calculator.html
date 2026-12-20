@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PPI Calculator — Pixels Per Inch for Any Screen | Toolzuma</title>
+<meta name="description" content="Free PPI calculator: enter a screen&#x27;s resolution and diagonal size to get its pixels per inch (pixel density), total megapixels and pixel pitch.">
+<link rel="canonical" href="https://toolzuma.com/ppi-calculator.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good PPI for a monitor?", "acceptedAnswer": {"@type": "Answer", "text": "Around 90\u2013110 PPI looks sharp at a typical desk viewing distance of 60\u201370 cm. A 24-inch 1080p monitor is 91.8 PPI; a 27-inch 1440p monitor is about 108.8; a 27-inch 4K monitor is about 163. Beyond roughly 160 PPI at desk distance, most people see little further improvement in text clarity."}}, {"@type": "Question", "name": "Is PPI the same as DPI?", "acceptedAnswer": {"@type": "Answer", "text": "They are cousins. PPI describes screens \u2014 pixels per physical inch of display. DPI (dots per inch) describes printers \u2014 dots of ink per inch of paper. The terms are often used interchangeably in software, but the measurements belong to different devices; this calculator is for screens."}}, {"@type": "Question", "name": "Why does a phone need a much higher PPI than a TV?", "acceptedAnswer": {"@type": "Answer", "text": "Viewing distance. A phone is held perhaps 30 cm from your eyes, a television watched from 2\u20133 metres. The closer the screen, the larger each pixel appears, so phones need densities around 300\u2013460 PPI for pixels to disappear, while a large TV looks smooth at 60\u201380 PPI."}}, {"@type": "Question", "name": "Does higher PPI make text smaller?", "acceptedAnswer": {"@type": "Answer", "text": "Physically, yes \u2014 at 100% scaling, the same 16-pixel font occupies fewer millimetres on a denser screen. Operating systems compensate with display scaling (125%, 150%, 200%), which uses the extra pixels for smoothness instead of size. That is why high-PPI screens show text that is the same size but noticeably crisper."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<nav class="main">
+<a href="/#text-tools">Text Tools</a>
+<a href="/#date-time-calculators">Date &amp; Time</a>
+<a href="/#math-calculators">Math</a>
+<a href="/#fitness-calculators">Fitness</a>
+<a href="/about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#creator-gaming-tools">Creator &amp; Gaming Tools</a> &rsaquo; PPI Calculator</p>
+<h1 class="tool-title">PPI Calculator</h1>
+<p class="lede">Enter a screen&#x27;s resolution and its diagonal size in inches to get its pixel density (PPI), the total megapixel count, the diagonal pixel count and the pixel pitch.</p>
+<div class="tool-box">
+<div class="fields">
+<div class="field"><label for="pp-w">Horizontal pixels</label><input type="number" id="pp-w" value="1920" step="1"></div>
+<div class="field"><label for="pp-h">Vertical pixels</label><input type="number" id="pp-h" value="1080" step="1"></div>
+<div class="field"><label for="pp-diag">Diagonal size (inches)</label><input type="number" id="pp-diag" value="24" step="any"></div>
+</div>
+<div class="result" id="pp-main">—</div>
+<div class="stats">
+<div class="stat"><b id="pp-diagpx">—</b><span>Diagonal pixels</span></div>
+<div class="stat"><b id="pp-mp">—</b><span>Total megapixels</span></div>
+<div class="stat"><b id="pp-pitch">—</b><span>Pixel pitch</span></div>
+<div class="stat"><b id="pp-ratio">—</b><span>Aspect ratio</span></div>
+</div>
+<p class="note">PPI is the standard measure of screen sharpness: the higher the number, the smaller and less visible the individual pixels at a given viewing distance.</p>
+</div>
+<article class="content">
+<h2>What this PPI calculator does</h2>
+<p>PPI — pixels per inch — is the sharpness figure for a screen: how many pixels are packed into each inch of its surface. Resolution alone does not tell you sharpness, because the same 1920 × 1080 pixels look fine-grained on a phone and coarse on a television; the physical size is the missing half of the story. Enter a screen's resolution and its diagonal size and this calculator gives its PPI, plus the supporting numbers: the diagonal pixel count used in the calculation, the total megapixels, and the pixel pitch — the physical distance between pixel centres, in millimetres.</p>
+<p>These figures are how displays are honestly compared. Marketing leads with resolution ('4K!') because the number is big; PPI is the number your eyes actually experience, adjusted for how far away the screen sits.</p>
+<h2>How PPI is calculated</h2>
+<p>The formula uses Pythagoras, because screens are measured by their diagonal. First find the diagonal in pixels: <code>√(width² + height²)</code>. For 1920 × 1080 that is √(3,686,400 + 1,166,400) = √4,852,800 ≈ 2,203 pixels. Then divide by the physical diagonal in inches: <code>PPI = diagonal pixels ÷ diagonal inches</code>. Pixel pitch is the reciprocal expressed in millimetres: 25.4 ÷ PPI. A higher PPI always means a smaller pitch and a finer-looking image at the same distance.</p>
+<p>Context matters more than the raw number. Around <strong>90–110 PPI</strong> is typical of desktop monitors and looks sharp at arm's length; <strong>200–300 PPI</strong> is phone territory, viewed much closer; Apple popularised the term 'Retina' for densities where pixels become hard to distinguish at normal viewing distance — about 300 PPI at phone distance, but only about 110 PPI at typical monitor distance, which is why a 4K monitor and a phone can both legitimately claim invisible pixels with very different densities.</p>
+<h2>A worked example</h2>
+<p><div class="example"><p><strong>Screen:</strong> 1920 × 1080 on a 24-inch diagonal</p><p><strong>PPI:</strong> 91.8 · <strong>Diagonal pixels:</strong> 2,203 · <strong>Total:</strong> 2.07 megapixels · <strong>Pixel pitch:</strong> 0.277 mm · <strong>Aspect ratio:</strong> 16 : 9</p></div></p>
+<p>Now stretch the same resolution across a 27-inch monitor and the density falls to about 81.6 PPI — visibly coarser text, same pixel count. Run it the other way, putting 4K (3840 × 2160) on that same 24-inch panel, and density doubles to roughly 183.6 PPI. Those two comparisons are the entire logic of monitor buying, and both are this one formula with different inputs.</p>
+<h2>When to calculate PPI</h2>
+<p>Comparing monitors before buying is the main use: two screens with the same resolution in different sizes are different products, and PPI tells you which will show crisper text. It settles the 'is 4K worth it at this size?' question — at small sizes and normal distances, the density gain over 1440p can fall below what eyes can detect. Designers use PPI (and its print cousin DPI) when preparing screen graphics and reasoning about how large interface elements will physically appear. And it explains everyday experiences: why a phone screenshot looks tiny and dense, and why a stadium screen made of visibly separate lamps still reads as a picture from the stands.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>What is a good PPI for a monitor?</summary><p>Around 90–110 PPI looks sharp at a typical desk viewing distance of 60–70 cm. A 24-inch 1080p monitor is 91.8 PPI; a 27-inch 1440p monitor is about 108.8; a 27-inch 4K monitor is about 163. Beyond roughly 160 PPI at desk distance, most people see little further improvement in text clarity.</p></details><details><summary>Is PPI the same as DPI?</summary><p>They are cousins. PPI describes screens — pixels per physical inch of display. DPI (dots per inch) describes printers — dots of ink per inch of paper. The terms are often used interchangeably in software, but the measurements belong to different devices; this calculator is for screens.</p></details><details><summary>Why does a phone need a much higher PPI than a TV?</summary><p>Viewing distance. A phone is held perhaps 30 cm from your eyes, a television watched from 2–3 metres. The closer the screen, the larger each pixel appears, so phones need densities around 300–460 PPI for pixels to disappear, while a large TV looks smooth at 60–80 PPI.</p></details><details><summary>Does higher PPI make text smaller?</summary><p>Physically, yes — at 100% scaling, the same 16-pixel font occupies fewer millimetres on a denser screen. Operating systems compensate with display scaling (125%, 150%, 200%), which uses the extra pixels for smoothness instead of size. That is why high-PPI screens show text that is the same size but noticeably crisper.</p></details></section>
+</article>
+<div class="related"><h2>Related creator &amp; gaming tools</h2><ul><li><a href="/download-time-calculator.html">Download Time Calculator</a> — Estimate how long a file will take to download at a given connection speed.</li><li><a href="/ratio-calculator.html">Ratio Calculator</a> — Simplify ratios, see each part as a percentage, and solve for a missing value.</li><li><a href="/minecraft-circle-generator.html">Minecraft Circle Generator</a> — Generate a block-by-block circle or disc for Minecraft, any diameter.</li><li><a href="/aspect-ratio-calculator.html">Aspect Ratio Calculator</a> — Find the aspect ratio of any resolution or size, and resize without distortion.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t;}return a||1;}
+function num(n){return n.toLocaleString("en-US");}
+function update(){
+  var w=parseFloat(el("pp-w").value), h=parseFloat(el("pp-h").value), d=parseFloat(el("pp-diag").value);
+  if(isNaN(w)||isNaN(h)||isNaN(d)||w<=0||h<=0||d<=0){el("pp-main").textContent="Enter a resolution and a diagonal size above zero.";return;}
+  var diagPx=Math.sqrt(w*w+h*h);
+  var ppi=diagPx/d;
+  el("pp-main").innerHTML="Pixel density: <b>"+(Math.round(ppi*10)/10)+" PPI</b>";
+  el("pp-diagpx").textContent=num(Math.round(diagPx));
+  el("pp-mp").textContent=(Math.round(w*h/10000)/100)+" MP";
+  el("pp-pitch").textContent=(Math.round(25.4/ppi*1000)/1000)+" mm";
+  var g=gcd(Math.round(w),Math.round(h));
+  el("pp-ratio").textContent=(Math.round(w)/g)+" : "+(Math.round(h)/g);
+}
+["pp-w","pp-h","pp-diag"].forEach(function(id){el(id).addEventListener("input",update);});
+update();
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Toolzuma — Free online tools &amp; calculators. Every tool runs in your browser: your text is never uploaded.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div>
+</div></footer>
+</body>
+</html>

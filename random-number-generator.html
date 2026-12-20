@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Number Generator — Pick Random Numbers Online | Toolzuma</title>
+<meta name="description" content="Free random number generator: choose a range and how many numbers to draw, with options for unique numbers (no duplicates) and sorted results. Uses cryptographic randomness.">
+<link rel="canonical" href="https://toolzuma.com/random-number-generator.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are the numbers really random?", "acceptedAnswer": {"@type": "Answer", "text": "They come from your browser's cryptographic random generator, with rejection sampling to remove modulo bias, so every number in the range is equally likely. That is a stronger source than the Math.random() used by many generators, which is designed for simulations rather than fairness."}}, {"@type": "Question", "name": "What does 'no duplicates' change?", "acceptedAnswer": {"@type": "Answer", "text": "Each number can appear at most once in a draw, like balls drawn from a machine without being replaced. It is the right setting for raffles, lotteries and samples. Without it, numbers are drawn independently and repeats are expected occasionally."}}, {"@type": "Question", "name": "How many numbers can I generate at once?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 1,000 per draw. For unique draws, the count also cannot exceed the size of the range \u2014 you cannot draw 10 different numbers from a range of 1 to 5, and the tool will tell you if you try."}}, {"@type": "Question", "name": "Can I use this for a competition or giveaway?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 it is suitable for informal draws, and the cryptographic source makes it fair by construction. For regulated promotions, check your local rules: some require specific certified drawing procedures or a notary, which no web tool replaces."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<nav class="main">
+<a href="/#text-tools">Text Tools</a>
+<a href="/#date-time-calculators">Date &amp; Time</a>
+<a href="/#math-calculators">Math</a>
+<a href="/#fitness-calculators">Fitness</a>
+<a href="/about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#math-calculators">Math Calculators</a> &rsaquo; Random Number Generator</p>
+<h1 class="tool-title">Random Number Generator</h1>
+<p class="lede">Set a minimum and maximum, choose how many numbers to draw, and generate them instantly. Options cover unique draws with no duplicates — for raffles and lotteries — and sorted output.</p>
+<div class="tool-box">
+<div class="fields">
+<div class="field"><label for="rn-min">Minimum</label><input type="number" id="rn-min" value="1" step="1"></div>
+<div class="field"><label for="rn-max">Maximum</label><input type="number" id="rn-max" value="100" step="1"></div>
+<div class="field"><label for="rn-count">How many numbers</label><input type="number" id="rn-count" value="5" min="1" max="1000" step="1"></div>
+</div>
+<div class="options"><label><input type="checkbox" id="rn-unique"> No duplicates (unique numbers)</label><label><input type="checkbox" id="rn-sort"> Sort results</label></div>
+<div class="btn-row"><button class="btn" type="button" id="rn-go">Generate numbers</button></div>
+<div class="result" id="rn-out">—</div>
+<div class="stats">
+<div class="stat"><b id="rn-sum">0</b><span>Sum of drawn numbers</span></div>
+<div class="stat"><b id="rn-avg">0</b><span>Average of drawn</span></div>
+</div>
+<p class="note" id="rn-note"></p>
+</div>
+<article class="content">
+<h2>What this random number generator does</h2>
+<p>A random number generator draws numbers from a range you define, with no pattern and no favourites. Set the smallest and largest values allowed and how many numbers you want, and the draw happens instantly. Two options shape the result: <strong>no duplicates</strong> guarantees every number is different, which is what raffles, lotteries, prize draws and random sampling require; <strong>sort results</strong> tidies the draw into ascending order, which makes checking tickets and comparing against a winning line much easier.</p>
+<p>One set of numbers is generated as soon as the page loads, so you can see the format immediately — press the button for a fresh draw. The sum and average of the drawn numbers are shown underneath, which turns out to be handy more often than you would expect, from dice-game statistics to splitting a random sample into groups.</p>
+<h2>How the randomness works — and why it is fair</h2>
+<p>This generator uses the <strong>cryptographic random source built into your browser</strong> (the same one websites rely on for security), not the ordinary <code>Math.random()</code> that many simple tools use. There is a subtlety in converting a random value into a range: a naive modulo operation slightly favours small numbers, because the source range does not divide evenly by yours. This tool removes that bias with <strong>rejection sampling</strong> — values that fall in the uneven remainder are discarded and redrawn — so every number in your range has exactly the same probability as every other.</p>
+<p>That fairness is what makes a draw defensible. In a range of 1 to 100, each number should appear about 1% of the time over many draws; a biased generator quietly gives some numbers 2% and others almost none. For a classroom pick or a giveaway the difference rarely matters in practice, but if you ever have to justify a draw, 'every outcome was equally likely, by construction' is the answer you want to be able to give.</p>
+<h2>A worked example: setting up a fair draw</h2>
+<p><div class="example"><p><strong>Settings:</strong> minimum 1 · maximum 49 · count 6 · no duplicates ticked</p><p><strong>Result:</strong> six different numbers between 1 and 49 — a lottery-style line, with every one of the 13,983,816 possible combinations equally likely.</p></div></p>
+<p>The combination count is worth pausing on: choosing 6 unique numbers from 49 gives 49 × 48 × 47 × 46 × 45 × 44 ÷ 720 ≈ 13.98 million possible lines, which is exactly why lotteries can offer large jackpots at long odds. With duplicates allowed the count would be 49⁶ — a different game entirely, closer to a combination lock. The unique option is what separates the two.</p>
+<h2>When to generate random numbers</h2>
+<p>Raffles, giveaways and classroom picks are the headline uses — anywhere a choice must be visibly impartial. Teachers draw question or student numbers; team leads assign random review pairs or on-call order; tabletop and video gamers replace lost dice; researchers and quality testers pull random samples from numbered batches; and anyone setting a 'random' PIN or picking lottery numbers is using the same idea. The rule for anything official: agree the range, the count and the duplicates rule <em>before</em> the draw, and generate once — redrawing until you like the result quietly destroys the fairness the tool guarantees.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>Are the numbers really random?</summary><p>They come from your browser's cryptographic random generator, with rejection sampling to remove modulo bias, so every number in the range is equally likely. That is a stronger source than the Math.random() used by many generators, which is designed for simulations rather than fairness.</p></details><details><summary>What does &#x27;no duplicates&#x27; change?</summary><p>Each number can appear at most once in a draw, like balls drawn from a machine without being replaced. It is the right setting for raffles, lotteries and samples. Without it, numbers are drawn independently and repeats are expected occasionally.</p></details><details><summary>How many numbers can I generate at once?</summary><p>Up to 1,000 per draw. For unique draws, the count also cannot exceed the size of the range — you cannot draw 10 different numbers from a range of 1 to 5, and the tool will tell you if you try.</p></details><details><summary>Can I use this for a competition or giveaway?</summary><p>Yes — it is suitable for informal draws, and the cryptographic source makes it fair by construction. For regulated promotions, check your local rules: some require specific certified drawing procedures or a notary, which no web tool replaces.</p></details></section>
+</article>
+<div class="related"><h2>Related math calculators</h2><ul><li><a href="/percentage-calculator.html">Percentage Calculator</a> — Calculate percentages three ways: part of a number, proportion, and change.</li><li><a href="/average-calculator.html">Average Calculator</a> — Get the mean, median, mode, sum, count and range of a list of numbers.</li><li><a href="/ratio-calculator.html">Ratio Calculator</a> — Simplify ratios, see each part as a percentage, and solve for a missing value.</li><li><a href="/minecraft-circle-generator.html">Minecraft Circle Generator</a> — Generate a block-by-block circle or disc for Minecraft, any diameter.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+function randInt(min,max){
+  var range=max-min+1;
+  if(window.crypto&&window.crypto.getRandomValues){
+    var limit=Math.floor(4294967296/range)*range;
+    var a=new Uint32Array(1);
+    do{window.crypto.getRandomValues(a);}while(a[0]>=limit);
+    return min+(a[0]%range);
+  }
+  return min+Math.floor(Math.random()*range);
+}
+function generate(){
+  var min=parseInt(el("rn-min").value,10), max=parseInt(el("rn-max").value,10), count=parseInt(el("rn-count").value,10);
+  el("rn-note").textContent="";
+  if(isNaN(min)||isNaN(max)||isNaN(count)){el("rn-out").textContent="Enter a minimum, a maximum and a count.";return;}
+  if(max<min){el("rn-out").textContent="The maximum must be at least the minimum.";return;}
+  if(count<1){el("rn-out").textContent="The count must be at least 1.";return;}
+  if(count>1000){count=1000;el("rn-note").textContent="The count was capped at 1,000 numbers.";}
+  var unique=el("rn-unique").checked;
+  var range=max-min+1;
+  if(unique&&count>range){el("rn-out").textContent="Cannot draw "+count+" unique numbers from a range of only "+range+". Lower the count or widen the range.";el("rn-sum").textContent="0";el("rn-avg").textContent="0";return;}
+  var out=[], seen={};
+  var guard=0, maxGuard=count*200+1000;
+  while(out.length<count&&guard<maxGuard){
+    guard++;
+    var n=randInt(min,max);
+    if(unique){if(seen[n])continue;seen[n]=1;}
+    out.push(n);
+  }
+  if(el("rn-sort").checked)out.sort(function(a,b){return a-b;});
+  el("rn-out").innerHTML="<b>"+out.join(", ")+"</b>";
+  var sum=out.reduce(function(a,b){return a+b;},0);
+  el("rn-sum").textContent=sum.toLocaleString("en-US");
+  el("rn-avg").textContent=String(Math.round((sum/out.length)*100)/100);
+}
+el("rn-go").addEventListener("click",generate);
+generate();
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Toolzuma — Free online tools &amp; calculators. Every tool runs in your browser: your text is never uploaded.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div>
+</div></footer>
+</body>
+</html>

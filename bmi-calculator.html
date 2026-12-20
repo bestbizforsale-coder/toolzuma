@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMI Calculator — Body Mass Index &amp; Healthy Range | Toolzuma</title>
+<meta name="description" content="Free BMI calculator: enter your weight and height to get your body mass index, its standard category, and the healthy weight range for your height.">
+<link rel="canonical" href="https://toolzuma.com/bmi-calculator.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a healthy BMI?", "acceptedAnswer": {"@type": "Answer", "text": "For adults, 18.5 to 24.9 is the standard healthy range. Below 18.5 is classed as underweight, 25 to 29.9 as overweight, and 30 or above as obese. These are population screening bands, not personal targets \u2014 where you sit best within the range depends on build, muscle and health history."}}, {"@type": "Question", "name": "Why is my BMI high when I am not overfat?", "acceptedAnswer": {"@type": "Answer", "text": "Most likely muscle. BMI divides total weight by height squared and cannot distinguish a kilogram of muscle from a kilogram of fat. Athletes and manual workers routinely score in the overweight band with low body fat. Waist circumference and body-composition measures give the fuller picture."}}, {"@type": "Question", "name": "Is BMI different for men and women?", "acceptedAnswer": {"@type": "Answer", "text": "The formula and the adult category boundaries are the same for both sexes. In practice, at the same BMI women tend to carry a higher proportion of body fat than men, which is one reason clinicians treat BMI as a starting point rather than a conclusion."}}, {"@type": "Question", "name": "Should children use this calculator?", "acceptedAnswer": {"@type": "Answer", "text": "No. For children and teenagers BMI must be interpreted against age- and sex-specific growth percentiles, because body composition changes rapidly with growth. A child's BMI should be assessed with the percentile charts used by paediatricians."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<nav class="main">
+<a href="/#text-tools">Text Tools</a>
+<a href="/#date-time-calculators">Date &amp; Time</a>
+<a href="/#math-calculators">Math</a>
+<a href="/#fitness-calculators">Fitness</a>
+<a href="/about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#fitness-calculators">Fitness Calculators</a> &rsaquo; BMI Calculator</p>
+<h1 class="tool-title">BMI Calculator</h1>
+<p class="lede">Enter your weight and height to get your body mass index (BMI), the standard category it falls in, and the healthy weight range for your height.</p>
+<div class="tool-box">
+<div class="fields">
+<div class="field"><label for="bm-unit">Units</label><select id="bm-unit"><option value="metric" selected>Metric (kg, cm)</option><option value="imperial">Imperial (lb, in)</option></select></div>
+<div class="field"><label id="bm-wlabel" for="bm-weight">Weight (kg)</label><input type="number" id="bm-weight" value="70" step="any"></div>
+<div class="field"><label id="bm-hlabel" for="bm-height">Height (cm)</label><input type="number" id="bm-height" value="175" step="any"></div>
+</div>
+<div class="result" id="bm-main">—</div>
+<div class="stats">
+<div class="stat"><b id="bm-cat">—</b><span>Category</span></div>
+<div class="stat"><b id="bm-range">—</b><span>Healthy weight range</span></div>
+</div>
+<p class="note">BMI is a screening measure for adults, not a diagnosis. It does not distinguish muscle from fat — athletes and very muscular people often score high with low body fat. General information only, not medical advice.</p>
+</div>
+<article class="content">
+<h2>What this BMI calculator does</h2>
+<p>Body mass index (BMI) is the standard screening number that relates your weight to your height: one figure that indicates whether an adult's weight is broadly in the range associated with the lowest health risk. Enter your weight and height and this calculator gives your BMI to one decimal place, the standard category it falls into — underweight, normal, overweight or obese — and, most usefully, the <strong>healthy weight range for your height</strong>, so you can see your position within the range rather than fixating on a boundary.</p>
+<p>BMI is used by doctors, insurers and researchers worldwide because it needs only two measurements and correlates reasonably with body fat at population level. That is also the source of its limits, covered honestly below: it is a screening tool, not a measurement of your body composition or your health.</p>
+<h2>The BMI formula and the categories</h2>
+<p>The formula is <code>BMI = weight (kg) ÷ height (m)²</code> — your weight divided by the square of your height in metres. Squaring the height is what makes the index roughly independent of height: taller people are heavier in three dimensions, and the square is the compromise statisticians settled on in the 1970s when the index was formalised. In imperial units the same index is computed as 703 × weight (lb) ÷ height (in)²; this calculator converts behind the scenes so both unit systems give the identical result.</p>
+<p>The standard adult categories are: <strong>below 18.5</strong> underweight, <strong>18.5–24.9</strong> normal, <strong>25–29.9</strong> overweight, and <strong>30 and above</strong> obese. The healthy range shown on this page is simply the formula run backwards: 18.5 × height² gives the bottom of the range for your height, and 24.9 × height² gives the top.</p>
+<h2>A worked example</h2>
+<p><div class="example"><p><strong>Weight:</strong> 70 kg · <strong>Height:</strong> 175 cm</p><p><strong>BMI:</strong> 22.9 · <strong>Category:</strong> Normal (healthy weight) · <strong>Healthy range for 175 cm:</strong> 56.7 – 76.3 kg</p></div></p>
+<p>By hand: height in metres is 1.75, and 1.75² is 3.0625. Dividing 70 by 3.0625 gives 22.86, which rounds to 22.9 — comfortably inside the normal band. The range comes from the same arithmetic: 18.5 × 3.0625 ≈ 56.7 kg at the bottom and 24.9 × 3.0625 ≈ 76.3 kg at the top, so this person could gain or lose several kilograms and stay in the healthy band.</p>
+<h2>The limits of BMI — read this before worrying</h2>
+<p>BMI cannot tell muscle from fat, bone from water. A rugby player or bodybuilder with very little body fat can score 'overweight' or even 'obese' because muscle is dense; an older person who has lost muscle can score 'normal' while carrying more fat than is healthy. It also says nothing about <em>where</em> fat is carried, though abdominal fat carries more risk than fat on the hips — which is why clinicians increasingly pair BMI with waist circumference. It is not designed for children (who need age-specific percentiles), and pregnancy invalidates it entirely.</p>
+<p>Used properly, BMI is a first filter: a value well inside the normal range is reassuring, a value outside it is a prompt for a fuller conversation — body composition, waist measurement, blood pressure, history — not a verdict. If your BMI concerns you, that conversation belongs with a clinician. This page provides general information only and is not medical advice.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>What is a healthy BMI?</summary><p>For adults, 18.5 to 24.9 is the standard healthy range. Below 18.5 is classed as underweight, 25 to 29.9 as overweight, and 30 or above as obese. These are population screening bands, not personal targets — where you sit best within the range depends on build, muscle and health history.</p></details><details><summary>Why is my BMI high when I am not overfat?</summary><p>Most likely muscle. BMI divides total weight by height squared and cannot distinguish a kilogram of muscle from a kilogram of fat. Athletes and manual workers routinely score in the overweight band with low body fat. Waist circumference and body-composition measures give the fuller picture.</p></details><details><summary>Is BMI different for men and women?</summary><p>The formula and the adult category boundaries are the same for both sexes. In practice, at the same BMI women tend to carry a higher proportion of body fat than men, which is one reason clinicians treat BMI as a starting point rather than a conclusion.</p></details><details><summary>Should children use this calculator?</summary><p>No. For children and teenagers BMI must be interpreted against age- and sex-specific growth percentiles, because body composition changes rapidly with growth. A child's BMI should be assessed with the percentile charts used by paediatricians.</p></details></section>
+</article>
+<div class="related"><h2>Related fitness calculators</h2><ul><li><a href="/percentage-calculator.html">Percentage Calculator</a> — Calculate percentages three ways: part of a number, proportion, and change.</li><li><a href="/calorie-deficit-calculator.html">Calorie Deficit Calculator</a> — Estimate daily calories for weight loss from your maintenance level and deficit.</li><li><a href="/tdee-calculator.html">TDEE Calculator</a> — Calculate your total daily energy expenditure at every activity level.</li><li><a href="/running-pace-calculator.html">Running Pace Calculator</a> — Calculate pace from distance and time, or finish time from distance and pace.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+function toKg(w){return el("bm-unit").value==="imperial"?w*0.45359237:w;}
+function toCm(h){return el("bm-unit").value==="imperial"?h*2.54:h;}
+function update(){
+  var w=toKg(parseFloat(el("bm-weight").value)||0);
+  var hCm=toCm(parseFloat(el("bm-height").value)||0);
+  if(w<=0||hCm<=0){el("bm-main").textContent="Enter your weight and height.";el("bm-cat").textContent="—";el("bm-range").textContent="—";return;}
+  var m=hCm/100;
+  var bmi=w/(m*m);
+  el("bm-main").innerHTML="Your BMI is <b>"+(Math.round(bmi*10)/10)+"</b>";
+  var cat=bmi<18.5?"Underweight":(bmi<25?"Normal (healthy weight)":(bmi<30?"Overweight":"Obese"));
+  el("bm-cat").textContent=cat;
+  var lo=18.5*m*m, hi=24.9*m*m;
+  if(el("bm-unit").value==="imperial"){el("bm-range").textContent=(Math.round(lo*2.20462*10)/10)+" – "+(Math.round(hi*2.20462*10)/10)+" lb";}
+  else{el("bm-range").textContent=(Math.round(lo*10)/10)+" – "+(Math.round(hi*10)/10)+" kg";}
+}
+function convertUnits(){
+  var imp=el("bm-unit").value==="imperial";
+  var w=parseFloat(el("bm-weight").value), h=parseFloat(el("bm-height").value);
+  if(!isNaN(w))el("bm-weight").value=Math.round((imp?w*2.20462:w*0.45359237)*10)/10;
+  if(!isNaN(h))el("bm-height").value=Math.round((imp?h/2.54:h*2.54)*10)/10;
+  el("bm-wlabel").textContent=imp?"Weight (lb)":"Weight (kg)";
+  el("bm-hlabel").textContent=imp?"Height (in)":"Height (cm)";
+  update();
+}
+["bm-weight","bm-height"].forEach(function(id){el(id).addEventListener("input",update);});
+el("bm-unit").addEventListener("change",convertUnits);
+update();
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Toolzuma — Free online tools &amp; calculators. Every tool runs in your browser: your text is never uploaded.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div>
+</div></footer>
+</body>
+</html>

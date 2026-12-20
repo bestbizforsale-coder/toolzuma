@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TDEE Calculator — Total Daily Energy Expenditure | Toolzuma</title>
+<meta name="description" content="Free TDEE calculator using the Mifflin-St Jeor formula: find your BMR and your total daily energy expenditure at sedentary, light, moderate, active and very active levels.">
+<link rel="canonical" href="https://toolzuma.com/tdee-calculator.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between BMR and TDEE?", "acceptedAnswer": {"@type": "Answer", "text": "BMR is the energy your body uses at complete rest \u2014 breathing, circulation, cell repair, brain activity. TDEE is BMR plus everything else you do: walking, working, training, even fidgeting. TDEE is the number to eat against; BMR is its foundation."}}, {"@type": "Question", "name": "How accurate is this TDEE estimate?", "acceptedAnswer": {"@type": "Answer", "text": "The Mifflin-St Jeor formula is typically within about 10% of measured BMR for most people, and the activity factor adds its own uncertainty. Treat the result as a well-informed starting point, then calibrate: eat at that level for two to three weeks and adjust by 100\u2013200 kcal based on the weight trend."}}, {"@type": "Question", "name": "Which activity level should I choose?", "acceptedAnswer": {"@type": "Answer", "text": "Choose by your whole day, not your workouts alone. Sedentary fits a desk job with little exercise; light fits training 1\u20133 days a week; moderate, 3\u20135 days; active, 6\u20137 days or a job with regular physical work; very active is for physical jobs combined with training, or twice-daily athletes. When in doubt, choose the lower row \u2014 most people overestimate."}}, {"@type": "Question", "name": "Do I need to recalculate as I lose or gain weight?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. BMR depends directly on weight \u2014 roughly 10 kcal per day per kilogram \u2014 so a 10 kg change moves maintenance by about 100 kcal before activity is even applied. Recalculate every 5\u201310 kg of change to keep targets honest."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<nav class="main">
+<a href="/#text-tools">Text Tools</a>
+<a href="/#date-time-calculators">Date &amp; Time</a>
+<a href="/#math-calculators">Math</a>
+<a href="/#fitness-calculators">Fitness</a>
+<a href="/about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#fitness-calculators">Fitness Calculators</a> &rsaquo; TDEE Calculator</p>
+<h1 class="tool-title">TDEE Calculator</h1>
+<p class="lede">Calculate your BMR and your total daily energy expenditure (TDEE) — the calories you burn each day — shown for all five standard activity levels at once.</p>
+<div class="tool-box">
+<div class="fields">
+<div class="field"><label for="te-sex">Sex</label><select id="te-sex"><option value="female">Female</option><option value="male" selected>Male</option></select></div>
+<div class="field"><label for="te-age">Age (years)</label><input type="number" id="te-age" value="35" min="10" max="100"></div>
+<div class="field"><label for="te-unit">Units</label><select id="te-unit"><option value="metric" selected>Metric (kg, cm)</option><option value="imperial">Imperial (lb, in)</option></select></div>
+<div class="field"><label id="te-wlabel" for="te-weight">Weight (kg)</label><input type="number" id="te-weight" value="80" step="any"></div>
+<div class="field"><label id="te-hlabel" for="te-height">Height (cm)</label><input type="number" id="te-height" value="180" step="any"></div>
+<div class="field"><label for="te-activity">Your activity level</label><select id="te-activity"><option value="1.2">Sedentary (desk job, little exercise)</option><option value="1.375">Light (exercise 1–3 days/week)</option><option value="1.55" selected>Moderate (exercise 3–5 days/week)</option><option value="1.725">Active (exercise 6–7 days/week)</option><option value="1.9">Very active (physical job or twice-daily training)</option></select></div>
+</div>
+<div class="result" id="te-main">—</div>
+<div class="stats">
+<div class="stat"><b id="te-bmr">0</b><span>BMR (kcal/day)</span></div>
+</div>
+<table class="freq"><thead><tr><th>Activity level</th><th>Calories per day</th></tr></thead><tbody id="te-rows"></tbody></table>
+<p class="note">General information only, based on standard formulas — not medical advice.</p>
+</div>
+<article class="content">
+<h2>What this TDEE calculator does</h2>
+<p>TDEE — total daily energy expenditure — is the number of calories you burn in a full day: everything from keeping your heart beating to training, working and walking to the shops. It is the single most useful number in nutrition, because it is the pivot for every goal: eat at your TDEE and your weight holds steady; eat below it to lose; eat above it to gain. This calculator estimates it from your age, sex, weight and height, and shows the figure for <strong>all five standard activity levels</strong> at once, so you can see how much the activity assumption is worth.</p>
+<p>Underneath every TDEE is a BMR — basal metabolic rate, the energy your body uses in a day of complete rest. For a typical adult, simply existing accounts for 60–75% of all calories burned. Exercise matters, but it is the smaller term, which is why diet dominates weight outcomes.</p>
+<h2>The formula: Mifflin-St Jeor times an activity factor</h2>
+<p>BMR is estimated with the <strong>Mifflin-St Jeor equation</strong>, the best-validated of the standard formulas for the general population. For men: <code>10 × weight (kg) + 6.25 × height (cm) − 5 × age + 5</code>. For women: the same, ending in <strong>−161</strong> instead of +5. TDEE is then BMR multiplied by an activity factor: <strong>1.2</strong> sedentary, <strong>1.375</strong> light, <strong>1.55</strong> moderate, <strong>1.725</strong> active, <strong>1.9</strong> very active.</p>
+<p>The honest weakness of the method is the activity factor, which compresses your entire lifestyle into one of five buckets. A desk worker who trains four times a week and a nurse on her feet all day who never 'exercises' can land in the same real expenditure from opposite directions. Use the table as a range, not a point: if your true activity sits between two rows, your true TDEE does too. Two or three weeks of eating at a chosen figure, while watching the weight trend, calibrates it better than any formula.</p>
+<h2>A worked example</h2>
+<p><div class="example"><p><strong>Profile:</strong> man, 35 years, 80 kg, 180 cm</p><p><strong>BMR:</strong> 1,755 kcal · <strong>Sedentary:</strong> 2,106 · <strong>Light:</strong> 2,413 · <strong>Moderate:</strong> 2,720 · <strong>Active:</strong> 3,027 · <strong>Very active:</strong> 3,335 kcal per day</p></div></p>
+<p>By hand: BMR = 800 + 1,125 − 175 + 5 = 1,755. Each row multiplies that by its factor — sedentary 1,755 × 1.2 = 2,106, moderate 1,755 × 1.55 = 2,720, and so on. Look at the spread: the same body 'needs' anywhere from about 2,100 to 3,300 kcal depending on lifestyle. That 1,200 kcal gap is larger than most diets, which is why quoting a calorie target without an activity level is meaningless.</p>
+<h2>When to calculate your TDEE</h2>
+<p>Before setting any calorie or macro target — TDEE is the number every diet, bulk or maintenance plan is built from. When starting a new job or training block, because a change in daily activity moves TDEE more than most people expect. When weight has changed significantly, since a lighter body burns less and an old TDEE quietly becomes wrong. And whenever progress contradicts the plan: if you eat at a calculated deficit and the four-week trend is flat, the likeliest explanation is that the activity row was chosen optimistically, and the table on this page shows the size of the correction. General information only — not medical advice.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>What is the difference between BMR and TDEE?</summary><p>BMR is the energy your body uses at complete rest — breathing, circulation, cell repair, brain activity. TDEE is BMR plus everything else you do: walking, working, training, even fidgeting. TDEE is the number to eat against; BMR is its foundation.</p></details><details><summary>How accurate is this TDEE estimate?</summary><p>The Mifflin-St Jeor formula is typically within about 10% of measured BMR for most people, and the activity factor adds its own uncertainty. Treat the result as a well-informed starting point, then calibrate: eat at that level for two to three weeks and adjust by 100–200 kcal based on the weight trend.</p></details><details><summary>Which activity level should I choose?</summary><p>Choose by your whole day, not your workouts alone. Sedentary fits a desk job with little exercise; light fits training 1–3 days a week; moderate, 3–5 days; active, 6–7 days or a job with regular physical work; very active is for physical jobs combined with training, or twice-daily athletes. When in doubt, choose the lower row — most people overestimate.</p></details><details><summary>Do I need to recalculate as I lose or gain weight?</summary><p>Yes. BMR depends directly on weight — roughly 10 kcal per day per kilogram — so a 10 kg change moves maintenance by about 100 kcal before activity is even applied. Recalculate every 5–10 kg of change to keep targets honest.</p></details></section>
+</article>
+<div class="related"><h2>Related fitness calculators</h2><ul><li><a href="/percentage-calculator.html">Percentage Calculator</a> — Calculate percentages three ways: part of a number, proportion, and change.</li><li><a href="/calorie-deficit-calculator.html">Calorie Deficit Calculator</a> — Estimate daily calories for weight loss from your maintenance level and deficit.</li><li><a href="/bmi-calculator.html">BMI Calculator</a> — Calculate your body mass index and see the healthy weight range for your height.</li><li><a href="/running-pace-calculator.html">Running Pace Calculator</a> — Calculate pace from distance and time, or finish time from distance and pace.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+function num(n){return n.toLocaleString("en-US");}
+function toKg(w){return el("te-unit").value==="imperial"?w*0.45359237:w;}
+function toCm(h){return el("te-unit").value==="imperial"?h*2.54:h;}
+var LEVELS=[[1.2,"Sedentary"],[1.375,"Light"],[1.55,"Moderate"],[1.725,"Active"],[1.9,"Very active"]];
+function update(){
+  var sex=el("te-sex").value;
+  var age=parseFloat(el("te-age").value)||0;
+  var w=toKg(parseFloat(el("te-weight").value)||0);
+  var h=toCm(parseFloat(el("te-height").value)||0);
+  if(w<=0||h<=0||age<=0){el("te-main").textContent="Enter your age, weight and height.";el("te-rows").innerHTML="";return;}
+  var bmr=10*w+6.25*h-5*age+(sex==="male"?5:-161);
+  el("te-bmr").textContent=num(Math.round(bmr));
+  var act=parseFloat(el("te-activity").value)||1.55;
+  el("te-main").innerHTML="Your TDEE at your selected activity level: <b>"+num(Math.round(bmr*act))+" kcal per day</b>";
+  var rows="";
+  LEVELS.forEach(function(L){
+    var mark=(Math.abs(L[0]-act)<0.001)?" <strong>(your selection)</strong>":"";
+    rows+="<tr><td>"+L[1]+mark+"</td><td>"+num(Math.round(bmr*L[0]))+" kcal</td></tr>";
+  });
+  el("te-rows").innerHTML=rows;
+}
+function convertUnits(){
+  var imp=el("te-unit").value==="imperial";
+  var w=parseFloat(el("te-weight").value), h=parseFloat(el("te-height").value);
+  if(!isNaN(w))el("te-weight").value=Math.round((imp?w*2.20462:w*0.45359237)*10)/10;
+  if(!isNaN(h))el("te-height").value=Math.round((imp?h/2.54:h*2.54)*10)/10;
+  el("te-wlabel").textContent=imp?"Weight (lb)":"Weight (kg)";
+  el("te-hlabel").textContent=imp?"Height (in)":"Height (cm)";
+  update();
+}
+["te-sex","te-age","te-weight","te-height","te-activity"].forEach(function(id){el(id).addEventListener("input",update);el(id).addEventListener("change",update);});
+el("te-unit").addEventListener("change",convertUnits);
+update();
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Toolzuma — Free online tools &amp; calculators. Every tool runs in your browser: your text is never uploaded.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div>
+</div></footer>
+</body>
+</html>

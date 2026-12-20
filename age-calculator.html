@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Age Calculator — Exact Age in Years, Months &amp; Days | Toolzuma</title>
+<meta name="description" content="Free age calculator: enter a date of birth to get an exact age in years, months and days, plus total days, weeks, months and the countdown to the next birthday.">
+<link rel="canonical" href="https://toolzuma.com/age-calculator.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate my age on a specific future date?", "acceptedAnswer": {"@type": "Answer", "text": "Enter your date of birth, then change the second date ('Age at this date') to the future date you care about \u2014 the first day of a school year, a licence application date, or any other day. The breakdown updates immediately."}}, {"@type": "Question", "name": "Why do months and days not simply divide the total days?", "acceptedAnswer": {"@type": "Answer", "text": "Because months have different lengths. The years-months-days breakdown borrows whole calendar months, while the total-days figure counts every actual day including leap days. Both are correct; they answer different questions."}}, {"@type": "Question", "name": "How are leap years handled?", "acceptedAnswer": {"@type": "Answer", "text": "Every 29 February between the two dates is counted in the total days, because it was a real day lived. For the birthday countdown, a 29 February birthday is treated as falling on 1 March in non-leap years."}}, {"@type": "Question", "name": "Is my date of birth stored anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The calculation runs entirely in your browser with JavaScript. The dates you enter never leave your device and are gone when you close the tab."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<nav class="main">
+<a href="/#text-tools">Text Tools</a>
+<a href="/#date-time-calculators">Date &amp; Time</a>
+<a href="/#math-calculators">Math</a>
+<a href="/#fitness-calculators">Fitness</a>
+<a href="/about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#date-time-calculators">Date &amp; Time Calculators</a> &rsaquo; Age Calculator</p>
+<h1 class="tool-title">Age Calculator</h1>
+<p class="lede">Enter a date of birth and this calculator gives the exact age in years, months and days — together with total days lived, total months, total weeks and the number of days until the next birthday.</p>
+<div class="tool-box">
+<div class="fields">
+<div class="field"><label for="ag-dob">Date of birth</label><input type="date" id="ag-dob" value="1990-06-15"></div>
+<div class="field"><label for="ag-at">Age at this date</label><input type="date" id="ag-at" value=""></div>
+</div>
+<div class="result" id="ag-main">—</div>
+<div class="stats">
+<div class="stat"><b id="ag-days">0</b><span>Total days</span></div>
+<div class="stat"><b id="ag-months">0</b><span>Total months</span></div>
+<div class="stat"><b id="ag-weeks">0</b><span>Total weeks</span></div>
+<div class="stat"><b id="ag-hours">0</b><span>Total hours</span></div>
+<div class="stat"><b id="ag-next">—</b><span>Next birthday in</span></div>
+<div class="stat"><b id="ag-dow">—</b><span>Born on a</span></div>
+</div>
+<p class="note">The second date starts as today — change it to work out an age on any past or future date, such as the first day of a school year.</p>
+</div>
+<article class="content">
+<h2>What this age calculator does</h2>
+<p>An age calculator turns a date of birth into an exact age — not just the year count you get by subtracting birth years, but the full breakdown in years, months and days that official forms, schools and eligibility rules actually use. Enter any date of birth, and the calculator shows that breakdown for today, or for any other date you choose: the day a child starts school, the day a contract begins, or a retirement date years in the future.</p>
+<p>Alongside the breakdown it reports the totals behind it — days, weeks, months and hours lived — and counts down to the next birthday. Everything is calculated in your browser from the two dates; nothing is sent anywhere.</p>
+<h2>How the age is calculated</h2>
+<p>The calculator borrows the way people count age by hand. It subtracts the years, months and days separately, and when the days or months go negative it <strong>borrows</strong> from the next unit up: a negative day count borrows the length of the previous month (which is why February birthdays can look surprising), and a negative month count borrows twelve months from the year. This matches the convention used by government age calculators, so the result agrees with the figure an official would give you.</p>
+<p><strong>Total days</strong> is a straight count of the days between the two dates, including leap days — every 29 February lived through adds one. Total weeks is that count divided by seven, and total hours is the day count multiplied by 24. The next-birthday countdown finds the next calendar occurrence of the birth month and day; someone born on 29 February is treated as celebrating on 1 March in years without a leap day.</p>
+<h2>A worked example</h2>
+<p><div class="example"><p><strong>Born:</strong> 15 June 1990 · <strong>Age on:</strong> 20 December 2026</p><p><strong>Age:</strong> 36 years, 6 months, 5 days · <strong>Total days:</strong> 13,337 · <strong>Total months:</strong> 438 · <strong>Total weeks:</strong> 1,905 · <strong>Total hours:</strong> 320,088 · <strong>Next birthday in:</strong> 177 days</p></div></p>
+<p>Check the borrowing by hand: from 15 June 2026 (the 36th birthday) to 20 December 2026 is 6 months and 5 days, which is exactly the months-and-days part of the answer. The totals are often the surprising part — 36 years sounds modest until you see it as more than thirteen thousand days.</p>
+<h2>When to use an age calculator</h2>
+<p>Exact ages matter wherever a threshold exists: school and sports-league eligibility cut-offs, the minimum age for a licence, exam or competition, pension and retirement dates, insurance applications, and medical or legal forms that ask for age in years and months rather than a rounded year. The 'age at date' field is what makes those checks possible in advance — a parent can confirm a child meets a 31 August cut-off before applying, and anyone can check the age they will be on the day a rule takes effect, instead of discovering a one-month shortfall afterwards.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>How do I calculate my age on a specific future date?</summary><p>Enter your date of birth, then change the second date ('Age at this date') to the future date you care about — the first day of a school year, a licence application date, or any other day. The breakdown updates immediately.</p></details><details><summary>Why do months and days not simply divide the total days?</summary><p>Because months have different lengths. The years-months-days breakdown borrows whole calendar months, while the total-days figure counts every actual day including leap days. Both are correct; they answer different questions.</p></details><details><summary>How are leap years handled?</summary><p>Every 29 February between the two dates is counted in the total days, because it was a real day lived. For the birthday countdown, a 29 February birthday is treated as falling on 1 March in non-leap years.</p></details><details><summary>Is my date of birth stored anywhere?</summary><p>No. The calculation runs entirely in your browser with JavaScript. The dates you enter never leave your device and are gone when you close the tab.</p></details></section>
+</article>
+<div class="related"><h2>Related date &amp; time calculators</h2><ul><li><a href="/days-between-dates.html">Days Between Dates</a> — Count the days between two dates, with weekdays and weekends split out.</li><li><a href="/time-duration-calculator.html">Time Duration Calculator</a> — Find the time between two clock times, in hours, minutes and seconds.</li><li><a href="/week-number-calculator.html">Week Number Calculator</a> — Find the ISO week number of any date, plus its day of the year.</li><li><a href="/business-days-calculator.html">Business Days Calculator</a> — Count working days between two dates, excluding weekends.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+function num(n){return n.toLocaleString("en-US");}
+function parseD(v){var p=v.split("-");if(p.length!==3)return null;return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));}
+function fmtD(d){return d.toISOString().slice(0,10);}
+var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function update(){
+  var dob=parseD(el("ag-dob").value), at=parseD(el("ag-at").value);
+  if(!dob||!at){el("ag-main").textContent="Please enter both dates.";return;}
+  if(at<dob){el("ag-main").textContent="The second date is before the date of birth — swap them to calculate an age.";return;}
+  var y=at.getUTCFullYear()-dob.getUTCFullYear();
+  var m=at.getUTCMonth()-dob.getUTCMonth();
+  var d=at.getUTCDate()-dob.getUTCDate();
+  if(d<0){m--;var prev=new Date(Date.UTC(at.getUTCFullYear(),at.getUTCMonth(),0));d+=prev.getUTCDate();}
+  if(m<0){y--;m+=12;}
+  el("ag-main").innerHTML="Age: <b>"+y+" years, "+m+" months, "+d+" days</b>";
+  var total=Math.round((at-dob)/86400000);
+  el("ag-days").textContent=num(total);
+  el("ag-months").textContent=num(y*12+m);
+  el("ag-weeks").textContent=num(Math.floor(total/7));
+  el("ag-hours").textContent=num(total*24);
+  var c=new Date(Date.UTC(at.getUTCFullYear(),dob.getUTCMonth(),dob.getUTCDate()));
+  if(c<at)c=new Date(Date.UTC(at.getUTCFullYear()+1,dob.getUTCMonth(),dob.getUTCDate()));
+  var nb=Math.round((c-at)/86400000);
+  el("ag-next").textContent=nb===0?"Today!":nb+(nb===1?" day":" days");
+  el("ag-dow").textContent=DAYS[dob.getUTCDay()];
+}
+el("ag-dob").addEventListener("input",update);
+el("ag-at").addEventListener("input",update);
+if(!el("ag-at").value){el("ag-at").value=fmtD(new Date());}
+update();
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Toolzuma — Free online tools &amp; calculators. Every tool runs in your browser: your text is never uploaded.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div>
+</div></footer>
+</body>
+</html>

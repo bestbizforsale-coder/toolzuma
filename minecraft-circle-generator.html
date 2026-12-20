@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minecraft Circle Generator — Block Circles &amp; Discs | Toolzuma</title>
+<meta name="description" content="Free Minecraft circle generator: choose a diameter and get a block-by-block circle outline or filled disc, drawn on a grid with the exact number of blocks needed.">
+<link rel="canonical" href="https://toolzuma.com/minecraft-circle-generator.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I build the circle in game?", "acceptedAnswer": {"@type": "Answer", "text": "Work one row at a time from the top row of the text map: # cells get a block, . cells stay empty. Many builders place the longest row and column first as guides (they pass through the centre), then fill quadrant by quadrant \u2014 the shape is symmetrical, so one correct quadrant can be mirrored to the other three."}}, {"@type": "Question", "name": "What is the difference between odd and even diameters?", "acceptedAnswer": {"@type": "Answer", "text": "Odd diameters (15, 21, 31\u2026) have a single centre block and mirror perfectly across both axes, which makes them easiest to build symmetrically. Even diameters centre on a 2\u00d72 group of blocks. Both work; odd sizes are more forgiving for towers and domes."}}, {"@type": "Question", "name": "Why does my circle look different from other generators?", "acceptedAnswer": {"@type": "Answer", "text": "Generators differ in the inside test \u2014 some use the cell's nearest edge or a slightly smaller effective radius, which changes which borderline cells are included, especially at small diameters. This one tests cell centres against the true radius, the most common convention. If you start a build with one generator, finish it with the same one."}}, {"@type": "Question", "name": "Can I make an ellipse or oval instead?", "acceptedAnswer": {"@type": "Answer", "text": "Not with this tool \u2014 it generates true circles, where width and height are equal. For an oval, generate two circles of different diameters and blend the halves, or scale a circle build in one direction by adding an extra column at the widest rows; a dedicated ellipse generator is on the Toolzuma list for a future release."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<nav class="main">
+<a href="/#text-tools">Text Tools</a>
+<a href="/#date-time-calculators">Date &amp; Time</a>
+<a href="/#math-calculators">Math</a>
+<a href="/#fitness-calculators">Fitness</a>
+<a href="/about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#creator-gaming-tools">Creator &amp; Gaming Tools</a> &rsaquo; Minecraft Circle Generator</p>
+<h1 class="tool-title">Minecraft Circle Generator</h1>
+<p class="lede">Choose a diameter and whether you want an outline or a filled disc, and get the exact block layout — drawn on a grid, counted, and written out as a text map you can build from row by row.</p>
+<div class="tool-box">
+<div class="fields">
+<div class="field"><label for="mc-d">Diameter (blocks)</label><input type="number" id="mc-d" value="15" min="1" max="100" step="1"></div>
+<div class="field"><label for="mc-mode">Shape</label><select id="mc-mode"><option value="outline" selected>Circle outline (hollow)</option><option value="filled">Filled disc</option></select></div>
+</div>
+<canvas class="mc" id="mc-canvas" width="450" height="450"></canvas>
+<div class="stats">
+<div class="stat"><b id="mc-blocks">0</b><span>Blocks needed</span></div>
+<div class="stat"><b id="mc-size">—</b><span>Grid size</span></div>
+</div>
+<pre class="gridmap" id="mc-map"></pre>
+<p class="note"># is a block, . is empty. Build one row at a time from the top; the grid is square, so the same map works from any side.</p>
+</div>
+<article class="content">
+<h2>What this Minecraft circle generator does</h2>
+<p>Minecraft has no circle block, so every round tower, dome base, lighthouse and portal ring is an illusion built from squares — and the craft is in knowing exactly which squares. Enter a diameter in blocks and choose an outline or a filled disc, and this generator draws the layout on a grid, counts the blocks you need, and writes the shape out as a text map (# for a block, . for empty) that you can follow row by row in game. Every diameter from 1 to 100 blocks is supported, odd and even.</p>
+<p>The outline is the shape most builders need: a one-block-thick ring for walls, towers and domes. The filled disc is its floor, roof or platform counterpart. Because both come from the same underlying circle, an outline and a disc of the same diameter always match at the edges — generate the ring for the wall and the disc for the roof of the same tower and they will meet cleanly.</p>
+<h2>How the circle is calculated</h2>
+<p>Each cell of the grid is tested against the equation of a circle. A cell counts as inside when the distance from its centre to the middle of the grid is no more than the radius: <code>dx² + dy² ≤ r²</code>, where dx and dy are the cell's offsets from the centre. That single test produces the filled disc. The <strong>outline</strong> then keeps only the inside cells that touch the outside — any filled cell with an empty (or off-grid) neighbour up, down, left or right — which leaves a ring exactly one block thick everywhere, including the diagonals.</p>
+<p>Two consequences are worth knowing. First, <strong>even diameters have no single centre block</strong> — the centre falls on the corner where four blocks meet, so even circles are built around a 2×2 heart. Second, small circles are unavoidably crude: below about 7 blocks across there are not enough cells to suggest roundness. From about 11 blocks up, the illusion starts to work; from 21, it reads as genuinely round at a distance.</p>
+<h2>A worked example</h2>
+<p><div class="example"><p><strong>Diameter:</strong> 15 blocks</p><p><strong>Outline:</strong> 40 blocks · <strong>Filled disc:</strong> 177 blocks</p></div></p>
+<p>Those two numbers plan a build between them: a 15-wide round tower needs 40 blocks per layer of wall — 400 blocks, a little over six stacks, for every ten layers, before windows and doors — and 177 blocks for each solid floor. The same check at 16 blocks wide gives 44 blocks for the outline and 208 for the disc; notice the disc grows much faster than the ring as diameter rises, because area grows with the square of the radius while the outline only grows in proportion to it.</p>
+<h2>When to use a circle generator</h2>
+<p>Round towers and castle turrets are the classic use, followed by dome bases (each horizontal slice of a dome is a circle of shrinking diameter — generate each layer), lighthouse and silo bodies, circular rooms and arenas, Nether portal rings, round farms and crop circles, and the curved hull sections of ships and airships. Planners also use the block count before they start: knowing a build needs 40 blocks a layer in a specific material settles whether the quarry trip comes first. Generate the largest diameter first and work down — mistakes are cheapest at the planning stage, not at layer thirty.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>How do I build the circle in game?</summary><p>Work one row at a time from the top row of the text map: # cells get a block, . cells stay empty. Many builders place the longest row and column first as guides (they pass through the centre), then fill quadrant by quadrant — the shape is symmetrical, so one correct quadrant can be mirrored to the other three.</p></details><details><summary>What is the difference between odd and even diameters?</summary><p>Odd diameters (15, 21, 31…) have a single centre block and mirror perfectly across both axes, which makes them easiest to build symmetrically. Even diameters centre on a 2×2 group of blocks. Both work; odd sizes are more forgiving for towers and domes.</p></details><details><summary>Why does my circle look different from other generators?</summary><p>Generators differ in the inside test — some use the cell's nearest edge or a slightly smaller effective radius, which changes which borderline cells are included, especially at small diameters. This one tests cell centres against the true radius, the most common convention. If you start a build with one generator, finish it with the same one.</p></details><details><summary>Can I make an ellipse or oval instead?</summary><p>Not with this tool — it generates true circles, where width and height are equal. For an oval, generate two circles of different diameters and blend the halves, or scale a circle build in one direction by adding an extra column at the widest rows; a dedicated ellipse generator is on the Toolzuma list for a future release.</p></details></section>
+</article>
+<div class="related"><h2>Related creator &amp; gaming tools</h2><ul><li><a href="/percentage-calculator.html">Percentage Calculator</a> — Calculate percentages three ways: part of a number, proportion, and change.</li><li><a href="/random-number-generator.html">Random Number Generator</a> — Generate random numbers in any range, unique or sorted if you need.</li><li><a href="/aspect-ratio-calculator.html">Aspect Ratio Calculator</a> — Find the aspect ratio of any resolution or size, and resize without distortion.</li><li><a href="/ppi-calculator.html">PPI Calculator</a> — Calculate pixels per inch for any screen from its resolution and diagonal size.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+function compute(d,mode){
+  var c=(d-1)/2, r=d/2;
+  var filled=[], y, x, dx, dy;
+  for(y=0;y<d;y++){filled.push([]);for(x=0;x<d;x++){dx=x-c;dy=y-c;filled[y].push(dx*dx+dy*dy<=r*r+1e-9);}}
+  var out=[], blocks=0;
+  for(y=0;y<d;y++){out.push([]);for(x=0;x<d;x++){
+    var f=filled[y][x];
+    if(mode==="outline"&&f){
+      var edge=(x===0||y===0||x===d-1||y===d-1)||!(filled[y-1][x]&&filled[y+1][x]&&filled[y][x-1]&&filled[y][x+1]);
+      f=edge;
+    }
+    out[y].push(f);if(f)blocks++;
+  }}
+  return {grid:out,blocks:blocks};
+}
+function update(){
+  var d=parseInt(el("mc-d").value,10);
+  if(isNaN(d)||d<1){el("mc-blocks").textContent="0";return;}
+  if(d>100){d=100;el("mc-d").value=100;}
+  var mode=el("mc-mode").value;
+  var res=compute(d,mode);
+  el("mc-blocks").textContent=res.blocks.toLocaleString("en-US");
+  el("mc-size").textContent=d+" × "+d;
+  var rows=[];
+  for(var y=0;y<d;y++){var row="";for(var x=0;x<d;x++){row+=res.grid[y][x]?"#":".";}rows.push(row);}
+  el("mc-map").textContent=rows.join("\n");
+  var cv=el("mc-canvas");
+  var cell=Math.max(2,Math.floor(460/d));
+  cv.width=cell*d;cv.height=cell*d;
+  var ctx=cv.getContext("2d");
+  ctx.fillStyle="#ffffff";ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.fillStyle="#0b6e4f";
+  for(var yy=0;yy<d;yy++)for(var xx=0;xx<d;xx++){if(res.grid[yy][xx])ctx.fillRect(xx*cell,yy*cell,cell,cell);}
+}
+el("mc-d").addEventListener("input",update);
+el("mc-mode").addEventListener("change",update);
+update();
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Toolzuma — Free online tools &amp; calculators. Every tool runs in your browser: your text is never uploaded.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div>
+</div></footer>
+</body>
+</html>

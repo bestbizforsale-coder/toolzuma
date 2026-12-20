@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ratio Calculator — Simplify Ratios &amp; Solve Proportions | Toolzuma</title>
+<meta name="description" content="Free ratio calculator: simplify any ratio to its lowest terms, see each part as a percentage of the whole, and solve proportions to find a missing value.">
+<link rel="canonical" href="https://toolzuma.com/ratio-calculator.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I simplify a ratio?", "acceptedAnswer": {"@type": "Answer", "text": "Divide both sides by the greatest number that divides both (their greatest common divisor). 48 : 36 divides by 12 to give 4 : 3. If the sides share no divisor above 1, the ratio is already in its simplest form."}}, {"@type": "Question", "name": "How is a ratio different from a fraction?", "acceptedAnswer": {"@type": "Answer", "text": "A fraction compares a part to a whole (3/4 of a pizza); a ratio compares part to part (3 parts cheese to 4 parts dough). They convert into each other \u2014 the ratio 3 : 4 corresponds to the fractions 3/7 and 4/7 of the total \u2014 which is why this page shows each part as a percentage of the whole."}}, {"@type": "Question", "name": "Can ratios have decimals or more than two parts?", "acceptedAnswer": {"@type": "Answer", "text": "Decimals work fine here \u2014 2.5 : 1.5 simplifies conceptually to 5 : 3 by doubling. This calculator handles two-part ratios, which cover the great majority of everyday uses; three-part ratios (like 2 : 3 : 5 for mixtures) extend the same method."}}, {"@type": "Question", "name": "Why is my scaled value not just the original plus the difference?", "acceptedAnswer": {"@type": "Answer", "text": "Because ratios preserve multiplication, not addition. Scaling 4 : 3 by using 20 of the first part multiplies it by 5, so the second part must also multiply by 5: 15, not 19. Adding the same amount to both sides changes the relationship."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<nav class="main">
+<a href="/#text-tools">Text Tools</a>
+<a href="/#date-time-calculators">Date &amp; Time</a>
+<a href="/#math-calculators">Math</a>
+<a href="/#fitness-calculators">Fitness</a>
+<a href="/about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#math-calculators">Math Calculators</a> &rsaquo; Ratio Calculator</p>
+<h1 class="tool-title">Ratio Calculator</h1>
+<p class="lede">Simplify a ratio to its lowest terms and see what share of the whole each part represents — then use the proportion solver to scale a ratio up or down and find a missing value.</p>
+<div class="tool-box">
+<div class="field"><label>Simplify the ratio <input type="number" id="ra-a" value="48" step="any" style="width:100px"> : <input type="number" id="ra-b" value="36" step="any" style="width:100px"></label></div>
+<div class="result" id="ra-out">—</div>
+<div class="stats">
+<div class="stat"><b id="ra-pa">—</b><span>First part of total</span></div>
+<div class="stat"><b id="ra-pb">—</b><span>Second part of total</span></div>
+<div class="stat"><b id="ra-dec">—</b><span>First ÷ second</span></div>
+</div>
+<div class="field"><label>Solve a proportion: <input type="number" id="ra2-a" value="4" step="any" style="width:80px"> : <input type="number" id="ra2-b" value="3" step="any" style="width:80px"> = <input type="number" id="ra2-c" value="20" step="any" style="width:80px"> : x</label></div>
+<div class="result" id="ra2-out">—</div>
+</div>
+<article class="content">
+<h2>What this ratio calculator does</h2>
+<p>A ratio compares two quantities — 48 to 36, 4 to 3, 16 to 9 — and this calculator does the two jobs ratios always need. The <strong>simplifier</strong> reduces any ratio to its lowest terms and shows what percentage of the whole each part represents, which is the form recipes, mixing instructions and screen sizes are quoted in. The <strong>proportion solver</strong> scales a known ratio to a new size: if 4 : 3 corresponds to 20 : x, it finds x. Between them they cover nearly every ratio question outside a maths classroom.</p>
+<p>Percentages of the whole are the bridge between ratios and intuition. A ratio of 48 : 36 is hard to feel; the same split expressed as 57.14% to 42.86% is immediately clear, and it is the form you need when the whole is money, mixture or votes and the parts have to add up to everything.</p>
+<h2>How ratios are simplified and scaled</h2>
+<p>Simplifying works exactly like simplifying a fraction: divide both sides by their <strong>greatest common divisor</strong>, the largest number dividing both. For 48 and 36 that divisor is 12, giving 4 : 3. The ratio has not changed — 48 : 36 and 4 : 3 describe the same relationship — it is simply written in its smallest whole numbers. Each part's share of the whole is that part divided by the total of both parts: 48 ÷ 84 = 57.14%.</p>
+<p>Scaling uses the defining property of a proportion: the two ratios are equal as fractions, so <code>x = (second part × new first part) ÷ original first part</code>. For 4 : 3 = 20 : x, that is (3 × 20) ÷ 4 = 15. The method is identical whether you are scaling a recipe from 4 servings to 20, enlarging a photo, or converting a map scale — the relationship stays fixed while the sizes move.</p>
+<h2>Worked examples</h2>
+<p><div class="example"><p><strong>Simplify:</strong> 48 : 36 → <strong>4 : 3</strong>, which is 57.14% to 42.86% of the whole, and 48 ÷ 36 = 1.33.</p><p><strong>Solve:</strong> 4 : 3 = 20 : x → <strong>x = 15</strong>.</p></div></p>
+<p>The second example is the recipe-scaling pattern in miniature: a mix that uses ingredients in the proportion 4 : 3, made with 20 units of the first ingredient, needs 15 of the second — not 19, which is the answer the common 'add the same amount' mistake produces. Ratios scale by multiplying, never by adding.</p>
+<h2>When to use a ratio calculator</h2>
+<p>Cooking and mixing lead the list: scaling recipes, diluting concentrates, mixing fuel, paint and concrete. Screens and images follow — the aspect ratio of a video or a print is a ratio, and resizing one side means solving a proportion for the other. Maps and scale models, gear and pulley combinations, financial splits between partners, and classroom maths all use the same two operations. If a problem contains the words 'for every' or 'in proportion', it is one of the two calculations on this page.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>How do I simplify a ratio?</summary><p>Divide both sides by the greatest number that divides both (their greatest common divisor). 48 : 36 divides by 12 to give 4 : 3. If the sides share no divisor above 1, the ratio is already in its simplest form.</p></details><details><summary>How is a ratio different from a fraction?</summary><p>A fraction compares a part to a whole (3/4 of a pizza); a ratio compares part to part (3 parts cheese to 4 parts dough). They convert into each other — the ratio 3 : 4 corresponds to the fractions 3/7 and 4/7 of the total — which is why this page shows each part as a percentage of the whole.</p></details><details><summary>Can ratios have decimals or more than two parts?</summary><p>Decimals work fine here — 2.5 : 1.5 simplifies conceptually to 5 : 3 by doubling. This calculator handles two-part ratios, which cover the great majority of everyday uses; three-part ratios (like 2 : 3 : 5 for mixtures) extend the same method.</p></details><details><summary>Why is my scaled value not just the original plus the difference?</summary><p>Because ratios preserve multiplication, not addition. Scaling 4 : 3 by using 20 of the first part multiplies it by 5, so the second part must also multiply by 5: 15, not 19. Adding the same amount to both sides changes the relationship.</p></details></section>
+</article>
+<div class="related"><h2>Related math calculators</h2><ul><li><a href="/percentage-calculator.html">Percentage Calculator</a> — Calculate percentages three ways: part of a number, proportion, and change.</li><li><a href="/average-calculator.html">Average Calculator</a> — Get the mean, median, mode, sum, count and range of a list of numbers.</li><li><a href="/fraction-calculator.html">Fraction Calculator</a> — Add, subtract, multiply and divide fractions, with simplified results.</li><li><a href="/aspect-ratio-calculator.html">Aspect Ratio Calculator</a> — Find the aspect ratio of any resolution or size, and resize without distortion.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t;}return a||1;}
+function trimNum(x){if(!isFinite(x))return "—";return String(Math.round(x*100)/100);}
+function update(){
+  var a=parseFloat(el("ra-a").value), b=parseFloat(el("ra-b").value);
+  if(isNaN(a)||isNaN(b)||a<0||b<0||(a===0&&b===0)){el("ra-out").textContent="Enter two numbers (at least one above zero).";el("ra-pa").textContent="—";el("ra-pb").textContent="—";el("ra-dec").textContent="—";}
+  else{
+    var ai=a, bi=b;
+    if(!(Number.isInteger(a)&&Number.isInteger(b))&&Math.abs(a*100-Math.round(a*100))<1e-9&&Math.abs(b*100-Math.round(b*100))<1e-9){ai=Math.round(a*100);bi=Math.round(b*100);}
+    var g=gcd(ai,bi);
+    var sa=ai/g, sb=bi/g;
+    el("ra-out").innerHTML="Simplified ratio: <b>"+trimNum(sa)+" : "+trimNum(sb)+"</b>";
+    var tot=a+b;
+    el("ra-pa").textContent=tot>0?trimNum(a/tot*100)+"%":"—";
+    el("ra-pb").textContent=tot>0?trimNum(b/tot*100)+"%":"—";
+    el("ra-dec").textContent=b!==0?trimNum(a/b):"—";
+  }
+  var a2=parseFloat(el("ra2-a").value), b2=parseFloat(el("ra2-b").value), c2=parseFloat(el("ra2-c").value);
+  if(isNaN(a2)||isNaN(b2)||isNaN(c2)||a2===0){el("ra2-out").textContent="Enter all three numbers (the first cannot be zero).";}
+  else{el("ra2-out").innerHTML="x = <b>"+trimNum(b2*c2/a2)+"</b>, so the scaled ratio is "+trimNum(c2)+" : "+trimNum(b2*c2/a2);}
+}
+["ra-a","ra-b","ra2-a","ra2-b","ra2-c"].forEach(function(id){el(id).addEventListener("input",update);});
+update();
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Toolzuma — Free online tools &amp; calculators. Every tool runs in your browser: your text is never uploaded.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div>
+</div></footer>
+</body>
+</html>

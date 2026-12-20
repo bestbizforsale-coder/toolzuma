@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time Duration Calculator — Hours Between Times | Toolzuma</title>
+<meta name="description" content="Free time duration calculator: enter a start time and an end time to get the duration in hours and minutes, total minutes, total seconds and decimal hours.">
+<link rel="canonical" href="https://toolzuma.com/time-duration-calculator.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I handle a period that crosses midnight?", "acceptedAnswer": {"@type": "Answer", "text": "Just enter the times as they appear on the clock. If the end time is earlier than the start time, the calculator assumes the period runs into the next day and adds 24 hours, and it tells you it has done so."}}, {"@type": "Question", "name": "Why is 30 minutes shown as 0.5 hours and not 0.30?", "acceptedAnswer": {"@type": "Answer", "text": "Because decimal hours divide the hour into hundredths while minutes divide it into sixtieths. Thirty minutes is half an hour \u2014 0.5. Fifteen minutes is 0.25 and forty-five minutes is 0.75. This is the conversion payroll systems use."}}, {"@type": "Question", "name": "Can I calculate durations longer than 24 hours?", "acceptedAnswer": {"@type": "Answer", "text": "This tool is designed for periods within a day, including overnight ones. For spans of whole days, use the days between dates calculator, which counts calendar days, weekdays and weekends between two dates."}}, {"@type": "Question", "name": "Does it account for breaks?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 it measures the full span between the two times. For a shift with an unpaid break, calculate the segments before and after the break separately and add the durations, or move the end time back by the break length."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<nav class="main">
+<a href="/#text-tools">Text Tools</a>
+<a href="/#date-time-calculators">Date &amp; Time</a>
+<a href="/#math-calculators">Math</a>
+<a href="/#fitness-calculators">Fitness</a>
+<a href="/about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#date-time-calculators">Date &amp; Time Calculators</a> &rsaquo; Time Duration Calculator</p>
+<h1 class="tool-title">Time Duration Calculator</h1>
+<p class="lede">Enter a start time and an end time to get the duration between them — as hours and minutes, total minutes, total seconds and decimal hours for timesheets.</p>
+<div class="tool-box">
+<div class="fields">
+<div class="field"><label for="td-start">Start time</label><input type="time" id="td-start" value="09:15"></div>
+<div class="field"><label for="td-end">End time</label><input type="time" id="td-end" value="17:45"></div>
+</div>
+<div class="result" id="td-main">—</div>
+<div class="stats">
+<div class="stat"><b id="td-mins">0</b><span>Total minutes</span></div>
+<div class="stat"><b id="td-secs">0</b><span>Total seconds</span></div>
+<div class="stat"><b id="td-dec">0</b><span>Decimal hours</span></div>
+</div>
+<p class="note" id="td-note"></p>
+</div>
+<article class="content">
+<h2>What this time duration calculator does</h2>
+<p>This calculator finds the length of time between two clock times — the length of a work shift, a journey, a meeting, a study session or a night's sleep. Enter the start and end and it reports the duration four ways: hours and minutes for humans, total minutes and total seconds for anything that bills or logs by them, and decimal hours for timesheets and invoices, where 8 hours 30 minutes has to become 8.5.</p>
+<p>If the end time is earlier than the start time, the calculator treats the period as running overnight and adds 24 hours — the right reading for night shifts, red-eye flights and anything else that crosses midnight — and tells you it has done so, so a surprising result is never silent.</p>
+<h2>How the duration is calculated</h2>
+<p>Both times are converted into minutes since midnight: 09:15 becomes 555 and 17:45 becomes 1,065. The duration is the difference — 510 minutes — which is then expressed in each format: 510 ÷ 60 gives 8 hours with 30 minutes remaining; 510 × 60 gives 30,600 seconds; and 510 ÷ 60 as a decimal gives exactly 8.5 hours. Converting through a single unit first is what keeps the arithmetic honest, because subtracting clock times directly invites the classic error of treating 45 minutes past the hour as 0.45 of an hour.</p>
+<p>That decimal trap deserves emphasis, because it is the most common timesheet mistake: <strong>minutes are sixtieths, not hundredths</strong>. Thirty minutes is 0.5 hours, fifteen minutes is 0.25, and forty-five minutes is 0.75 — not 0.45. The decimal figure this calculator shows uses the correct conversion, which is why payroll systems agree with it.</p>
+<h2>A worked example</h2>
+<p><div class="example"><p><strong>Start:</strong> 09:15 · <strong>End:</strong> 17:45</p><p><strong>Duration:</strong> 8 h 30 min · <strong>Total minutes:</strong> 510 · <strong>Total seconds:</strong> 30,600 · <strong>Decimal hours:</strong> 8.5</p></div></p>
+<p>That is a standard working day with a lunch break already removed — and notice how clean the decimal is. Compare a shift ending at 17:40 instead: the duration becomes 8 h 25 min, which is 8.42 decimal hours, not 8.25. Five minutes of clock time is a twelfth of an hour, and the decimal shows it.</p>
+<h2>When to calculate time duration</h2>
+<p>Timesheets and freelance invoicing are the everyday use: hours worked, converted to the decimal format payroll and clients expect. The same calculation covers shift lengths and overtime, journey and layover planning, study and practice logs, meeting audits (the recurring 45-minute call that is really 52), sleep tracking, and laboratory or cooking processes timed between two readings. Anywhere a duration crosses an hour boundary — or midnight — doing it by subtraction in your head is how small, compounding errors get into pay and schedules.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>How do I handle a period that crosses midnight?</summary><p>Just enter the times as they appear on the clock. If the end time is earlier than the start time, the calculator assumes the period runs into the next day and adds 24 hours, and it tells you it has done so.</p></details><details><summary>Why is 30 minutes shown as 0.5 hours and not 0.30?</summary><p>Because decimal hours divide the hour into hundredths while minutes divide it into sixtieths. Thirty minutes is half an hour — 0.5. Fifteen minutes is 0.25 and forty-five minutes is 0.75. This is the conversion payroll systems use.</p></details><details><summary>Can I calculate durations longer than 24 hours?</summary><p>This tool is designed for periods within a day, including overnight ones. For spans of whole days, use the days between dates calculator, which counts calendar days, weekdays and weekends between two dates.</p></details><details><summary>Does it account for breaks?</summary><p>No — it measures the full span between the two times. For a shift with an unpaid break, calculate the segments before and after the break separately and add the durations, or move the end time back by the break length.</p></details></section>
+</article>
+<div class="related"><h2>Related date &amp; time calculators</h2><ul><li><a href="/reading-time-calculator.html">Reading Time Calculator</a> — Estimate reading and speaking time from a word count and your speed.</li><li><a href="/age-calculator.html">Age Calculator</a> — Work out an exact age in years, months and days from a date of birth.</li><li><a href="/days-between-dates.html">Days Between Dates</a> — Count the days between two dates, with weekdays and weekends split out.</li><li><a href="/business-days-calculator.html">Business Days Calculator</a> — Count working days between two dates, excluding weekends.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+function num(n){return n.toLocaleString("en-US");}
+function parseT(v){var p=v.split(":");if(p.length<2)return null;return (+p[0])*60+(+p[1]);}
+function update(){
+  var s=parseT(el("td-start").value), e=parseT(el("td-end").value);
+  if(s===null||e===null){el("td-main").textContent="Please enter both times.";return;}
+  var diff=e-s;
+  el("td-note").textContent="";
+  if(diff<0){diff+=1440;el("td-note").textContent="The end time is earlier than the start time, so it is treated as falling on the next day (an overnight period).";}
+  var h=Math.floor(diff/60), m=diff%60;
+  el("td-main").innerHTML="Duration: <b>"+h+" h "+(m<10?"0":"")+m+" min</b>";
+  el("td-mins").textContent=num(diff);
+  el("td-secs").textContent=num(diff*60);
+  el("td-dec").textContent=(diff/60).toFixed(2).replace(/\.?0+$/,"");
+}
+el("td-start").addEventListener("input",update);
+el("td-end").addEventListener("input",update);
+update();
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Toolzuma — Free online tools &amp; calculators. Every tool runs in your browser: your text is never uploaded.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Running Pace Calculator — Pace, Finish Time &amp; Speed | Toolzuma</title>
+<meta name="description" content="Free running pace calculator: enter a distance and time to get pace per kilometre and per mile plus speed, or enter a distance and pace to predict your finish time.">
+<link rel="canonical" href="https://toolzuma.com/running-pace-calculator.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good running pace?", "acceptedAnswer": {"@type": "Answer", "text": "It depends entirely on the runner and the distance. For context: 6:00/km is a comfortable recreational pace, 5:00/km is a solid club-runner pace for 10K, and elite marathoners run near 2:55/km. Your good pace is the one you can sustain evenly for the distance you are running."}}, {"@type": "Question", "name": "How do I convert pace per kilometre to pace per mile?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the kilometre pace by 1.60934. A 5:00/km pace becomes about 8:03 per mile. This calculator shows both at once, so no manual conversion is needed."}}, {"@type": "Question", "name": "What pace do I need for a sub-4-hour marathon?", "acceptedAnswer": {"@type": "Answer", "text": "Four hours over 42.195 km is 5:41 per kilometre (about 9:09 per mile). Enter 42.195 km in finish-time mode and adjust the pace until the prediction lands where you want it \u2014 5:40/km gives about 3:59:06, a small buffer under the barrier."}}, {"@type": "Question", "name": "Why does my watch show a different pace?", "acceptedAnswer": {"@type": "Answer", "text": "GPS watches report pace over a recent moving window and smooth it, and GPS distance itself can drift by 1\u20132%, especially on twisty or tree-covered routes. This calculator uses the exact distance you enter, so for race analysis the official distance and your chip time give the most reliable figure."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<nav class="main">
+<a href="/#text-tools">Text Tools</a>
+<a href="/#date-time-calculators">Date &amp; Time</a>
+<a href="/#math-calculators">Math</a>
+<a href="/#fitness-calculators">Fitness</a>
+<a href="/about.html">About</a>
+</nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#fitness-calculators">Fitness Calculators</a> &rsaquo; Running Pace Calculator</p>
+<h1 class="tool-title">Running Pace Calculator</h1>
+<p class="lede">Two calculations every runner needs: your pace (and speed) from a distance and a time — or your predicted finish time from a distance and a target pace.</p>
+<div class="tool-box">
+<div class="field"><label for="rp-mode">What do you want to calculate?</label><select id="rp-mode"><option value="pace" selected>Pace from distance &amp; time</option><option value="time">Finish time from distance &amp; pace</option></select></div>
+<div id="rp-wrap-pace">
+<div class="fields">
+<div class="field"><label for="rp-dist">Distance</label><input type="number" id="rp-dist" value="10" step="any"></div>
+<div class="field"><label for="rp-distunit">Distance unit</label><select id="rp-distunit"><option value="km" selected>Kilometres</option><option value="mi">Miles</option></select></div>
+<div class="field"><label for="rp-h">Time — hours</label><input type="number" id="rp-h" value="0" min="0"></div>
+<div class="field"><label for="rp-m">Minutes</label><input type="number" id="rp-m" value="50" min="0"></div>
+<div class="field"><label for="rp-s">Seconds</label><input type="number" id="rp-s" value="0" min="0"></div>
+</div>
+<div class="result" id="rp-out">—</div>
+<div class="stats">
+<div class="stat"><b id="rp-pacekm">—</b><span>Pace per km</span></div>
+<div class="stat"><b id="rp-pacemi">—</b><span>Pace per mile</span></div>
+<div class="stat"><b id="rp-speedkmh">—</b><span>Speed (km/h)</span></div>
+<div class="stat"><b id="rp-speedmph">—</b><span>Speed (mph)</span></div>
+</div>
+</div>
+<div id="rp-wrap-time" style="display:none">
+<div class="fields">
+<div class="field"><label for="rp2-dist">Distance</label><input type="number" id="rp2-dist" value="42.195" step="any"></div>
+<div class="field"><label for="rp2-distunit">Distance unit</label><select id="rp2-distunit"><option value="km" selected>Kilometres</option><option value="mi">Miles</option></select></div>
+<div class="field"><label for="rp2-pmin">Pace — minutes</label><input type="number" id="rp2-pmin" value="5" min="0"></div>
+<div class="field"><label for="rp2-psec">Pace — seconds</label><input type="number" id="rp2-psec" value="30" min="0"></div>
+<div class="field"><label for="rp2-per">Pace per</label><select id="rp2-per"><option value="km" selected>Kilometre</option><option value="mi">Mile</option></select></div>
+</div>
+<div class="result" id="rp2-out">—</div>
+<div class="stats">
+<div class="stat"><b id="rp2-totmin">—</b><span>Total minutes</span></div>
+<div class="stat"><b id="rp2-totsec">—</b><span>Total seconds</span></div>
+</div>
+</div>
+<p class="note">Common race distances: 5K = 5 km · 10K = 10 km · half marathon = 21.0975 km · marathon = 42.195 km (26.22 miles).</p>
+</div>
+<article class="content">
+<h2>What this running pace calculator does</h2>
+<p>Pace is the language runners actually plan in — not speed, but minutes per kilometre or per mile. This calculator works in both directions. In <strong>pace mode</strong>, enter a distance and the time it took (or a time you are targeting) and get your pace per kilometre and per mile, plus your speed in km/h and mph for treadmill settings. In <strong>finish-time mode</strong>, enter a distance and the pace you intend to hold, and get your predicted finish time — the calculation behind every race plan and every 'can I break four hours?' conversation.</p>
+<p>Both directions use exact race distances, and the note under the tool lists them: a marathon is 42.195 km, a half is 21.0975 km. Using 42 km instead of 42.195 costs about a minute at typical paces — small, but exactly the kind of small that decides whether a target is met.</p>
+<h2>How pace, time and speed convert</h2>
+<p>The three quantities are one fact stated three ways. <strong>Pace</strong> is time divided by distance: 50 minutes over 10 km is 5 minutes per kilometre. <strong>Finish time</strong> is pace multiplied by distance: 5:30 per kilometre over 42.195 km is 232 minutes. <strong>Speed</strong> is pace turned inside out — a 5:00 kilometre is covered in a twelfth of an hour, so the speed is 12 km/h. Converting pace between kilometres and miles multiplies by 1.60934, the number of kilometres in a mile: a 5:00/km pace is an 8:03/mile pace, which is why mile-based targets always look slower than they feel.</p>
+<p>A practical warning about even pacing: these calculations assume a perfectly steady pace, and real races are not run that way — crowds, hills, weather and fatigue all bend the line. Treat a prediction as the centre of a range, and if you are planning a race, holding a few seconds per kilometre in reserve for the second half is what experienced runners do with exactly this number.</p>
+<h2>Worked examples</h2>
+<p><div class="example"><p><strong>Pace mode:</strong> 10 km in 50:00 → <strong>5:00 per km</strong> · <strong>8:03 per mile</strong> · 12 km/h · 7.46 mph</p><p><strong>Finish-time mode:</strong> a marathon (42.195 km) at 5:30 per km → <strong>3:52:04</strong></p></div></p>
+<p>Check the first by hand: 50 minutes ÷ 10 km is 5 minutes per kilometre, and 5 × 1.60934 ≈ 8.05 minutes per mile — 8 minutes and about 3 seconds. The marathon example shows the multiplication in the other direction: 5.5 minutes × 42.195 = 232.07 minutes, which is 3 hours, 52 minutes and 4 seconds. Four seconds past the neat number, and the reason serious runners calculate with the exact distance.</p>
+<h2>When to calculate pace</h2>
+<p>Before a race, to turn a goal time into the per-kilometre pace that must appear on your watch — and to discover, weeks in advance, whether that pace is realistic. After a run, to make sense of a result in the other unit system: US races report miles, European races kilometres, and comparing performances across them needs the conversion. On the treadmill, where the dial reads speed but your plan reads pace. And in training plans generally, where sessions are prescribed as 'threshold pace' or 'marathon pace' and every one of those phrases is this calculation with a distance attached. General information only — not coaching or medical advice.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>What is a good running pace?</summary><p>It depends entirely on the runner and the distance. For context: 6:00/km is a comfortable recreational pace, 5:00/km is a solid club-runner pace for 10K, and elite marathoners run near 2:55/km. Your good pace is the one you can sustain evenly for the distance you are running.</p></details><details><summary>How do I convert pace per kilometre to pace per mile?</summary><p>Multiply the kilometre pace by 1.60934. A 5:00/km pace becomes about 8:03 per mile. This calculator shows both at once, so no manual conversion is needed.</p></details><details><summary>What pace do I need for a sub-4-hour marathon?</summary><p>Four hours over 42.195 km is 5:41 per kilometre (about 9:09 per mile). Enter 42.195 km in finish-time mode and adjust the pace until the prediction lands where you want it — 5:40/km gives about 3:59:06, a small buffer under the barrier.</p></details><details><summary>Why does my watch show a different pace?</summary><p>GPS watches report pace over a recent moving window and smooth it, and GPS distance itself can drift by 1–2%, especially on twisty or tree-covered routes. This calculator uses the exact distance you enter, so for race analysis the official distance and your chip time give the most reliable figure.</p></details></section>
+</article>
+<div class="related"><h2>Related fitness calculators</h2><ul><li><a href="/time-duration-calculator.html">Time Duration Calculator</a> — Find the time between two clock times, in hours, minutes and seconds.</li><li><a href="/calorie-deficit-calculator.html">Calorie Deficit Calculator</a> — Estimate daily calories for weight loss from your maintenance level and deficit.</li><li><a href="/tdee-calculator.html">TDEE Calculator</a> — Calculate your total daily energy expenditure at every activity level.</li><li><a href="/bmi-calculator.html">BMI Calculator</a> — Calculate your body mass index and see the healthy weight range for your height.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+function num(n){return n.toLocaleString("en-US");}
+function pad(n){return (n<10?"0":"")+n;}
+function fmtPace(sec){
+  if(!isFinite(sec)||sec<=0)return "—";
+  var s=Math.round(sec);
+  return Math.floor(s/60)+":"+pad(s%60);
+}
+function fmtHMS(sec){
+  var s=Math.round(sec);
+  var h=Math.floor(s/3600), m=Math.floor((s%3600)/60), ss=s%60;
+  return h+":"+pad(m)+":"+pad(ss);
+}
+function update(){
+  var mode=el("rp-mode").value;
+  el("rp-wrap-pace").style.display=mode==="pace"?"":"none";
+  el("rp-wrap-time").style.display=mode==="time"?"":"none";
+  if(mode==="pace"){
+    var d=parseFloat(el("rp-dist").value)||0;
+    var km=el("rp-distunit").value==="mi"?d*1.609344:d;
+    var secs=(parseFloat(el("rp-h").value)||0)*3600+(parseFloat(el("rp-m").value)||0)*60+(parseFloat(el("rp-s").value)||0);
+    if(km<=0||secs<=0){el("rp-out").textContent="Enter a distance and a time above zero.";return;}
+    var perKm=secs/km, perMi=secs/(km/1.609344);
+    var kmh=km/(secs/3600), mph=kmh/1.609344;
+    el("rp-pacekm").textContent=fmtPace(perKm);
+    el("rp-pacemi").textContent=fmtPace(perMi);
+    el("rp-speedkmh").textContent=(Math.round(kmh*100)/100);
+    el("rp-speedmph").textContent=(Math.round(mph*100)/100);
+    el("rp-out").innerHTML="Your pace: <b>"+fmtPace(perKm)+" per km</b> · <b>"+fmtPace(perMi)+" per mile</b>";
+  }else{
+    var d2=parseFloat(el("rp2-dist").value)||0;
+    var km2=el("rp2-distunit").value==="mi"?d2*1.609344:d2;
+    var paceSec=(parseFloat(el("rp2-pmin").value)||0)*60+(parseFloat(el("rp2-psec").value)||0);
+    var distInPer=el("rp2-per").value==="km"?km2:km2/1.609344;
+    if(km2<=0||paceSec<=0){el("rp2-out").textContent="Enter a distance and a pace above zero.";return;}
+    var total=paceSec*distInPer;
+    el("rp2-out").innerHTML="Predicted finish time: <b>"+fmtHMS(total)+"</b>";
+    el("rp2-totmin").textContent=num(Math.round(total/60*100)/100);
+    el("rp2-totsec").textContent=num(Math.round(total));
+  }
+}
+["rp-mode","rp-dist","rp-distunit","rp-h","rp-m","rp-s","rp2-dist","rp2-distunit","rp2-pmin","rp2-psec","rp2-per"].forEach(function(id){el(id).addEventListener("input",update);el(id).addEventListener("change",update);});
+update();
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div>© 2026 Toolzuma — Free online tools &amp; calculators. Every tool runs in your browser: your text is never uploaded.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div>
+</div></footer>
+</body>
+</html>
