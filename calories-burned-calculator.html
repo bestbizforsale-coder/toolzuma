@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calories Burned Calculator — By Activity, Weight &amp; Time | Toolzuma</title>
+<meta name="description" content="Free calories burned calculator: pick an activity, enter your weight and duration to estimate calories burned using standard MET values, with a worked running example.">
+<link rel="canonical" href="https://toolzuma.com/calories-burned-calculator.html">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How accurate is a calories burned calculator?", "acceptedAnswer": {"@type": "Answer", "text": "MET-based estimates are typically within about 10\u201320% for an average person at the stated pace, but individual burn varies with fitness, intensity, terrain and temperature. Treat the result as a planning estimate, not a measurement."}}, {"@type": "Question", "name": "Why does body weight change calories burned?", "acceptedAnswer": {"@type": "Answer", "text": "Moving a heavier body takes more energy, so the MET formula multiplies by weight in kilograms. A 90 kg person burns roughly 29% more than a 70 kg person doing the same activity for the same time."}}, {"@type": "Question", "name": "What is a MET?", "acceptedAnswer": {"@type": "Answer", "text": "A MET (metabolic equivalent of task) expresses intensity as a multiple of resting energy use. Sitting quietly is 1 MET; running at 6 mph is about 9.8 MET, so it uses energy about 9.8 times as fast."}}, {"@type": "Question", "name": "Do I burn calories after exercise too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, a small afterburn effect exists after hard exercise, but it is modest compared with the session itself and is not included in the standard MET formula used here."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap header-in">
+<a class="logo" href="/">Tool<span>zuma</span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu"><span class="burger" aria-hidden="true"></span></button>
+<nav class="main" id="site-nav" aria-label="Main navigation"><ul class="nav-list"><li class="nav-item has-drop"><a class="nav-link" href="/#text-tools">Text Tools <span class="caret" aria-hidden="true"></span></a><button class="drop-toggle" type="button" aria-expanded="false" aria-label="Toggle Text Tools menu"><span class="chev" aria-hidden="true"></span></button><div class="drop wide"><a href="/word-counter.html">Word Counter</a><a href="/character-counter.html">Character Counter</a><a href="/line-counter.html">Line Counter</a><a href="/letter-counter.html">Letter Counter</a><a href="/sentence-counter.html">Sentence Counter</a><a href="/paragraph-counter.html">Paragraph Counter</a><a href="/case-converter.html">Case Converter</a><a href="/remove-duplicate-lines.html">Remove Duplicate Lines</a><a href="/text-sorter.html">Text Sorter</a><a href="/reverse-text.html">Reverse Text</a><a href="/word-frequency-counter.html">Word Frequency Counter</a><a href="/reading-time-calculator.html">Reading Time Calculator</a><a href="/alphabetical-order.html">Alphabetical Order Tool</a></div></li><li class="nav-item has-drop"><a class="nav-link" href="/#date-time-calculators">Date &amp; Time <span class="caret" aria-hidden="true"></span></a><button class="drop-toggle" type="button" aria-expanded="false" aria-label="Toggle Date & Time menu"><span class="chev" aria-hidden="true"></span></button><div class="drop wide"><a href="/age-calculator.html">Age Calculator</a><a href="/days-between-dates.html">Days Between Dates</a><a href="/download-time-calculator.html">Download Time Calculator</a><a href="/upload-time-calculator.html">Upload Time Calculator</a><a href="/time-duration-calculator.html">Time Duration Calculator</a><a href="/week-number-calculator.html">Week Number Calculator</a><a href="/business-days-calculator.html">Business Days Calculator</a><a href="/minutes-to-hours.html">Minutes to Hours Converter</a><a href="/time-to-decimal.html">Time to Decimal Converter</a><a href="/military-time-converter.html">Military Time Converter</a></div></li><li class="nav-item has-drop"><a class="nav-link" href="/#math-calculators">Math <span class="caret" aria-hidden="true"></span></a><button class="drop-toggle" type="button" aria-expanded="false" aria-label="Toggle Math menu"><span class="chev" aria-hidden="true"></span></button><div class="drop wide"><a href="/percentage-calculator.html">Percentage Calculator</a><a href="/average-calculator.html">Average Calculator</a><a href="/fraction-calculator.html">Fraction Calculator</a><a href="/random-number-generator.html">Random Number Generator</a><a href="/ratio-calculator.html">Ratio Calculator</a><a href="/fraction-to-decimal.html">Fraction to Decimal Calculator</a><a href="/percent-error-calculator.html">Percent Error Calculator</a><a href="/slope-calculator.html">Slope Calculator</a><a href="/cpm-calculator.html">CPM Calculator</a><a href="/quadratic-formula-calculator.html">Quadratic Formula Calculator</a><a href="/number-to-words.html">Number to Words Converter</a><a href="/fahrenheit-to-celsius.html">Fahrenheit to Celsius Converter</a><a href="/discount-calculator.html">Discount Calculator</a><a href="/margin-calculator.html">Margin Calculator</a><a href="/gpa-calculator.html">GPA Calculator</a><a href="/triangle-calculator.html">Triangle Calculator</a><a href="/grams-to-cups.html">Grams to Cups Converter</a></div></li><li class="nav-item has-drop active"><a class="nav-link" href="/#fitness-calculators" aria-current="true">Fitness <span class="caret" aria-hidden="true"></span></a><button class="drop-toggle" type="button" aria-expanded="false" aria-label="Toggle Fitness menu"><span class="chev" aria-hidden="true"></span></button><div class="drop"><a href="/calorie-deficit-calculator.html">Calorie Deficit Calculator</a><a href="/tdee-calculator.html">TDEE Calculator</a><a href="/bmi-calculator.html">BMI Calculator</a><a href="/running-pace-calculator.html">Running Pace Calculator</a><a href="/height-calculator.html">Height Calculator</a><a href="/calories-burned-calculator.html">Calories Burned Calculator</a></div></li><li class="nav-item has-drop"><a class="nav-link" href="/#creator-gaming-tools">Creator &amp; Gaming <span class="caret" aria-hidden="true"></span></a><button class="drop-toggle" type="button" aria-expanded="false" aria-label="Toggle Creator & Gaming menu"><span class="chev" aria-hidden="true"></span></button><div class="drop"><a href="/minecraft-circle-generator.html">Minecraft Circle Generator</a><a href="/aspect-ratio-calculator.html">Aspect Ratio Calculator</a><a href="/ppi-calculator.html">PPI Calculator</a></div></li><li class="nav-item"><a class="nav-link" href="/about.html">About</a></li><li class="nav-item"><a class="nav-link" href="/contact.html">Contact</a></li></ul></nav>
+</div></header>
+<main><div class="wrap">
+<p class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/#fitness-calculators">Fitness Calculators</a> &rsaquo; Calories Burned Calculator</p>
+<h1 class="tool-title">Calories Burned Calculator</h1>
+<p class="lede">Pick an activity, enter your body weight and how long you did it, and get an estimate of the calories burned, calculated from standard MET values. This is a general estimate, not medical advice.</p>
+<div class="tool-box">
+<div class="fields">
+<div class="field"><label for="cb-act">Activity</label>
+<select id="cb-act">
+<option value="3.5">Walking (3 mph) — MET 3.5</option>
+<option value="9.8" selected>Running (6 mph) — MET 9.8</option>
+<option value="7.5">Cycling (moderate) — MET 7.5</option>
+<option value="8">Swimming (general) — MET 8</option>
+<option value="6">Hiking — MET 6</option>
+<option value="3.8">Yoga — MET 3.8</option>
+<option value="8">Jump rope — MET 8</option>
+<option value="5">Weight lifting (general) — MET 5</option>
+</select></div>
+<div class="field"><label for="cb-weight">Body weight (kg)</label><input type="number" id="cb-weight" value="70" min="0" step="any"></div>
+<div class="field"><label for="cb-min">Duration (minutes)</label><input type="number" id="cb-min" value="30" min="0" step="any"></div>
+</div>
+<div class="result" id="cb-res">—</div>
+<div class="stats">
+<div class="stat"><b id="cb-kcal">0</b><span>Calories burned</span></div>
+<div class="stat"><b id="cb-perhour">0</b><span>Per hour</span></div>
+<div class="stat"><b id="cb-permin">0</b><span>Per minute</span></div>
+</div>
+<p class="note">Estimates use the standard MET formula. Real burn varies with intensity, fitness, terrain and temperature — treat the result as a planning estimate, not a measurement.</p>
+</div>
+<article class="content">
+<h2>What this calories burned calculator does</h2>
+<p>This calculator estimates how many calories an activity burns from three inputs: the activity, your body weight, and how long you did it. Heavier bodies burn more for the same movement, and longer sessions burn proportionally more, so any honest estimate has to include both — a single fixed number per activity, with no weight or time, cannot be right for everyone.</p>
+<p>The result is a general planning estimate based on published average values. It is not a medical measurement and it is not medical advice; if you are managing a health condition, use measured data and professional guidance instead.</p>
+<h2>The MET formula</h2>
+<p>Exercise science expresses an activity's intensity in METs (metabolic equivalents): 1 MET is the energy used sitting quietly, and an activity rated 9.8 MET uses about 9.8 times that rate. The standard estimate is <strong>calories burned = MET × body weight in kg × duration in hours</strong>. The MET values in this calculator are the commonly published averages for each activity at the stated pace — running at 6 mph is 9.8, moderate cycling 7.5, general swimming 8, walking at 3 mph 3.5.</p>
+<p>Because the formula is linear in both weight and time, doubling either one doubles the estimate. That is also its limit: real intensity varies within a session, so the estimate is best used to compare activities and plan totals, not as an exact figure for a single workout.</p>
+<h2>A worked example</h2>
+<p><div class="example"><p><strong>Problem:</strong> a 70 kg person runs at 6 mph (MET 9.8) for 30 minutes. How many calories do they burn?</p><p><strong>Calculation:</strong> 9.8 × 70 × 0.5 hours = <strong>343 kcal</strong>. Per hour the same run would burn 686 kcal, and per minute about 11.4 kcal.</p></div></p>
+<p>These are exactly the calculator's starting values, so you can verify the result on load. Compare walking the same 30 minutes at MET 3.5: 3.5 × 70 × 0.5 = 122.5 kcal — the reason running is the efficient choice when time, not distance, is the limit.</p>
+<h2>When to use a calories burned calculator</h2>
+<p>People use these estimates to plan a weekly activity total, compare two activities for the same time slot, sanity-check the very optimistic numbers shown on gym machines, and set realistic expectations alongside a calorie deficit plan. Used that way — for comparisons and planning, with the understanding that individual burn can differ by 10–20% or more — the MET method is the standard, transparent way to estimate. Pair it with our running pace and calorie deficit calculators for a fuller picture.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>How accurate is a calories burned calculator?</summary><p>MET-based estimates are typically within about 10–20% for an average person at the stated pace, but individual burn varies with fitness, intensity, terrain and temperature. Treat the result as a planning estimate, not a measurement.</p></details><details><summary>Why does body weight change calories burned?</summary><p>Moving a heavier body takes more energy, so the MET formula multiplies by weight in kilograms. A 90 kg person burns roughly 29% more than a 70 kg person doing the same activity for the same time.</p></details><details><summary>What is a MET?</summary><p>A MET (metabolic equivalent of task) expresses intensity as a multiple of resting energy use. Sitting quietly is 1 MET; running at 6 mph is about 9.8 MET, so it uses energy about 9.8 times as fast.</p></details><details><summary>Do I burn calories after exercise too?</summary><p>Yes, a small afterburn effect exists after hard exercise, but it is modest compared with the session itself and is not included in the standard MET formula used here.</p></details></section>
+</article>
+<div class="related"><h2>Related fitness calculators</h2><ul><li><a href="/calorie-deficit-calculator.html">Calorie Deficit Calculator</a> — Estimate daily calories for weight loss from your maintenance level and deficit.</li><li><a href="/tdee-calculator.html">TDEE Calculator</a> — Calculate your total daily energy expenditure at every activity level.</li><li><a href="/bmi-calculator.html">BMI Calculator</a> — Calculate your body mass index and see the healthy weight range for your height.</li><li><a href="/running-pace-calculator.html">Running Pace Calculator</a> — Calculate pace from distance and time, or finish time from distance and pace.</li></ul></div>
+<script>
+function el(id){return document.getElementById(id);}
+function fmt(x){return String(Math.round(x*10)/10);}
+function update(){
+  var met=parseFloat(el("cb-act").value), w=parseFloat(el("cb-weight").value), min=parseFloat(el("cb-min").value);
+  if(isNaN(w)||isNaN(min)||w<=0||min<=0){el("cb-res").textContent="Enter a weight and a duration greater than 0.";return;}
+  var kcal=met*w*(min/60), perHour=met*w, perMin=kcal/min;
+  el("cb-res").innerHTML="Estimated calories burned: <b>"+Math.round(kcal)+" kcal</b>";
+  el("cb-kcal").textContent=Math.round(kcal); el("cb-perhour").textContent=Math.round(perHour); el("cb-permin").textContent=fmt(perMin);
+}
+el("cb-act").addEventListener("change",update);
+["cb-weight","cb-min"].forEach(function(id){el(id).addEventListener("input",update);});
+update();
+</script>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="fgrid">
+<div class="fbrand"><a class="logo" href="/">Tool<span>zuma</span></a>
+<p>Free online tools &amp; calculators. Every tool runs in your browser: your text and values are never uploaded.</p></div>
+<div class="fcol"><a class="fcat" href="/#text-tools">Text Tools</a><a href="/word-counter.html">Word Counter</a><a href="/character-counter.html">Character Counter</a><a href="/line-counter.html">Line Counter</a><a href="/letter-counter.html">Letter Counter</a><a href="/sentence-counter.html">Sentence Counter</a><a href="/paragraph-counter.html">Paragraph Counter</a><a href="/case-converter.html">Case Converter</a><a href="/remove-duplicate-lines.html">Remove Duplicate Lines</a><a href="/text-sorter.html">Text Sorter</a><a href="/reverse-text.html">Reverse Text</a><a href="/word-frequency-counter.html">Word Frequency Counter</a><a href="/reading-time-calculator.html">Reading Time Calculator</a><a href="/alphabetical-order.html">Alphabetical Order Tool</a></div><div class="fcol"><a class="fcat" href="/#date-time-calculators">Date &amp; Time Calculators</a><a href="/age-calculator.html">Age Calculator</a><a href="/days-between-dates.html">Days Between Dates</a><a href="/download-time-calculator.html">Download Time Calculator</a><a href="/upload-time-calculator.html">Upload Time Calculator</a><a href="/time-duration-calculator.html">Time Duration Calculator</a><a href="/week-number-calculator.html">Week Number Calculator</a><a href="/business-days-calculator.html">Business Days Calculator</a><a href="/minutes-to-hours.html">Minutes to Hours Converter</a><a href="/time-to-decimal.html">Time to Decimal Converter</a><a href="/military-time-converter.html">Military Time Converter</a></div><div class="fcol"><a class="fcat" href="/#math-calculators">Math Calculators</a><a href="/percentage-calculator.html">Percentage Calculator</a><a href="/average-calculator.html">Average Calculator</a><a href="/fraction-calculator.html">Fraction Calculator</a><a href="/random-number-generator.html">Random Number Generator</a><a href="/ratio-calculator.html">Ratio Calculator</a><a href="/fraction-to-decimal.html">Fraction to Decimal Calculator</a><a href="/percent-error-calculator.html">Percent Error Calculator</a><a href="/slope-calculator.html">Slope Calculator</a><a href="/cpm-calculator.html">CPM Calculator</a><a href="/quadratic-formula-calculator.html">Quadratic Formula Calculator</a><a href="/number-to-words.html">Number to Words Converter</a><a href="/fahrenheit-to-celsius.html">Fahrenheit to Celsius Converter</a><a href="/discount-calculator.html">Discount Calculator</a><a href="/margin-calculator.html">Margin Calculator</a><a href="/gpa-calculator.html">GPA Calculator</a><a href="/triangle-calculator.html">Triangle Calculator</a><a href="/grams-to-cups.html">Grams to Cups Converter</a></div><div class="fcol"><a class="fcat" href="/#fitness-calculators">Fitness Calculators</a><a href="/calorie-deficit-calculator.html">Calorie Deficit Calculator</a><a href="/tdee-calculator.html">TDEE Calculator</a><a href="/bmi-calculator.html">BMI Calculator</a><a href="/running-pace-calculator.html">Running Pace Calculator</a><a href="/height-calculator.html">Height Calculator</a><a href="/calories-burned-calculator.html">Calories Burned Calculator</a></div><div class="fcol"><a class="fcat" href="/#creator-gaming-tools">Creator &amp; Gaming Tools</a><a href="/minecraft-circle-generator.html">Minecraft Circle Generator</a><a href="/aspect-ratio-calculator.html">Aspect Ratio Calculator</a><a href="/ppi-calculator.html">PPI Calculator</a></div>
+</div>
+<div class="fbottom"><div>© 2026 Toolzuma — Free online tools &amp; calculators.</div>
+<div class="flinks"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy Policy</a></div></div>
+</div></footer>
+<script>
+(function(){
+  var header=document.querySelector("header.site");
+  var toggle=document.querySelector(".nav-toggle");
+  function closeDrops(except){
+    document.querySelectorAll(".nav-item.open").forEach(function(it){
+      if(it!==except){it.classList.remove("open");
+        var b=it.querySelector(".drop-toggle");if(b)b.setAttribute("aria-expanded","false");}
+    });
+  }
+  if(toggle){toggle.addEventListener("click",function(){
+    var open=header.classList.toggle("nav-open");
+    toggle.setAttribute("aria-expanded",open?"true":"false");
+  });}
+  document.querySelectorAll(".drop-toggle").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var it=btn.parentNode;
+      var willOpen=!it.classList.contains("open");
+      closeDrops(it);
+      it.classList.toggle("open",willOpen);
+      btn.setAttribute("aria-expanded",willOpen?"true":"false");
+    });
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"){closeDrops(null);
+      if(header.classList.contains("nav-open")){header.classList.remove("nav-open");
+        if(toggle)toggle.setAttribute("aria-expanded","false");}}
+  });
+  document.addEventListener("click",function(e){
+    if(!e.target.closest(".nav-item"))closeDrops(null);
+  });
+  var nav=document.getElementById("site-nav");
+  if(nav){nav.addEventListener("click",function(e){
+    if(e.target.closest("a")&&window.innerWidth<=860){
+      header.classList.remove("nav-open");
+      if(toggle)toggle.setAttribute("aria-expanded","false");}
+  });}
+  function onScroll(){header.classList.toggle("scrolled",window.scrollY>4);}
+  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+})();
+</script>
+
+</body>
+</html>
