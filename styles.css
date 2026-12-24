@@ -181,3 +181,21 @@ footer.site .flinks a{padding:6px 0}
   .grid{grid-template-columns:1fr}
   .drop a{font-size:.9rem}
 }
+
+/* ---------- feedback ---------- */
+.feedback{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin:36px 0 8px}
+.feedback h2{margin:0 0 6px;font-size:1.3rem}
+.feedback p{color:var(--muted);max-width:640px;margin:0 0 6px}
+.feedback form{max-width:640px;display:grid;gap:6px;margin-top:12px}
+.feedback label{font-weight:600;font-size:.92rem;margin-top:8px}
+.feedback select,.feedback input[type=text],.feedback input[type=email],.feedback textarea{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:8px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.feedback textarea{resize:vertical}
+.feedback input[readonly]{background:var(--bg);color:var(--muted)}
+.fb-honey{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
+.fb-btn{margin-top:12px;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;min-height:48px}
+.fb-btn:hover{background:var(--accent-dark)}
+.fb-btn:disabled{opacity:.6;cursor:wait}
+.fb-status{min-height:1.4em;font-weight:600;margin:4px 0 0!important}
+.fb-status.ok{color:var(--accent)}
+.fb-status.err{color:#b3261e}
+.fb-note{font-size:.85rem}
