@@ -6,7 +6,7 @@
 <title>Alphabetical Order Tool — Alphabetize a List Online | Toolzuma</title>
 <meta name="description" content="Free alphabetical order tool: paste a list and sort it A–Z or Z–A. Options to ignore case, remove duplicates and drop blank lines. Instant, in your browser.">
 <link rel="canonical" href="https://toolzuma.com/alphabetical-order.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do capital letters come before lowercase in alphabetical order?", "acceptedAnswer": {"@type": "Answer", "text": "In dictionary order, no \u2014 case is ignored and Apple sorts as if it were apple. In raw computer (code-point) order, all capitals come before all lowercase letters. This tool ignores case by default; untick the option for strict computer order."}}, {"@type": "Question", "name": "How are items with numbers sorted?", "acceptedAnswer": {"@type": "Answer", "text": "Character by character, as text: item10 sorts before item2. For lists where numbers should count by value, use our text sorter with its natural sort option instead."}}, {"@type": "Question", "name": "What happens to duplicate items?", "acceptedAnswer": {"@type": "Answer", "text": "By default they are kept, in their original relative order. Tick Remove duplicates to keep only the first occurrence of each item \u2014 with case ignored, Apple and apple count as duplicates of each other."}}, {"@type": "Question", "name": "Can I sort a list in reverse alphabetical order?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 the Z\u2013A button sorts in exactly reverse order, which is handy for leaderboards-style presentations and for checking the end of a long list quickly."}}]}</script>
 </head>
 <body>
@@ -92,6 +92,7 @@ el("ao-copy").addEventListener("click",function(){
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -116,24 +117,17 @@ el("ao-copy").addEventListener("click",function(){
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

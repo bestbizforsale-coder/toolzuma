@@ -6,7 +6,7 @@
 <title>Time to Decimal Converter — Hours &amp; Minutes to Decimal | Toolzuma</title>
 <meta name="description" content="Free time to decimal converter: enter hours, minutes and seconds to get decimal hours for payroll, timesheets and invoicing, with the payroll-rounded value shown too.">
 <link rel="canonical" href="https://toolzuma.com/time-to-decimal.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is 7:30 in decimal hours?", "acceptedAnswer": {"@type": "Answer", "text": "7 hours 30 minutes is 7.5 decimal hours: the 30 minutes become 30 \u00f7 60 = 0.5, added to the 7 whole hours."}}, {"@type": "Question", "name": "How do I convert minutes to decimal hours for payroll?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the minutes by 60. 15 minutes = 0.25 hours, 20 minutes \u2248 0.33 hours, 45 minutes = 0.75 hours. Add the result to the whole hours and round the total to two decimals, as most payroll systems do."}}, {"@type": "Question", "name": "Why is 1 hour 20 minutes not 1.20 hours?", "acceptedAnswer": {"@type": "Answer", "text": "Because the part after the decimal point is a fraction of an hour, not a count of minutes. 20 minutes is a third of an hour, so 1 hour 20 minutes is 1.3333 hours \u2014 writing 1.20 would short-change the worker by 8 minutes."}}, {"@type": "Question", "name": "How do seconds change the result?", "acceptedAnswer": {"@type": "Answer", "text": "Seconds add seconds \u00f7 3600 to the total. They rarely change a payroll figure \u2014 30 seconds is about 0.008 hours \u2014 but they matter for precise timing, billing by the second and scientific work."}}]}</script>
 </head>
 <body>
@@ -73,6 +73,7 @@ update();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -97,24 +98,17 @@ update();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

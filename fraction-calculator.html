@@ -6,7 +6,7 @@
 <title>Fraction Calculator — Add, Subtract, Multiply, Divide | Toolzuma</title>
 <meta name="description" content="Free fraction calculator: add, subtract, multiply or divide two fractions and get the simplified fraction, the mixed number and the decimal value.">
 <link rel="canonical" href="https://toolzuma.com/fraction-calculator.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I add fractions with different denominators?", "acceptedAnswer": {"@type": "Answer", "text": "Give them a common denominator first: multiply each fraction's top and bottom so both bottoms match, then add the tops. 3/4 + 2/3 becomes 9/12 + 8/12 = 17/12. The calculator does this automatically."}}, {"@type": "Question", "name": "Why did dividing make the answer larger?", "acceptedAnswer": {"@type": "Answer", "text": "Dividing by a fraction means asking how many of those fractions fit into the first number. Dividing by 2/3 asks how many two-third portions there are \u2014 there are one and a half times as many as the original amount, so the result grows."}}, {"@type": "Question", "name": "What is an improper fraction?", "acceptedAnswer": {"@type": "Answer", "text": "A fraction whose numerator is larger than its denominator, like 17/12 \u2014 a value greater than one. It is a perfectly good answer; the mixed number (1 5/12) is simply the same value written with its whole part separated."}}, {"@type": "Question", "name": "Can I enter negative fractions or whole numbers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Negative values work in either box, with the sign normalised onto the numerator in the result. For a whole number, enter it as the numerator with a denominator of 1. A denominator of zero is rejected, since it has no meaning."}}]}</script>
 </head>
 <body>
@@ -85,6 +85,7 @@ update();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -109,24 +110,17 @@ update();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

@@ -6,7 +6,7 @@
 <title>Fahrenheit to Celsius Converter — °F to °C | Toolzuma</title>
 <meta name="description" content="Free Fahrenheit to Celsius converter: convert between °F, °C and Kelvin in any direction. Includes the formula and a full −40 °F to 300 °F conversion table.">
 <link rel="canonical" href="https://toolzuma.com/fahrenheit-to-celsius.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the formula for Fahrenheit to Celsius?", "acceptedAnswer": {"@type": "Answer", "text": "\u00b0C = (\u00b0F \u2212 32) \u00d7 5/9. Subtract 32 first, then multiply by 5/9. The reverse, Celsius to Fahrenheit, is \u00b0F = (\u00b0C \u00d7 9/5) + 32."}}, {"@type": "Question", "name": "At what temperature are Fahrenheit and Celsius equal?", "acceptedAnswer": {"@type": "Answer", "text": "\u221240. It is the only point where the two scales agree: \u221240 \u00b0F = \u221240 \u00b0C. The conversion table on this page starts there for exactly that reason."}}, {"@type": "Question", "name": "What is normal body temperature in both scales?", "acceptedAnswer": {"@type": "Answer", "text": "98.6 \u00b0F, which is exactly 37 \u00b0C. A reading of 100.4 \u00b0F (38 \u00b0C) is the usual threshold for a fever."}}, {"@type": "Question", "name": "Why does the US still use Fahrenheit?", "acceptedAnswer": {"@type": "Answer", "text": "Habit and history: the US standardised on Fahrenheit early and never completed a metric switch. Fahrenheit's finer steps (180 degrees between freezing and boiling, versus 100) are sometimes defended as more precise for weather, but the practical reason is simply that it is what Americans grew up with."}}]}</script>
 </head>
 <body>
@@ -79,6 +79,7 @@ update();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -103,24 +104,17 @@ update();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

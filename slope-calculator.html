@@ -6,7 +6,7 @@
 <title>Slope Calculator — Find the Slope of a Line | Toolzuma</title>
 <meta name="description" content="Free slope calculator: enter two points to get the slope, y-intercept, full equation of the line, angle and distance between the points. Formula and example included.">
 <link rel="canonical" href="https://toolzuma.com/slope-calculator.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the formula for slope?", "acceptedAnswer": {"@type": "Answer", "text": "m = (y\u2082 \u2212 y\u2081) \u00f7 (x\u2082 \u2212 x\u2081) \u2014 the change in y divided by the change in x between two points on the line. Rise over run."}}, {"@type": "Question", "name": "What does an undefined slope mean?", "acceptedAnswer": {"@type": "Answer", "text": "The line is vertical: the run (change in x) is 0, and dividing by zero is undefined. A horizontal line, by contrast, has a slope of exactly 0."}}, {"@type": "Question", "name": "Can slope be negative?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A negative slope means the line falls as it moves right: y decreases as x increases. A slope of \u22122 falls by 2 units for every 1 step right \u2014 twice as steeply as a slope of \u22121."}}, {"@type": "Question", "name": "How do I find the y-intercept once I know the slope?", "acceptedAnswer": {"@type": "Answer", "text": "Use b = y \u2212 mx with either point. For the point (2, 3) and slope 2: b = 3 \u2212 2 \u00d7 2 = \u22121, giving the equation y = 2x \u2212 1."}}]}</script>
 </head>
 <body>
@@ -95,6 +95,7 @@ update();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -119,24 +120,17 @@ update();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

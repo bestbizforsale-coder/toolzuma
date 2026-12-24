@@ -6,7 +6,7 @@
 <title>PPI Calculator — Pixels Per Inch for Any Screen | Toolzuma</title>
 <meta name="description" content="Free PPI calculator: enter a screen&#x27;s resolution and diagonal size to get its pixels per inch (pixel density), total megapixels and pixel pitch.">
 <link rel="canonical" href="https://toolzuma.com/ppi-calculator.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good PPI for a monitor?", "acceptedAnswer": {"@type": "Answer", "text": "Around 90\u2013110 PPI looks sharp at a typical desk viewing distance of 60\u201370 cm. A 24-inch 1080p monitor is 91.8 PPI; a 27-inch 1440p monitor is about 108.8; a 27-inch 4K monitor is about 163. Beyond roughly 160 PPI at desk distance, most people see little further improvement in text clarity."}}, {"@type": "Question", "name": "Is PPI the same as DPI?", "acceptedAnswer": {"@type": "Answer", "text": "They are cousins. PPI describes screens \u2014 pixels per physical inch of display. DPI (dots per inch) describes printers \u2014 dots of ink per inch of paper. The terms are often used interchangeably in software, but the measurements belong to different devices; this calculator is for screens."}}, {"@type": "Question", "name": "Why does a phone need a much higher PPI than a TV?", "acceptedAnswer": {"@type": "Answer", "text": "Viewing distance. A phone is held perhaps 30 cm from your eyes, a television watched from 2\u20133 metres. The closer the screen, the larger each pixel appears, so phones need densities around 300\u2013460 PPI for pixels to disappear, while a large TV looks smooth at 60\u201380 PPI."}}, {"@type": "Question", "name": "Does higher PPI make text smaller?", "acceptedAnswer": {"@type": "Answer", "text": "Physically, yes \u2014 at 100% scaling, the same 16-pixel font occupies fewer millimetres on a denser screen. Operating systems compensate with display scaling (125%, 150%, 200%), which uses the extra pixels for smoothness instead of size. That is why high-PPI screens show text that is the same size but noticeably crisper."}}]}</script>
 </head>
 <body>
@@ -76,6 +76,7 @@ update();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -100,24 +101,17 @@ update();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

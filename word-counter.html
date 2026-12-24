@@ -6,7 +6,7 @@
 <title>Word Counter — Count Words Online Free | Toolzuma</title>
 <meta name="description" content="Free online word counter. Paste or type your text to instantly count words, characters, sentences, paragraphs and lines, plus reading and speaking time.">
 <link rel="canonical" href="https://toolzuma.com/word-counter.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this word counter save or upload my text?", "acceptedAnswer": {"@type": "Answer", "text": "No. The counting runs entirely in your browser using JavaScript. Your text never leaves your device, is not stored anywhere, and disappears when you close the page."}}, {"@type": "Question", "name": "How are hyphenated words and numbers counted?", "acceptedAnswer": {"@type": "Answer", "text": "A hyphenated compound like <em>well-known</em> counts as one word, and numbers count as words. This is the same convention used by Microsoft Word and Google Docs."}}, {"@type": "Question", "name": "How accurate are the reading and speaking times?", "acceptedAnswer": {"@type": "Answer", "text": "They are estimates based on average speeds of 200 words per minute for reading and 130 words per minute for speaking. Fast readers and slow, careful speakers will differ, but the figures are reliable for planning."}}, {"@type": "Question", "name": "Is there a limit to how much text I can paste?", "acceptedAnswer": {"@type": "Answer", "text": "There is no set limit \u2014 the tool comfortably handles whole book chapters and long documents, because all the work is done by your own browser."}}]}</script>
 </head>
 <body>
@@ -78,6 +78,7 @@ update();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -102,24 +103,17 @@ update();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

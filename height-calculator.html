@@ -6,7 +6,7 @@
 <title>Height Calculator — Predict a Child&#x27;s Adult Height | Toolzuma</title>
 <meta name="description" content="Free height calculator: predict a child&#x27;s adult height from both parents&#x27; heights using the mid-parental height method, with the typical range. Includes a height unit converter (cm to feet and inches).">
 <link rel="canonical" href="https://toolzuma.com/height-calculator.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How accurate is the mid-parental height method?", "acceptedAnswer": {"@type": "Answer", "text": "It is a good first estimate: most adults end up within about \u00b18.5 cm (3\u2153 in) of it. It cannot account for the child's own growth pattern, nutrition or health, so methods that use the child's current height and weight \u2014 like Khamis-Roche, used by paediatricians \u2014 can be more individualised."}}, {"@type": "Question", "name": "Why does the formula add 13 cm for boys and subtract it for girls?", "acceptedAnswer": {"@type": "Answer", "text": "Adult men are, on average, about 13 cm (5 inches) taller than adult women. The adjustment converts the mother's height into its male equivalent (or the father's into its female equivalent) before averaging, so the prediction is centred correctly for a son or a daughter."}}, {"@type": "Question", "name": "Does this calculator work for an adult's height?", "acceptedAnswer": {"@type": "Answer", "text": "The predictor is designed for estimating a child's future adult height from the parents. For adults there is nothing to predict \u2014 but the converter on the page still turns any height between centimetres and feet/inches."}}, {"@type": "Question", "name": "My child is predicted to be much shorter or taller than both parents. Is that possible?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, within limits. Children inherit a mix of genes from the wider family, not just an average of the two parents, which is exactly why the prediction carries a range of about \u00b18.5 cm. Predictions far outside the parents' heights happen when the parents are at similar extremes \u2014 two tall parents usually have children taller than either prediction suggests at first glance."}}]}</script>
 </head>
 <body>
@@ -93,6 +93,7 @@ update();updConv();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -117,24 +118,17 @@ update();updConv();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

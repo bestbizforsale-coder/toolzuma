@@ -6,7 +6,7 @@
 <title>Calorie Deficit Calculator — Calories for Weight Loss | Toolzuma</title>
 <meta name="description" content="Free calorie deficit calculator: estimate your maintenance calories (TDEE) with the Mifflin-St Jeor formula, set a daily deficit, and see target calories and expected weekly loss.">
 <link rel="canonical" href="https://toolzuma.com/calorie-deficit-calculator.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How big should my calorie deficit be?", "acceptedAnswer": {"@type": "Answer", "text": "For most people, 250\u2013500 kcal per day is the sustainable range, implying roughly 0.25\u20130.45 kg of loss per week. Larger deficits work faster on paper but increase hunger, muscle loss and the chance of giving up \u2014 and targets below 1,200 kcal (women) or 1,500 kcal (men) should only be used under medical supervision."}}, {"@type": "Question", "name": "How accurate is the maintenance figure?", "acceptedAnswer": {"@type": "Answer", "text": "Mifflin-St Jeor is typically within about 10% for most people, but it is still an estimate \u2014 individual metabolism, medication, and how honestly the activity level is chosen all move the real number. Use the target for two to three weeks, watch the trend, and adjust by 100\u2013200 kcal if the trend disagrees."}}, {"@type": "Question", "name": "Why has my weight loss stalled even in a deficit?", "acceptedAnswer": {"@type": "Answer", "text": "Usually one of three reasons: water retention masking fat loss (common in the first weeks and after hard training), the deficit quietly shrinking as portions creep, or maintenance calories having fallen with your new, lower weight. Recalculate at your current weight before cutting further."}}, {"@type": "Question", "name": "Is this calculator medical advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It applies standard published formulas to the numbers you enter and provides general information. It does not diagnose anything and is not a substitute for a clinician or dietitian, especially if you are pregnant, under 18, or managing a medical condition."}}]}</script>
 </head>
 <body>
@@ -98,6 +98,7 @@ update();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -122,24 +123,17 @@ update();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

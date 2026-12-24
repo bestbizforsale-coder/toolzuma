@@ -6,7 +6,7 @@
 <title>Margin Calculator — Gross Margin, Markup &amp; Profit | Toolzuma</title>
 <meta name="description" content="Free margin calculator: enter revenue and cost to get gross profit, gross margin percentage and markup percentage, with the margin vs markup difference explained.">
 <link rel="canonical" href="https://toolzuma.com/margin-calculator.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between margin and markup?", "acceptedAnswer": {"@type": "Answer", "text": "Margin is profit divided by the selling price; markup is profit divided by the cost. The same $80 profit on a $200 sale with a $120 cost is a 40% margin and a 66.67% markup."}}, {"@type": "Question", "name": "How do I get a 40% margin?", "acceptedAnswer": {"@type": "Answer", "text": "Divide your cost by (1 \u2212 0.40) \u2014 that is, cost \u00f7 0.60. A $120 cost needs a price of $120 \u00f7 0.60 = $200 to leave a 40% margin. Simply adding 40% to the cost would give a margin of only about 28.6%."}}, {"@type": "Question", "name": "Can margin be more than 100%?", "acceptedAnswer": {"@type": "Answer", "text": "No. Margin is a share of the selling price, and profit cannot exceed the price itself, so margin is capped at 100% (reached only when cost is zero). Markup has no such cap."}}, {"@type": "Question", "name": "Is gross margin the same as net margin?", "acceptedAnswer": {"@type": "Answer", "text": "No. Gross margin counts only the direct cost of what was sold. Net margin also subtracts rent, wages, marketing, taxes and every other expense, so it is always lower. This calculator computes gross margin."}}]}</script>
 </head>
 <body>
@@ -73,6 +73,7 @@ update();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -97,24 +98,17 @@ update();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

@@ -6,7 +6,7 @@
 <title>Letter Counter — Count Letters Online Free | Toolzuma</title>
 <meta name="description" content="Free letter counter: count letters only, vowels, consonants, uppercase, lowercase and digits in any text. Instant results in your browser, nothing uploaded.">
 <link rel="canonical" href="https://toolzuma.com/letter-counter.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do accented letters count as letters?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Letters from any alphabet count, including accented Latin letters (\u00e9, \u00f1, \u00fc) and letters from Greek, Cyrillic and other scripts."}}, {"@type": "Question", "name": "Are numbers included in the letter count?", "acceptedAnswer": {"@type": "Answer", "text": "No. Digits are counted separately and shown in their own figure. Add Letters + Digits if you need an alphanumeric count."}}, {"@type": "Question", "name": "How are vowels defined?", "acceptedAnswer": {"@type": "Answer", "text": "For Latin-based alphabets, a, e, i, o, u and their accented variants count as vowels; all other letters count as consonants, so the two always sum to the total letter count."}}, {"@type": "Question", "name": "Why does my letter count differ from my character count?", "acceptedAnswer": {"@type": "Answer", "text": "The character count includes spaces, punctuation and symbols; the letter count excludes all of them. The gap between the two is exactly the non-letter content of your text."}}]}</script>
 </head>
 <body>
@@ -75,6 +75,7 @@ update();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -99,24 +100,17 @@ update();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

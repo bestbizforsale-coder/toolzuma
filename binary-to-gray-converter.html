@@ -6,7 +6,7 @@
 <title>Binary to Gray Converter — Gray Code Both Ways | Toolzuma</title>
 <meta name="description" content="Free binary to Gray code converter: turn any binary number into Gray code with the XOR method, or convert Gray code back to binary, with a worked example.">
 <link rel="canonical" href="https://toolzuma.com/binary-to-gray-converter.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you convert binary to Gray code?", "acceptedAnswer": {"@type": "Answer", "text": "Copy the first (most significant) bit. Then, for each following bit, write 1 if the binary bits on either side of it differ and 0 if they are the same. Equivalently: Gray = binary XOR (binary shifted right by one place). For 1011 that gives 1011 XOR 0101 = 1110."}}, {"@type": "Question", "name": "How do you convert Gray code back to binary?", "acceptedAnswer": {"@type": "Answer", "text": "Copy the first Gray bit as the first binary bit. Then work right: each binary bit equals the previous binary bit XOR the current Gray bit \u2014 so flip the previous bit when the Gray bit is 1, and repeat it when the Gray bit is 0. Gray 1110 decodes to binary 1011."}}, {"@type": "Question", "name": "Why does Gray code change only one bit at a time?", "acceptedAnswer": {"@type": "Answer", "text": "By construction: consecutive numbers in Gray ordering are defined so that only one bit differs. That property prevents false readings in encoders \u2014 a sensor caught mid-transition reads either the old or the new value, never a third, wrong one \u2014 and minimises bit errors in digital modulation."}}, {"@type": "Question", "name": "What is 11 in Gray code?", "acceptedAnswer": {"@type": "Answer", "text": "11 in decimal is 1011 in binary, and 1011 XOR 0101 = 1110, so 11 in Gray code is 1110. Note that Gray code is not a different number \u2014 it is a different encoding of the same value, which is why the converter shows the decimal value for checking."}}]}</script>
 </head>
 <body>
@@ -81,6 +81,7 @@ showBin();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -105,24 +106,17 @@ showBin();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

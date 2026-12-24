@@ -6,7 +6,7 @@
 <title>BMI Calculator — Body Mass Index &amp; Healthy Range | Toolzuma</title>
 <meta name="description" content="Free BMI calculator: enter your weight and height to get your body mass index, its standard category, and the healthy weight range for your height.">
 <link rel="canonical" href="https://toolzuma.com/bmi-calculator.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a healthy BMI?", "acceptedAnswer": {"@type": "Answer", "text": "For adults, 18.5 to 24.9 is the standard healthy range. Below 18.5 is classed as underweight, 25 to 29.9 as overweight, and 30 or above as obese. These are population screening bands, not personal targets \u2014 where you sit best within the range depends on build, muscle and health history."}}, {"@type": "Question", "name": "Why is my BMI high when I am not overfat?", "acceptedAnswer": {"@type": "Answer", "text": "Most likely muscle. BMI divides total weight by height squared and cannot distinguish a kilogram of muscle from a kilogram of fat. Athletes and manual workers routinely score in the overweight band with low body fat. Waist circumference and body-composition measures give the fuller picture."}}, {"@type": "Question", "name": "Is BMI different for men and women?", "acceptedAnswer": {"@type": "Answer", "text": "The formula and the adult category boundaries are the same for both sexes. In practice, at the same BMI women tend to carry a higher proportion of body fat than men, which is one reason clinicians treat BMI as a starting point rather than a conclusion."}}, {"@type": "Question", "name": "Should children use this calculator?", "acceptedAnswer": {"@type": "Answer", "text": "No. For children and teenagers BMI must be interpreted against age- and sex-specific growth percentiles, because body composition changes rapidly with growth. A child's BMI should be assessed with the percentile charts used by paediatricians."}}]}</script>
 </head>
 <body>
@@ -86,6 +86,7 @@ update();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -110,24 +111,17 @@ update();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

@@ -6,7 +6,7 @@
 <title>Random Number Generator — Pick Random Numbers Online | Toolzuma</title>
 <meta name="description" content="Free random number generator: choose a range and how many numbers to draw, with options for unique numbers (no duplicates) and sorted results. Uses cryptographic randomness.">
 <link rel="canonical" href="https://toolzuma.com/random-number-generator.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are the numbers really random?", "acceptedAnswer": {"@type": "Answer", "text": "They come from your browser's cryptographic random generator, with rejection sampling to remove modulo bias, so every number in the range is equally likely. That is a stronger source than the Math.random() used by many generators, which is designed for simulations rather than fairness."}}, {"@type": "Question", "name": "What does 'no duplicates' change?", "acceptedAnswer": {"@type": "Answer", "text": "Each number can appear at most once in a draw, like balls drawn from a machine without being replaced. It is the right setting for raffles, lotteries and samples. Without it, numbers are drawn independently and repeats are expected occasionally."}}, {"@type": "Question", "name": "How many numbers can I generate at once?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 1,000 per draw. For unique draws, the count also cannot exceed the size of the range \u2014 you cannot draw 10 different numbers from a range of 1 to 5, and the tool will tell you if you try."}}, {"@type": "Question", "name": "Can I use this for a competition or giveaway?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 it is suitable for informal draws, and the cryptographic source makes it fair by construction. For regulated promotions, check your local rules: some require specific certified drawing procedures or a notary, which no web tool replaces."}}]}</script>
 </head>
 <body>
@@ -96,6 +96,7 @@ generate();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -120,24 +121,17 @@ generate();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

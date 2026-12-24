@@ -6,7 +6,7 @@
 <title>Age Calculator — Exact Age in Years, Months &amp; Days | Toolzuma</title>
 <meta name="description" content="Free age calculator: enter a date of birth to get an exact age in years, months and days, plus total days, weeks, months and the countdown to the next birthday.">
 <link rel="canonical" href="https://toolzuma.com/age-calculator.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate my age on a specific future date?", "acceptedAnswer": {"@type": "Answer", "text": "Enter your date of birth, then change the second date ('Age at this date') to the future date you care about \u2014 the first day of a school year, a licence application date, or any other day. The breakdown updates immediately."}}, {"@type": "Question", "name": "Why do months and days not simply divide the total days?", "acceptedAnswer": {"@type": "Answer", "text": "Because months have different lengths. The years-months-days breakdown borrows whole calendar months, while the total-days figure counts every actual day including leap days. Both are correct; they answer different questions."}}, {"@type": "Question", "name": "How are leap years handled?", "acceptedAnswer": {"@type": "Answer", "text": "Every 29 February between the two dates is counted in the total days, because it was a real day lived. For the birthday countdown, a 29 February birthday is treated as falling on 1 March in non-leap years."}}, {"@type": "Question", "name": "Is my date of birth stored anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The calculation runs entirely in your browser with JavaScript. The dates you enter never leave your device and are gone when you close the tab."}}]}</script>
 </head>
 <body>
@@ -90,6 +90,7 @@ update();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -114,24 +115,17 @@ update();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

@@ -6,7 +6,7 @@
 <title>Sentence Counter — Count Sentences Online | Toolzuma</title>
 <meta name="description" content="Free sentence counter: count sentences in any text and see total words, average sentence length and the longest sentence. Instant, private, in your browser.">
 <link rel="canonical" href="https://toolzuma.com/sentence-counter.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does the counter handle abbreviations like Dr. or U.S.A.?", "acceptedAnswer": {"@type": "Answer", "text": "Full stops inside abbreviations can be mistaken for sentence endings, which may raise the count slightly in abbreviation-heavy text. For ordinary prose the count is accurate; treat it as a close estimate for technical or legal text full of abbreviations."}}, {"@type": "Question", "name": "Does text without final punctuation count as a sentence?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A final fragment with visible text but no ending punctuation is counted as one sentence, which is the sensible behaviour for drafts and pasted excerpts."}}, {"@type": "Question", "name": "What is a good average sentence length?", "acceptedAnswer": {"@type": "Answer", "text": "For general audiences, an average of about 15\u201320 words per sentence with plenty of variation is a common editorial target. Much above 25, readers start to struggle; much below 10, writing can feel choppy."}}, {"@type": "Question", "name": "Is my text uploaded or stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. All counting happens in your browser; your text never leaves your device."}}]}</script>
 </head>
 <body>
@@ -78,6 +78,7 @@ update();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -102,24 +103,17 @@ update();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

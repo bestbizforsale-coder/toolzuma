@@ -6,7 +6,7 @@
 <title>Remove Duplicate Lines — Deduplicate Lists Online | Toolzuma</title>
 <meta name="description" content="Free duplicate line remover: paste a list and remove repeated lines instantly. Case-sensitive option, trim whitespace, keep first occurrence order. No upload.">
 <link rel="canonical" href="https://toolzuma.com/remove-duplicate-lines.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which copy of a duplicated line is kept?", "acceptedAnswer": {"@type": "Answer", "text": "The first occurrence, exactly as written \u2014 including its capitalisation and spacing. Later copies are removed, and the original order of the surviving lines is preserved."}}, {"@type": "Question", "name": "Are 'Apple' and 'apple' treated as duplicates?", "acceptedAnswer": {"@type": "Answer", "text": "By default, yes: matching is case-insensitive. Turn on case-sensitive matching if capitalisation makes lines genuinely different in your data, such as codes or passwords."}}, {"@type": "Question", "name": "Why did lines I thought were identical survive?", "acceptedAnswer": {"@type": "Answer", "text": "They probably differ by invisible whitespace. The trim option (on by default) handles leading and trailing spaces; a difference in the middle of a line, or a non-breaking space pasted from a web page, will still make lines distinct."}}, {"@type": "Question", "name": "How large a list can I clean?", "acceptedAnswer": {"@type": "Answer", "text": "Lists of tens of thousands of lines are handled comfortably, because the work is done locally by your browser. Nothing is uploaded or stored."}}]}</script>
 </head>
 <body>
@@ -81,6 +81,7 @@ el("rd-download").addEventListener("click",function(){var blob=new Blob([el("rd-
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -105,24 +106,17 @@ el("rd-download").addEventListener("click",function(){var blob=new Blob([el("rd-
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

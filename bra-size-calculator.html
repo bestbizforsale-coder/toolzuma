@@ -6,7 +6,7 @@
 <title>Bra Size Calculator — US, UK &amp; EU Sizes | Toolzuma</title>
 <meta name="description" content="Free bra size calculator: enter your underbust and bust measurements in inches to get your US, UK and EU bra size, the method explained, plus sister sizes.">
 <link rel="canonical" href="https://toolzuma.com/bra-size-calculator.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I measure myself for a bra size?", "acceptedAnswer": {"@type": "Answer", "text": "With a soft tape, wearing a non-padded bra or none: measure your underbust snugly around the ribcage just under the bust, then your bust loosely around the fullest part, keeping the tape level under your arms and across your back. Enter both numbers in inches in the calculator."}}, {"@type": "Question", "name": "What is a sister size?", "acceptedAnswer": {"@type": "Answer", "text": "A size with roughly the same cup volume on a different band: for a 32D, the sister sizes are 30DD (tighter band) and 34C (looser band). They are the first thing to try when your calculated size is close but the band feels wrong, or when your size is out of stock."}}, {"@type": "Question", "name": "Why is my US, UK and EU size different?", "acceptedAnswer": {"@type": "Answer", "text": "The systems label the same fit differently. Bands match between US and UK, but cup letters diverge from DD upward (US DDD = UK E), and EU sizes use centimetre bands in steps of 5 (US 32 = EU 70) with single cup letters. Always convert \u2014 never assume the label travels."}}, {"@type": "Question", "name": "How accurate is a bra size calculator?", "acceptedAnswer": {"@type": "Answer", "text": "It is accurate for the standard measuring method it uses, and it is the right starting point \u2014 but brands, styles and breast shape all shift the real fit. Use the calculated size plus one sister size as your fitting-room shortlist, and judge by the fit signs: level band, contained cups, flat gore."}}]}</script>
 </head>
 <body>
@@ -83,6 +83,7 @@ calc();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -107,24 +108,17 @@ calc();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

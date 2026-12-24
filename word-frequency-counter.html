@@ -6,7 +6,7 @@
 <title>Word Frequency Counter — Count Word Repetitions | Toolzuma</title>
 <meta name="description" content="Free word frequency counter: paste text and see how many times each word appears, with percentages. Options for case, minimum length and common words.">
 <link rel="canonical" href="https://toolzuma.com/word-frequency-counter.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are stopwords, and should I hide them?", "acceptedAnswer": {"@type": "Answer", "text": "Stopwords are the small grammar words \u2014 the, and, of, to \u2014 that dominate any text's raw frequency table. Hide them when you want the content vocabulary; leave them visible when you are analysing style or grammar itself."}}, {"@type": "Question", "name": "How are words with apostrophes or hyphens treated?", "acceptedAnswer": {"@type": "Answer", "text": "They count as single words: don't is one word, and well-known is one word. Numbers count as words too when they appear as tokens."}}, {"@type": "Question", "name": "Can I use this for keyword density checks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 the Share column is exactly keyword density: a word's count as a percentage of total words. It is a useful sanity check, though modern SEO values natural coverage of a topic over hitting a target percentage."}}, {"@type": "Question", "name": "Is there a limit on text size?", "acceptedAnswer": {"@type": "Answer", "text": "No practical limit \u2014 the counting runs in your browser, and long documents such as book chapters are handled comfortably. Your text is never uploaded."}}]}</script>
 </head>
 <body>
@@ -84,6 +84,7 @@ el("wf-clear").addEventListener("click",function(){el("wf-in").value="";el("wf-t
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -108,24 +109,17 @@ el("wf-clear").addEventListener("click",function(){el("wf-in").value="";el("wf-t
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

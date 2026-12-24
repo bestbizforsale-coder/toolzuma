@@ -6,7 +6,7 @@
 <title>Ratio Calculator — Simplify Ratios &amp; Solve Proportions | Toolzuma</title>
 <meta name="description" content="Free ratio calculator: simplify any ratio to its lowest terms, see each part as a percentage of the whole, and solve proportions to find a missing value.">
 <link rel="canonical" href="https://toolzuma.com/ratio-calculator.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I simplify a ratio?", "acceptedAnswer": {"@type": "Answer", "text": "Divide both sides by the greatest number that divides both (their greatest common divisor). 48 : 36 divides by 12 to give 4 : 3. If the sides share no divisor above 1, the ratio is already in its simplest form."}}, {"@type": "Question", "name": "How is a ratio different from a fraction?", "acceptedAnswer": {"@type": "Answer", "text": "A fraction compares a part to a whole (3/4 of a pizza); a ratio compares part to part (3 parts cheese to 4 parts dough). They convert into each other \u2014 the ratio 3 : 4 corresponds to the fractions 3/7 and 4/7 of the total \u2014 which is why this page shows each part as a percentage of the whole."}}, {"@type": "Question", "name": "Can ratios have decimals or more than two parts?", "acceptedAnswer": {"@type": "Answer", "text": "Decimals work fine here \u2014 2.5 : 1.5 simplifies conceptually to 5 : 3 by doubling. This calculator handles two-part ratios, which cover the great majority of everyday uses; three-part ratios (like 2 : 3 : 5 for mixtures) extend the same method."}}, {"@type": "Question", "name": "Why is my scaled value not just the original plus the difference?", "acceptedAnswer": {"@type": "Answer", "text": "Because ratios preserve multiplication, not addition. Scaling 4 : 3 by using 20 of the first part multiplies it by 5, so the second part must also multiply by 5: 15, not 19. Adding the same amount to both sides changes the relationship."}}]}</script>
 </head>
 <body>
@@ -78,6 +78,7 @@ update();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -102,24 +103,17 @@ update();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

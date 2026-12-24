@@ -6,7 +6,7 @@
 <title>Line Counter — Count Lines of Text Online | Toolzuma</title>
 <meta name="description" content="Free line counter: instantly count total lines, non-empty lines and blank lines in any text, list or code. Runs entirely in your browser.">
 <link rel="canonical" href="https://toolzuma.com/line-counter.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is my line count one more than expected?", "acceptedAnswer": {"@type": "Answer", "text": "Your text probably ends with a final line break (an Enter at the very end), which starts a new empty line. That trailing line is counted in the total and blank figures. Delete the final Enter to remove it."}}, {"@type": "Question", "name": "Does a long paragraph that wraps on screen count as several lines?", "acceptedAnswer": {"@type": "Answer", "text": "No. Visual wrapping is not a line break. A paragraph with no Enter in it is one line, however many rows it occupies on screen \u2014 this matches how files and data imports see the text."}}, {"@type": "Question", "name": "What counts as a blank line?", "acceptedAnswer": {"@type": "Answer", "text": "A line containing nothing, or only spaces and tabs. Lines with any visible character count as non-empty."}}, {"@type": "Question", "name": "Can I count lines in code or CSV data?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Paste the code or data straight in \u2014 the counter handles Windows, Mac and Unix line endings, so files from any system count correctly."}}]}</script>
 </head>
 <body>
@@ -72,6 +72,7 @@ update();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -96,24 +97,17 @@ update();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

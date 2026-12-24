@@ -6,7 +6,7 @@
 <title>TDEE Calculator — Total Daily Energy Expenditure | Toolzuma</title>
 <meta name="description" content="Free TDEE calculator using the Mifflin-St Jeor formula: find your BMR and your total daily energy expenditure at sedentary, light, moderate, active and very active levels.">
 <link rel="canonical" href="https://toolzuma.com/tdee-calculator.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between BMR and TDEE?", "acceptedAnswer": {"@type": "Answer", "text": "BMR is the energy your body uses at complete rest \u2014 breathing, circulation, cell repair, brain activity. TDEE is BMR plus everything else you do: walking, working, training, even fidgeting. TDEE is the number to eat against; BMR is its foundation."}}, {"@type": "Question", "name": "How accurate is this TDEE estimate?", "acceptedAnswer": {"@type": "Answer", "text": "The Mifflin-St Jeor formula is typically within about 10% of measured BMR for most people, and the activity factor adds its own uncertainty. Treat the result as a well-informed starting point, then calibrate: eat at that level for two to three weeks and adjust by 100\u2013200 kcal based on the weight trend."}}, {"@type": "Question", "name": "Which activity level should I choose?", "acceptedAnswer": {"@type": "Answer", "text": "Choose by your whole day, not your workouts alone. Sedentary fits a desk job with little exercise; light fits training 1\u20133 days a week; moderate, 3\u20135 days; active, 6\u20137 days or a job with regular physical work; very active is for physical jobs combined with training, or twice-daily athletes. When in doubt, choose the lower row \u2014 most people overestimate."}}, {"@type": "Question", "name": "Do I need to recalculate as I lose or gain weight?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. BMR depends directly on weight \u2014 roughly 10 kcal per day per kilogram \u2014 so a 10 kg change moves maintenance by about 100 kcal before activity is even applied. Recalculate every 5\u201310 kg of change to keep targets honest."}}]}</script>
 </head>
 <body>
@@ -94,6 +94,7 @@ update();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -118,24 +119,17 @@ update();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

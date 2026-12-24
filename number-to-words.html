@@ -6,7 +6,7 @@
 <title>Number to Words Converter — Write Numbers in Words | Toolzuma</title>
 <meta name="description" content="Free number to words converter: type a number up to the trillions and get it written in English words. Optional currency style for cheques: dollars and cents in words.">
 <link rel="canonical" href="https://toolzuma.com/number-to-words.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you write 2,405 in words?", "acceptedAnswer": {"@type": "Answer", "text": "Two thousand four hundred five. Read the number in blocks of three digits \u2014 2 thousand, then 405 as four hundred five \u2014 and join them with the scale names."}}, {"@type": "Question", "name": "Why is there no \u201cand\u201d in one hundred five?", "acceptedAnswer": {"@type": "Answer", "text": "American English omits \u201cand\u201d inside numbers; British English traditionally includes it (one hundred and five). This converter follows the American convention consistently, except in currency style, where \u201cand\u201d separates the dollars from the cents."}}, {"@type": "Question", "name": "How large a number can this converter write?", "acceptedAnswer": {"@type": "Answer", "text": "Up to just below one quadrillion \u2014 the trillions are the largest scale. That covers every amount that appears on cheques, budgets and national statistics a reader is likely to meet."}}, {"@type": "Question", "name": "How should a decimal like 0.75 be written?", "acceptedAnswer": {"@type": "Answer", "text": "Without currency style: zero point seven five \u2014 digits are read one at a time after \u201cpoint\u201d. With currency style, 0.75 becomes seventy-five cents, which is how the amount would appear on a cheque."}}]}</script>
 </head>
 <body>
@@ -104,6 +104,7 @@ update();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -128,24 +129,17 @@ update();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

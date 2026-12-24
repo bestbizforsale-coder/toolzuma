@@ -6,7 +6,7 @@
 <title>GPA Calculator — Weighted GPA on the 4.0 Scale | Toolzuma</title>
 <meta name="description" content="Free GPA calculator: enter each course grade and its credit hours to get your weighted GPA on the standard 4.0 scale, with total quality points and the letter-grade scale explained.">
 <link rel="canonical" href="https://toolzuma.com/gpa-calculator.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good GPA?", "acceptedAnswer": {"@type": "Answer", "text": "On the 4.0 scale, 3.0 (a B average) is the common baseline for good standing, 3.5 and above is strong enough for most honours and scholarship thresholds, and 4.0 is a perfect record of A grades. What counts as good depends on the threshold you are aiming at."}}, {"@type": "Question", "name": "How many grade points is a B+?", "acceptedAnswer": {"@type": "Answer", "text": "A B+ is worth 3.3 grade points on the standard scale. The full scale runs A = 4.0, A- = 3.7, B+ = 3.3, B = 3.0, B- = 2.7, C+ = 2.3, C = 2.0, C- = 1.7, D+ = 1.3, D = 1.0, F = 0."}}, {"@type": "Question", "name": "Does an F count in GPA?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. An F earns 0 grade points, but its credit hours still count in the total credits, so it lowers the GPA exactly as if you had scored zero in the quality-points formula. Retake policies vary by school."}}, {"@type": "Question", "name": "What is the difference between weighted and unweighted GPA?", "acceptedAnswer": {"@type": "Answer", "text": "This calculator's GPA is credit-weighted: courses count in proportion to their credit hours. Some high schools also report a separately 'weighted' GPA that adds bonus points for honours or AP classes, which can exceed 4.0 \u2014 that is a different use of the word, and not what is calculated here."}}]}</script>
 </head>
 <body>
@@ -81,6 +81,7 @@ update();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -105,24 +106,17 @@ update();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

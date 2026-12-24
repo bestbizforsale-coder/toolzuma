@@ -6,7 +6,7 @@
 <title>Reading Time Calculator — Reading &amp; Speaking Time | Toolzuma</title>
 <meta name="description" content="Free reading time calculator: paste text or enter a word count to estimate reading time and speaking time at slow, average and fast speeds.">
 <link rel="canonical" href="https://toolzuma.com/reading-time-calculator.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the average reading speed?", "acceptedAnswer": {"@type": "Answer", "text": "About 200 words per minute for adults reading English non-fiction with comprehension. Careful study of difficult material is closer to 150 wpm; light, familiar text can be read at 250 wpm or more."}}, {"@type": "Question", "name": "How many words is a 5-minute speech?", "acceptedAnswer": {"@type": "Answer", "text": "Roughly 650 words at a clear presentation pace of 130 words per minute. For a slower, emphatic delivery at 110 wpm, plan on about 550 words."}}, {"@type": "Question", "name": "Why is speaking time longer than reading time?", "acceptedAnswer": {"@type": "Answer", "text": "Speaking aloud is physically slower than silent reading, and good delivery adds pauses, emphasis and breathing room. The calculator uses 130 wpm for normal speaking and 110 wpm for slow, deliberate delivery."}}, {"@type": "Question", "name": "Can I calculate time from a word count without pasting text?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Type the number directly into the word count box and the times update immediately \u2014 handy when your text lives in a document you cannot paste from."}}]}</script>
 </head>
 <body>
@@ -85,6 +85,7 @@ update(false);
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -109,24 +110,17 @@ update(false);
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

@@ -6,7 +6,7 @@
 <title>Character Counter — Count Characters Online | Toolzuma</title>
 <meta name="description" content="Free character counter: count characters with spaces, without spaces, letters only, words, sentences and lines in any text — instantly, as you type.">
 <link rel="canonical" href="https://toolzuma.com/character-counter.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between characters with and without spaces?", "acceptedAnswer": {"@type": "Answer", "text": "The total counts every character including spaces and line breaks. The no-spaces figure removes all whitespace but keeps letters, digits and punctuation. Guidelines specify one or the other \u2014 this tool shows both so you can check the right one."}}, {"@type": "Question", "name": "Do punctuation and numbers count as characters?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in the total and no-spaces counts. Only the letters-only figure excludes them, counting alphabetic characters (including accented letters) and nothing else."}}, {"@type": "Question", "name": "How many characters fit in a text message?", "acceptedAnswer": {"@type": "Answer", "text": "A single SMS segment holds 160 characters using the standard GSM alphabet. Messages with special characters or emoji use a different encoding and fit about 70 characters per segment."}}, {"@type": "Question", "name": "Is my text stored or sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Counting happens locally in your browser; nothing is uploaded, saved or tracked."}}]}</script>
 </head>
 <body>
@@ -73,6 +73,7 @@ update();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -97,24 +98,17 @@ update();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

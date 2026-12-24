@@ -6,7 +6,7 @@
 <title>Symbol Counter — Count Symbols, Letters &amp; Digits | Toolzuma</title>
 <meta name="description" content="Free symbol counter: paste any text to count symbols and punctuation, letters, digits, spaces and unique characters, and see the most frequent symbol, live.">
 <link rel="canonical" href="https://toolzuma.com/symbol-counter.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What counts as a symbol?", "acceptedAnswer": {"@type": "Answer", "text": "Any character that is not a letter, a digit or whitespace: punctuation (. , ! ? ; :), currency signs ($ \u20ac \u00a3), operators (+ \u2212 = %), and marks like @, #, & and emoji. Accented letters such as \u00e9 count as letters, not symbols."}}, {"@type": "Question", "name": "Does the symbol counter count emoji?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 emoji are symbols here. Note that a few complex emoji (flags, skin tones, family emoji) are assembled from multiple Unicode code units, so they may add more than one to the count, matching how most platform character limits treat them."}}, {"@type": "Question", "name": "Why does my password need a symbol?", "acceptedAnswer": {"@type": "Answer", "text": "Each symbol multiplies the combinations a guessing attack must try: adding symbols to the character pool makes a password of the same length much harder to brute-force. Many sign-up forms therefore require at least one symbol, and this counter verifies you meet the rule."}}, {"@type": "Question", "name": "Is my text uploaded or stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. The counting happens entirely in your browser with JavaScript; nothing you paste is sent to a server or saved anywhere."}}]}</script>
 </head>
 <body>
@@ -84,6 +84,7 @@ update();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -108,24 +109,17 @@ update();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

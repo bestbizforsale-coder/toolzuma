@@ -6,7 +6,7 @@
 <title>Download Time Calculator — How Long Will It Take? | Toolzuma</title>
 <meta name="description" content="Free download time calculator: enter a file size and connection speed to estimate download time, with a realistic figure that allows for real-world overhead.">
 <link rel="canonical" href="https://toolzuma.com/download-time-calculator.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my 100 Mbps connection only download at about 12 MB/s?", "acceptedAnswer": {"@type": "Answer", "text": "Because the units differ. Speeds are sold in megabits per second and files are measured in megabytes; dividing by eight converts one to the other. 100 Mbps \u00f7 8 = 12.5 MB/s at the theoretical maximum."}}, {"@type": "Question", "name": "Why is my real download slower than the ideal time?", "acceptedAnswer": {"@type": "Answer", "text": "Overhead. Protocol headers, Wi-Fi interference, other devices sharing the connection, and the speed of the server sending the file all reduce throughput. The realistic figure on this page assumes 90% efficiency, which matches most home connections."}}, {"@type": "Question", "name": "Does this calculator use 1,000 or 1,024 MB per GB?", "acceptedAnswer": {"@type": "Answer", "text": "It uses 1,000 MB per GB, the decimal convention used by internet providers and by Windows and most download managers when they display progress. The difference versus the 1,024 convention is about 7% at gigabyte scale."}}, {"@type": "Question", "name": "How do I find my actual connection speed?", "acceptedAnswer": {"@type": "Answer", "text": "Run any online speed test and enter the download figure it reports. Test at the time of day you plan to download \u2014 evening speeds on shared networks are often well below morning speeds."}}]}</script>
 </head>
 <body>
@@ -89,6 +89,7 @@ update();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -113,24 +114,17 @@ update();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

@@ -6,7 +6,7 @@
 <title>Discount Calculator — Sale Price &amp; Savings Calculator | Toolzuma</title>
 <meta name="description" content="Free discount calculator: enter the original price and a percentage or fixed-amount discount to get the final price, the amount saved, and the share of the price you still pay.">
 <link rel="canonical" href="https://toolzuma.com/discount-calculator.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate a percentage discount?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the original price by the discount percentage and divide by 100 to get the savings, then subtract the savings from the original price. Example: 25% off $80 saves $80 \u00d7 0.25 = $20, so you pay $60."}}, {"@type": "Question", "name": "Is 25% off the same as paying 75%?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A discount of 25% always leaves 75% of the price to pay, because the two percentages add to 100%. In general, you pay (100 \u2212 discount %) of the original price."}}, {"@type": "Question", "name": "Do stacked discounts add up?", "acceptedAnswer": {"@type": "Answer", "text": "No. Each discount applies to the already-reduced price, so 25% off followed by another 10% off is 32.5% off in total, not 35%. Percentages multiply; they do not add."}}, {"@type": "Question", "name": "Which is better: a percentage discount or a fixed amount off?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the price. A fixed amount is worth more, in percentage terms, on cheaper items; a percentage discount is worth more on expensive ones. The calculator shows both forms so you can compare them on your exact price."}}]}</script>
 </head>
 <body>
@@ -84,6 +84,7 @@ update();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -108,24 +109,17 @@ update();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

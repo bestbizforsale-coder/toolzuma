@@ -6,7 +6,7 @@
 <title>Days Between Dates Calculator — Day Counter | Toolzuma</title>
 <meta name="description" content="Free day counter: find how many days there are between two dates, including the split into weekdays and weekend days, full weeks, and an option to include the end date.">
 <link rel="canonical" href="https://toolzuma.com/days-between-dates.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the calculator include both the start and end dates?", "acceptedAnswer": {"@type": "Answer", "text": "By default it counts the days between the dates, which excludes the start day \u2014 that is the standard 'how many days until' answer. Tick 'Include the end date' to add one more day and get the inclusive count used for stays and rentals."}}, {"@type": "Question", "name": "Why is the answer one less than I expected?", "acceptedAnswer": {"@type": "Answer", "text": "Usually the off-by-one difference between distance and inclusive counting. The distance from 1 January to 31 December in a 365-day year is 364 days, even though the period touches 365 calendar days. The include-end-date option shows the other figure."}}, {"@type": "Question", "name": "Are leap days counted?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The count walks actual calendar days, so any 29 February inside your span is included automatically."}}, {"@type": "Question", "name": "What if the end date is earlier than the start date?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator swaps the two dates and tells you it did so, giving the positive distance between them. That is the useful answer for 'how far apart are these dates' in either direction."}}]}</script>
 </head>
 <body>
@@ -81,6 +81,7 @@ update();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -105,24 +106,17 @@ update();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

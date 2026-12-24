@@ -6,7 +6,7 @@
 <title>Time Duration Calculator — Hours Between Times | Toolzuma</title>
 <meta name="description" content="Free time duration calculator: enter a start time and an end time to get the duration in hours and minutes, total minutes, total seconds and decimal hours.">
 <link rel="canonical" href="https://toolzuma.com/time-duration-calculator.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I handle a period that crosses midnight?", "acceptedAnswer": {"@type": "Answer", "text": "Just enter the times as they appear on the clock. If the end time is earlier than the start time, the calculator assumes the period runs into the next day and adds 24 hours, and it tells you it has done so."}}, {"@type": "Question", "name": "Why is 30 minutes shown as 0.5 hours and not 0.30?", "acceptedAnswer": {"@type": "Answer", "text": "Because decimal hours divide the hour into hundredths while minutes divide it into sixtieths. Thirty minutes is half an hour \u2014 0.5. Fifteen minutes is 0.25 and forty-five minutes is 0.75. This is the conversion payroll systems use."}}, {"@type": "Question", "name": "Can I calculate durations longer than 24 hours?", "acceptedAnswer": {"@type": "Answer", "text": "This tool is designed for periods within a day, including overnight ones. For spans of whole days, use the days between dates calculator, which counts calendar days, weekdays and weekends between two dates."}}, {"@type": "Question", "name": "Does it account for breaks?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 it measures the full span between the two times. For a shift with an unpaid break, calculate the segments before and after the break separately and add the durations, or move the end time back by the break length."}}]}</script>
 </head>
 <body>
@@ -75,6 +75,7 @@ update();
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -99,24 +100,17 @@ update();
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>

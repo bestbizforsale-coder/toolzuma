@@ -6,7 +6,7 @@
 <title>Reverse Text Generator — Reverse Words &amp; Letters | Toolzuma</title>
 <meta name="description" content="Free reverse text tool: reverse all characters, reverse word order, reverse each line, or reverse every word in place. Instant, in your browser.">
 <link rel="canonical" href="https://toolzuma.com/reverse-text.html">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261224">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between reversing characters and reversing word order?", "acceptedAnswer": {"@type": "Answer", "text": "Character reversal flips every letter, so words themselves read backwards. Word-order reversal keeps each word spelled correctly but puts the last word first. For a list of items, word order (or line reversal) is usually what you want."}}, {"@type": "Question", "name": "Can reversing break emoji or accented letters?", "acceptedAnswer": {"@type": "Answer", "text": "Not here. The reversal is Unicode-aware: accented letters and emoji are treated as whole characters and come through intact."}}, {"@type": "Question", "name": "How do I undo a reversal?", "acceptedAnswer": {"@type": "Answer", "text": "Apply the same mode again to the result \u2014 reversing is its own inverse. The 'Use result as input' button moves the output back into the input box for exactly this."}}, {"@type": "Question", "name": "Is my text stored or sent to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. All reversing is done locally in your browser; nothing is uploaded."}}]}</script>
 </head>
 <body>
@@ -74,6 +74,7 @@ el("rv-swap").addEventListener("click",function(){el("rv-in").value=el("rv-out")
 <input type="hidden" name="_subject" value="Toolzuma feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="tz-fb-next" value="https://toolzuma.com/#feedback-sent">
 <input type="text" name="_honey" class="fb-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label for="tz-fb-type">What is this about?</label>
 <select id="tz-fb-type" name="type" required>
@@ -98,24 +99,17 @@ el("rv-swap").addEventListener("click",function(){el("rv-in").value=el("rv-out")
   var form=document.getElementById("tz-feedback-form");
   if(!form)return;
   var pageField=document.getElementById("tz-fb-page");
-  function setPage(){if(pageField)pageField.value=window.location.pathname;}
-  setPage();
+  if(pageField)pageField.value=window.location.pathname;
+  var nextField=document.getElementById("tz-fb-next");
+  if(nextField)nextField.value=window.location.origin+window.location.pathname+"#feedback-sent";
   var status=document.getElementById("tz-fb-status");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
+  if(window.location.hash==="#feedback-sent"&&status){
+    status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";
+    status.className="fb-status ok";
+  }
+  form.addEventListener("submit",function(){
     var btn=form.querySelector("button[type=submit]");
     btn.disabled=true;btn.textContent="Sending...";
-    status.textContent="";status.className="fb-status";
-    var data={};
-    new FormData(form).forEach(function(v,k){data[k]=v;});
-    fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-    .then(function(r){return r.json();})
-    .then(function(res){
-      if(res&&res.success){status.textContent="Thank you! Your feedback was sent — we read every message and act on it.";status.className="fb-status ok";form.reset();setPage();}
-      else{status.textContent="Sorry, sending failed. Please try again in a moment.";status.className="fb-status err";}
-    })
-    .catch(function(){status.textContent="Sorry, sending failed. Please check your connection and try again.";status.className="fb-status err";})
-    .finally(function(){btn.disabled=false;btn.textContent="Send feedback";});
   });
 })();
 </script>
