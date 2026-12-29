@@ -69,6 +69,19 @@ Toolzuma is a collection of free online tools and calculators that run entirely 
 - [Hours Calculator](https://toolzuma.com/hours-calculator.html): free online tool
 - [Square Root Calculator](https://toolzuma.com/square-root-calculator.html): free online tool
 - [Percentage Difference Calculator](https://toolzuma.com/percentage-difference-calculator.html): free online tool
+- [Decimal to Fraction Calculator](https://toolzuma.com/decimal-to-fraction-calculator.html): free online tool
+- [Mean Median Mode Calculator](https://toolzuma.com/mean-median-mode-calculator.html): free online tool
+- [Exponent Calculator](https://toolzuma.com/exponent-calculator.html): free online tool
+- [Logarithm Calculator](https://toolzuma.com/logarithm-calculator.html): free online tool
+- [Cube Root Calculator](https://toolzuma.com/cube-root-calculator.html): free online tool
+- [Scientific Notation Calculator](https://toolzuma.com/scientific-notation-calculator.html): free online tool
+- [Prime Factorization Calculator](https://toolzuma.com/prime-factorization-calculator.html): free online tool
+- [Percentage Decrease Calculator](https://toolzuma.com/percentage-decrease-calculator.html): free online tool
+- [Area Calculator](https://toolzuma.com/area-calculator.html): free online tool
+- [Volume Calculator](https://toolzuma.com/volume-calculator.html): free online tool
+- [Reverse Percentage Calculator](https://toolzuma.com/reverse-percentage-calculator.html): free online tool
+- [Weighted Average Calculator](https://toolzuma.com/weighted-average-calculator.html): free online tool
+- [Slope Intercept Form Calculator](https://toolzuma.com/slope-intercept-calculator.html): free online tool
 - [About Toolzuma](https://toolzuma.com/about.html): free online tool
 - [Contact](https://toolzuma.com/contact.html): free online tool
 - [Privacy Policy](https://toolzuma.com/privacy-policy.html): free online tool
