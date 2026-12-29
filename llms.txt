@@ -1,0 +1,78 @@
+# Toolzuma
+
+Toolzuma is a collection of free online tools and calculators that run entirely in the visitor's browser: no sign-up, no uploads, and every tool page explains its method with a worked example.
+
+## Pages
+- [Toolzuma home](https://toolzuma.com/): all tools and calculators
+- [Word Counter](https://toolzuma.com/word-counter.html): free online tool
+- [Character Counter](https://toolzuma.com/character-counter.html): free online tool
+- [Line Counter](https://toolzuma.com/line-counter.html): free online tool
+- [Letter Counter](https://toolzuma.com/letter-counter.html): free online tool
+- [Sentence Counter](https://toolzuma.com/sentence-counter.html): free online tool
+- [Paragraph Counter](https://toolzuma.com/paragraph-counter.html): free online tool
+- [Case Converter](https://toolzuma.com/case-converter.html): free online tool
+- [Remove Duplicate Lines](https://toolzuma.com/remove-duplicate-lines.html): free online tool
+- [Text Sorter](https://toolzuma.com/text-sorter.html): free online tool
+- [Reverse Text](https://toolzuma.com/reverse-text.html): free online tool
+- [Word Frequency Counter](https://toolzuma.com/word-frequency-counter.html): free online tool
+- [Reading Time Calculator](https://toolzuma.com/reading-time-calculator.html): free online tool
+- [Age Calculator](https://toolzuma.com/age-calculator.html): free online tool
+- [Days Between Dates](https://toolzuma.com/days-between-dates.html): free online tool
+- [Download Time Calculator](https://toolzuma.com/download-time-calculator.html): free online tool
+- [Upload Time Calculator](https://toolzuma.com/upload-time-calculator.html): free online tool
+- [Time Duration Calculator](https://toolzuma.com/time-duration-calculator.html): free online tool
+- [Week Number Calculator](https://toolzuma.com/week-number-calculator.html): free online tool
+- [Business Days Calculator](https://toolzuma.com/business-days-calculator.html): free online tool
+- [Percentage Calculator](https://toolzuma.com/percentage-calculator.html): free online tool
+- [Average Calculator](https://toolzuma.com/average-calculator.html): free online tool
+- [Fraction Calculator](https://toolzuma.com/fraction-calculator.html): free online tool
+- [Random Number Generator](https://toolzuma.com/random-number-generator.html): free online tool
+- [Ratio Calculator](https://toolzuma.com/ratio-calculator.html): free online tool
+- [Calorie Deficit Calculator](https://toolzuma.com/calorie-deficit-calculator.html): free online tool
+- [TDEE Calculator](https://toolzuma.com/tdee-calculator.html): free online tool
+- [BMI Calculator](https://toolzuma.com/bmi-calculator.html): free online tool
+- [Running Pace Calculator](https://toolzuma.com/running-pace-calculator.html): free online tool
+- [Minecraft Circle Generator](https://toolzuma.com/minecraft-circle-generator.html): free online tool
+- [Aspect Ratio Calculator](https://toolzuma.com/aspect-ratio-calculator.html): free online tool
+- [PPI Calculator](https://toolzuma.com/ppi-calculator.html): free online tool
+- [Minutes to Hours Converter](https://toolzuma.com/minutes-to-hours.html): free online tool
+- [Time to Decimal Converter](https://toolzuma.com/time-to-decimal.html): free online tool
+- [Fraction to Decimal Calculator](https://toolzuma.com/fraction-to-decimal.html): free online tool
+- [Percent Error Calculator](https://toolzuma.com/percent-error-calculator.html): free online tool
+- [Slope Calculator](https://toolzuma.com/slope-calculator.html): free online tool
+- [CPM Calculator](https://toolzuma.com/cpm-calculator.html): free online tool
+- [Quadratic Formula Calculator](https://toolzuma.com/quadratic-formula-calculator.html): free online tool
+- [Height Calculator](https://toolzuma.com/height-calculator.html): free online tool
+- [Alphabetical Order Tool](https://toolzuma.com/alphabetical-order.html): free online tool
+- [Number to Words Converter](https://toolzuma.com/number-to-words.html): free online tool
+- [Fahrenheit to Celsius Converter](https://toolzuma.com/fahrenheit-to-celsius.html): free online tool
+- [Military Time Converter](https://toolzuma.com/military-time-converter.html): free online tool
+- [Discount Calculator](https://toolzuma.com/discount-calculator.html): free online tool
+- [Margin Calculator](https://toolzuma.com/margin-calculator.html): free online tool
+- [GPA Calculator](https://toolzuma.com/gpa-calculator.html): free online tool
+- [Triangle Calculator](https://toolzuma.com/triangle-calculator.html): free online tool
+- [Calories Burned Calculator](https://toolzuma.com/calories-burned-calculator.html): free online tool
+- [Grams to Cups Converter](https://toolzuma.com/grams-to-cups.html): free online tool
+- [Roman Numeral Converter](https://toolzuma.com/roman-numeral-converter.html): free online tool
+- [Symbol Counter](https://toolzuma.com/symbol-counter.html): free online tool
+- [Bra Size Calculator](https://toolzuma.com/bra-size-calculator.html): free online tool
+- [Binary to Gray Converter](https://toolzuma.com/binary-to-gray-converter.html): free online tool
+- [Celsius to Fahrenheit Converter](https://toolzuma.com/celsius-to-fahrenheit.html): free online tool
+- [Tip Calculator](https://toolzuma.com/tip-calculator.html): free online tool
+- [Percentage Increase Calculator](https://toolzuma.com/percentage-increase-calculator.html): free online tool
+- [Square Footage Calculator](https://toolzuma.com/square-footage-calculator.html): free online tool
+- [Standard Deviation Calculator](https://toolzuma.com/standard-deviation-calculator.html): free online tool
+- [Pythagorean Theorem Calculator](https://toolzuma.com/pythagorean-theorem-calculator.html): free online tool
+- [Circle Calculator](https://toolzuma.com/circle-calculator.html): free online tool
+- [LCM Calculator](https://toolzuma.com/lcm-calculator.html): free online tool
+- [GCF Calculator](https://toolzuma.com/gcf-calculator.html): free online tool
+- [Hours Calculator](https://toolzuma.com/hours-calculator.html): free online tool
+- [Square Root Calculator](https://toolzuma.com/square-root-calculator.html): free online tool
+- [Percentage Difference Calculator](https://toolzuma.com/percentage-difference-calculator.html): free online tool
+- [About Toolzuma](https://toolzuma.com/about.html): free online tool
+- [Contact](https://toolzuma.com/contact.html): free online tool
+- [Privacy Policy](https://toolzuma.com/privacy-policy.html): free online tool
+
+## Notes
+- Every tool runs locally in the browser; user text and values are never uploaded.
+- Contact and feedback: https://toolzuma.com/contact.html
