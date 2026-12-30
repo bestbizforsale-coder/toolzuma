@@ -82,6 +82,14 @@ Toolzuma is a collection of free online tools and calculators that run entirely 
 - [Reverse Percentage Calculator](https://toolzuma.com/reverse-percentage-calculator.html): free online tool
 - [Weighted Average Calculator](https://toolzuma.com/weighted-average-calculator.html): free online tool
 - [Slope Intercept Form Calculator](https://toolzuma.com/slope-intercept-calculator.html): free online tool
+- [Factorial Calculator](https://toolzuma.com/factorial-calculator.html): free online tool
+- [Rounding Calculator](https://toolzuma.com/rounding-calculator.html): free online tool
+- [Long Division Calculator](https://toolzuma.com/long-division-calculator.html): free online tool
+- [Binary Calculator](https://toolzuma.com/binary-calculator.html): free online tool
+- [Kelvin Converter](https://toolzuma.com/kelvin-converter.html): free online tool
+- [Percent Change Calculator](https://toolzuma.com/percent-change-calculator.html): free online tool
+- [Paint Calculator](https://toolzuma.com/paint-calculator.html): free online tool
+- [Game Download Time Calculator](https://toolzuma.com/game-download-time-calculator.html): free online tool
 - [About Toolzuma](https://toolzuma.com/about.html): free online tool
 - [Contact](https://toolzuma.com/contact.html): free online tool
 - [Privacy Policy](https://toolzuma.com/privacy-policy.html): free online tool
