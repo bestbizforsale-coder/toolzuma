@@ -99,6 +99,14 @@ Toolzuma is a collection of free online tools and calculators that run entirely 
 - [Sale Price Calculator](https://toolzuma.com/sale-price-calculator.html): free online tool
 - [Cumulative GPA Calculator](https://toolzuma.com/cumulative-gpa-calculator.html): free online tool
 - [Compound Interest Calculator](https://toolzuma.com/compound-interest-calculator.html): free online tool
+- [Mixed Number Calculator](https://toolzuma.com/mixed-number-calculator.html): free online tool
+- [Hours to Minutes Converter](https://toolzuma.com/hours-to-minutes-converter.html): free online tool
+- [Speed Calculator](https://toolzuma.com/speed-calculator.html): free online tool
+- [Density Calculator](https://toolzuma.com/density-calculator.html): free online tool
+- [Arithmetic Sequence Calculator](https://toolzuma.com/arithmetic-sequence-calculator.html): free online tool
+- [Age in Days Calculator](https://toolzuma.com/age-in-days-calculator.html): free online tool
+- [Dice Roller](https://toolzuma.com/dice-roller.html): free online tool
+- [Time Card Calculator](https://toolzuma.com/time-card-calculator.html): free online tool
 - [About Toolzuma](https://toolzuma.com/about.html): free online tool
 - [Contact](https://toolzuma.com/contact.html): free online tool
 - [Privacy Policy](https://toolzuma.com/privacy-policy.html): free online tool
