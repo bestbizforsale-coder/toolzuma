@@ -90,6 +90,14 @@ Toolzuma is a collection of free online tools and calculators that run entirely 
 - [Percent Change Calculator](https://toolzuma.com/percent-change-calculator.html): free online tool
 - [Paint Calculator](https://toolzuma.com/paint-calculator.html): free online tool
 - [Game Download Time Calculator](https://toolzuma.com/game-download-time-calculator.html): free online tool
+- [Distance Calculator](https://toolzuma.com/distance-calculator.html): free online tool
+- [Midpoint Calculator](https://toolzuma.com/midpoint-calculator.html): free online tool
+- [Combination Calculator](https://toolzuma.com/combination-calculator.html): free online tool
+- [Significant Figures Calculator](https://toolzuma.com/significant-figures-calculator.html): free online tool
+- [Fraction to Percent Calculator](https://toolzuma.com/fraction-to-percent-calculator.html): free online tool
+- [Split Tip Calculator](https://toolzuma.com/split-tip-calculator.html): free online tool
+- [Sale Price Calculator](https://toolzuma.com/sale-price-calculator.html): free online tool
+- [Cumulative GPA Calculator](https://toolzuma.com/cumulative-gpa-calculator.html): free online tool
 - [About Toolzuma](https://toolzuma.com/about.html): free online tool
 - [Contact](https://toolzuma.com/contact.html): free online tool
 - [Privacy Policy](https://toolzuma.com/privacy-policy.html): free online tool
