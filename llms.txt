@@ -107,6 +107,14 @@ Toolzuma is a collection of free online tools and calculators that run entirely 
 - [Age in Days Calculator](https://toolzuma.com/age-in-days-calculator.html): free online tool
 - [Dice Roller](https://toolzuma.com/dice-roller.html): free online tool
 - [Time Card Calculator](https://toolzuma.com/time-card-calculator.html): free online tool
+- [Ohm's Law Calculator](https://toolzuma.com/ohms-law-calculator.html): free online tool
+- [Percentile Calculator](https://toolzuma.com/percentile-calculator.html): free online tool
+- [Geometric Sequence Calculator](https://toolzuma.com/geometric-sequence-calculator.html): free online tool
+- [Feet and Inches Calculator](https://toolzuma.com/feet-and-inches-calculator.html): free online tool
+- [Improper Fraction to Mixed Number Converter](https://toolzuma.com/improper-fraction-to-mixed-number-converter.html): free online tool
+- [Healthy Weight Calculator](https://toolzuma.com/healthy-weight-calculator.html): free online tool
+- [Ratio to Percent Calculator](https://toolzuma.com/ratio-to-percent-calculator.html): free online tool
+- [Race Finish Time Calculator](https://toolzuma.com/race-finish-time-calculator.html): free online tool
 - [About Toolzuma](https://toolzuma.com/about.html): free online tool
 - [Contact](https://toolzuma.com/contact.html): free online tool
 - [Privacy Policy](https://toolzuma.com/privacy-policy.html): free online tool
