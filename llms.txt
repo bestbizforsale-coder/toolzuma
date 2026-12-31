@@ -123,6 +123,14 @@ Toolzuma is a collection of free online tools and calculators that run entirely 
 - [Simplify Fractions Calculator](https://toolzuma.com/simplify-fractions-calculator.html): free online tool
 - [Fahrenheit to Kelvin Converter](https://toolzuma.com/fahrenheit-to-kelvin-converter.html): free online tool
 - [Dog Age Calculator](https://toolzuma.com/dog-age-calculator.html): free online tool
+- [Z-Score Calculator](https://toolzuma.com/z-score-calculator.html): free online tool
+- [IQR Calculator](https://toolzuma.com/iqr-calculator.html): free online tool
+- [Hexadecimal Converter](https://toolzuma.com/hex-converter.html): free online tool
+- [Hourly Wage Calculator](https://toolzuma.com/hourly-wage-calculator.html): free online tool
+- [Probability Calculator](https://toolzuma.com/probability-calculator.html): free online tool
+- [Celsius to Kelvin Converter](https://toolzuma.com/celsius-to-kelvin-converter.html): free online tool
+- [Words to Pages Calculator](https://toolzuma.com/words-to-pages-calculator.html): free online tool
+- [BMR Calculator](https://toolzuma.com/bmr-calculator.html): free online tool
 - [About Toolzuma](https://toolzuma.com/about.html): free online tool
 - [Contact](https://toolzuma.com/contact.html): free online tool
 - [Privacy Policy](https://toolzuma.com/privacy-policy.html): free online tool
