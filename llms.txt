@@ -115,6 +115,14 @@ Toolzuma is a collection of free online tools and calculators that run entirely 
 - [Healthy Weight Calculator](https://toolzuma.com/healthy-weight-calculator.html): free online tool
 - [Ratio to Percent Calculator](https://toolzuma.com/ratio-to-percent-calculator.html): free online tool
 - [Race Finish Time Calculator](https://toolzuma.com/race-finish-time-calculator.html): free online tool
+- [Variance Calculator](https://toolzuma.com/variance-calculator.html): free online tool
+- [Perimeter Calculator](https://toolzuma.com/perimeter-calculator.html): free online tool
+- [Proportion Calculator](https://toolzuma.com/proportion-calculator.html): free online tool
+- [Binary to Decimal Converter](https://toolzuma.com/binary-to-decimal-converter.html): free online tool
+- [Decimal to Percent Calculator](https://toolzuma.com/decimal-to-percent-calculator.html): free online tool
+- [Simplify Fractions Calculator](https://toolzuma.com/simplify-fractions-calculator.html): free online tool
+- [Fahrenheit to Kelvin Converter](https://toolzuma.com/fahrenheit-to-kelvin-converter.html): free online tool
+- [Dog Age Calculator](https://toolzuma.com/dog-age-calculator.html): free online tool
 - [About Toolzuma](https://toolzuma.com/about.html): free online tool
 - [Contact](https://toolzuma.com/contact.html): free online tool
 - [Privacy Policy](https://toolzuma.com/privacy-policy.html): free online tool
