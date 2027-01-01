@@ -33,6 +33,7 @@ Toolzuma is a collection of free online tools and calculators that run entirely 
 - [Age in Days Calculator](https://toolzuma.com/age-in-days-calculator.html): Find out how many days old you are: total days, weeks and months lived from your date of birth, plus days until your next birthday.
 - [Time Card Calculator](https://toolzuma.com/time-card-calculator.html): Work out hours worked and gross pay from start and end times, minus an unpaid break, with a weekly total.
 - [Days Until Calculator](https://toolzuma.com/days-until-calculator.html): Count the days between today and a future date — for birthdays, holidays, deadlines and events.
+- [Cat Age Calculator](https://toolzuma.com/cat-age-calculator.html): Convert a cat's age to human years with the modern 15-9-4 rule, plus its life stage.
 
 ## Math Calculators
 - [Percentage Calculator](https://toolzuma.com/percentage-calculator.html): Calculate percentages three ways: part of a number, proportion, and change.
@@ -133,6 +134,7 @@ Toolzuma is a collection of free online tools and calculators that run entirely 
 - [GPA Calculator](https://toolzuma.com/gpa-calculator.html): Calculate a weighted GPA on the 4.0 scale from course grades and credit hours.
 - [Cumulative GPA Calculator](https://toolzuma.com/cumulative-gpa-calculator.html): Work out your new cumulative GPA after this semester, from your current GPA, credits and this semester's results.
 - [Grade Calculator](https://toolzuma.com/grade-calculator.html): Work out the grade you need on your final exam to hit your target course grade.
+- [CGPA to Percentage Converter](https://toolzuma.com/cgpa-to-percentage-converter.html): Convert a CGPA out of 10 to a percentage (x 9.5) and back, with the formula explained.
 
 ## Fitness Calculators
 - [Calorie Deficit Calculator](https://toolzuma.com/calorie-deficit-calculator.html): Estimate daily calories for weight loss from your maintenance level and deficit.
@@ -152,6 +154,12 @@ Toolzuma is a collection of free online tools and calculators that run entirely 
 - [Aspect Ratio Calculator](https://toolzuma.com/aspect-ratio-calculator.html): Find the aspect ratio of any resolution or size, and resize without distortion.
 - [PPI Calculator](https://toolzuma.com/ppi-calculator.html): Calculate pixels per inch for any screen from its resolution and diagonal size.
 - [Password Generator](https://toolzuma.com/password-generator.html): Generate strong random passwords in your browser, with length and character options.
+- [JSON Formatter](https://toolzuma.com/json-formatter.html): Format, validate and minify JSON in your browser, with the error pointed out when it is invalid.
+- [Base64 Encoder / Decoder](https://toolzuma.com/base64-encoder-decoder.html): Encode text to Base64 or decode Base64 back to text, including Unicode, in your browser.
+- [URL Encoder / Decoder](https://toolzuma.com/url-encoder-decoder.html): Encode text for use in a URL or decode a percent-encoded URL back to readable text.
+- [UUID Generator](https://toolzuma.com/uuid-generator.html): Generate random version 4 UUIDs (GUIDs) in bulk, in your browser.
+- [Regex Tester](https://toolzuma.com/regex-tester.html): Test a regular expression against your text and see every match, live, in your browser.
+- [Lottery Number Generator](https://toolzuma.com/lottery-number-generator.html): Generate random lucky numbers for Powerball, Mega Millions, EuroMillions or a 6-from-49 draw.
 
 ## Site pages
 - [About](https://toolzuma.com/about.html): what Toolzuma is and how the tools work
