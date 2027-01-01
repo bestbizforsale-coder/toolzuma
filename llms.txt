@@ -131,6 +131,14 @@ Toolzuma is a collection of free online tools and calculators that run entirely 
 - [Celsius to Kelvin Converter](https://toolzuma.com/celsius-to-kelvin-converter.html): free online tool
 - [Words to Pages Calculator](https://toolzuma.com/words-to-pages-calculator.html): free online tool
 - [BMR Calculator](https://toolzuma.com/bmr-calculator.html): free online tool
+- [Password Generator](https://toolzuma.com/password-generator.html): free online tool
+- [Subnet Calculator](https://toolzuma.com/subnet-calculator.html): free online tool
+- [Grade Calculator](https://toolzuma.com/grade-calculator.html): free online tool
+- [Angle Converter](https://toolzuma.com/angle-converter.html): free online tool
+- [Overtime Calculator](https://toolzuma.com/overtime-calculator.html): free online tool
+- [Walking Calories Calculator](https://toolzuma.com/walking-calories-calculator.html): free online tool
+- [Savings Goal Calculator](https://toolzuma.com/savings-goal-calculator.html): free online tool
+- [Days Until Calculator](https://toolzuma.com/days-until-calculator.html): free online tool
 - [About Toolzuma](https://toolzuma.com/about.html): free online tool
 - [Contact](https://toolzuma.com/contact.html): free online tool
 - [Privacy Policy](https://toolzuma.com/privacy-policy.html): free online tool
