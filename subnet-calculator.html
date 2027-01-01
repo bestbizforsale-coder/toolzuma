@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0b6e4f">
-<link rel="stylesheet" href="/styles.css?v=20261230">
+<link rel="stylesheet" href="/styles.css?v=20270101">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What subnet is 192.168.1.10/24 in?", "acceptedAnswer": {"@type": "Answer", "text": "The network 192.168.1.0/24: netmask 255.255.255.0, broadcast 192.168.1.255, and usable hosts from 192.168.1.1 to 192.168.1.254 (254 hosts)."}}, {"@type": "Question", "name": "How many hosts are in a /24 subnet?", "acceptedAnswer": {"@type": "Answer", "text": "A /24 has 2\u2078 = 256 addresses in total, of which 254 are usable for hosts \u2014 the network and broadcast addresses are reserved."}}, {"@type": "Question", "name": "What is a wildcard mask?", "acceptedAnswer": {"@type": "Answer", "text": "The wildcard mask is the netmask with its bits flipped: a /24 netmask of 255.255.255.0 has wildcard 0.0.0.255. Routers use it in access-control rules to say which bits of an address to ignore."}}, {"@type": "Question", "name": "Why do /31 and /32 subnets break the minus-two rule?", "acceptedAnswer": {"@type": "Answer", "text": "A /31 is used for point-to-point links with exactly two ends, so both addresses are usable and no broadcast is needed. A /32 is a single address \u2014 a host route \u2014 so its one address is the host."}}]}</script>
 </head>
 <body>
