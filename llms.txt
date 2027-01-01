@@ -20,6 +20,8 @@ Toolzuma is a collection of free online tools and calculators that run entirely 
 - [Alphabetical Order Tool](https://toolzuma.com/alphabetical-order.html): Put a list in alphabetical order — A to Z or Z to A — with case and duplicate options.
 - [Symbol Counter](https://toolzuma.com/symbol-counter.html): Count symbols, letters, digits, spaces and punctuation in any text, live.
 - [Words to Pages Calculator](https://toolzuma.com/words-to-pages-calculator.html): Work out how many pages a word count makes, by spacing and page format.
+- [Text Compare](https://toolzuma.com/text-compare.html): Compare two texts line by line and see which lines match, differ or appear on only one side.
+- [Tweet Character Counter](https://toolzuma.com/tweet-character-counter.html): Count the characters in a post for X (Twitter): how many of the 280 you have used and how many remain.
 
 ## Date & Time Calculators
 - [Age Calculator](https://toolzuma.com/age-calculator.html): Work out an exact age in years, months and days from a date of birth.
@@ -34,6 +36,8 @@ Toolzuma is a collection of free online tools and calculators that run entirely 
 - [Time Card Calculator](https://toolzuma.com/time-card-calculator.html): Work out hours worked and gross pay from start and end times, minus an unpaid break, with a weekly total.
 - [Days Until Calculator](https://toolzuma.com/days-until-calculator.html): Count the days between today and a future date — for birthdays, holidays, deadlines and events.
 - [Cat Age Calculator](https://toolzuma.com/cat-age-calculator.html): Convert a cat's age to human years with the modern 15-9-4 rule, plus its life stage.
+- [Date Calculator](https://toolzuma.com/date-calculator.html): Add or subtract days, weeks, months or years from a date and get the resulting date and weekday.
+- [Age Difference Calculator](https://toolzuma.com/age-difference-calculator.html): Work out the exact age gap between two people or dates, in years, months, days and total days.
 
 ## Math Calculators
 - [Percentage Calculator](https://toolzuma.com/percentage-calculator.html): Calculate percentages three ways: part of a number, proportion, and change.
@@ -107,6 +111,7 @@ Toolzuma is a collection of free online tools and calculators that run entirely 
 - [Subnet Calculator](https://toolzuma.com/subnet-calculator.html): Work out network address, broadcast, netmask and host range from an IP address and CIDR prefix.
 - [Overtime Calculator](https://toolzuma.com/overtime-calculator.html): Calculate overtime pay from your hourly rate, regular hours, overtime hours and multiplier.
 - [Savings Goal Calculator](https://toolzuma.com/savings-goal-calculator.html): Work out the monthly saving needed to reach a target amount by a deadline, with investment growth.
+- [Percentage Points Calculator](https://toolzuma.com/percentage-points-calculator.html): Work out the difference between two percentages in percentage points, and the relative percent change.
 
 ## Converters
 - [Minutes to Hours Converter](https://toolzuma.com/minutes-to-hours.html): Convert minutes to decimal hours and hours/minutes, or hours back to minutes.
@@ -160,6 +165,9 @@ Toolzuma is a collection of free online tools and calculators that run entirely 
 - [UUID Generator](https://toolzuma.com/uuid-generator.html): Generate random version 4 UUIDs (GUIDs) in bulk, in your browser.
 - [Regex Tester](https://toolzuma.com/regex-tester.html): Test a regular expression against your text and see every match, live, in your browser.
 - [Lottery Number Generator](https://toolzuma.com/lottery-number-generator.html): Generate random lucky numbers for Powerball, Mega Millions, EuroMillions or a 6-from-49 draw.
+- [Timestamp Converter](https://toolzuma.com/timestamp-converter.html): Convert a Unix timestamp to a readable UTC date and time, and a date back to a timestamp.
+- [Color Converter](https://toolzuma.com/color-converter.html): Convert a HEX colour to RGB and HSL values, with a live preview swatch.
+- [Binary to Text Converter](https://toolzuma.com/binary-to-text-converter.html): Convert binary (0s and 1s) to readable text, or text back to binary, byte by byte.
 
 ## Site pages
 - [About](https://toolzuma.com/about.html): what Toolzuma is and how the tools work
