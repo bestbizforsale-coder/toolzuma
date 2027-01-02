@@ -22,6 +22,8 @@ Toolzuma is a collection of free online tools and calculators that run entirely 
 - [Words to Pages Calculator](https://toolzuma.com/words-to-pages-calculator.html): Work out how many pages a word count makes, by spacing and page format.
 - [Text Compare](https://toolzuma.com/text-compare.html): Compare two texts line by line and see which lines match, differ or appear on only one side.
 - [Tweet Character Counter](https://toolzuma.com/tweet-character-counter.html): Count the characters in a post for X (Twitter): how many of the 280 you have used and how many remain.
+- [Lorem Ipsum Generator](https://toolzuma.com/lorem-ipsum-generator.html): Generate placeholder-text paragraphs with a fixed, reproducible output, plus paragraph, word and character counts.
+- [Pages to Words Calculator](https://toolzuma.com/pages-to-words-calculator.html): Convert pages into a word count: pages times words per page, with reading and speaking time for the result.
 
 ## Date & Time Calculators
 - [Age Calculator](https://toolzuma.com/age-calculator.html): Work out an exact age in years, months and days from a date of birth.
@@ -38,6 +40,7 @@ Toolzuma is a collection of free online tools and calculators that run entirely 
 - [Cat Age Calculator](https://toolzuma.com/cat-age-calculator.html): Convert a cat's age to human years with the modern 15-9-4 rule, plus its life stage.
 - [Date Calculator](https://toolzuma.com/date-calculator.html): Add or subtract days, weeks, months or years from a date and get the resulting date and weekday.
 - [Age Difference Calculator](https://toolzuma.com/age-difference-calculator.html): Work out the exact age gap between two people or dates, in years, months, days and total days.
+- [Countdown Timer](https://toolzuma.com/countdown-timer.html): Set a countdown in minutes and seconds and see the remaining time as a large MM:SS display with total seconds.
 
 ## Math Calculators
 - [Percentage Calculator](https://toolzuma.com/percentage-calculator.html): Calculate percentages three ways: part of a number, proportion, and change.
@@ -112,6 +115,7 @@ Toolzuma is a collection of free online tools and calculators that run entirely 
 - [Overtime Calculator](https://toolzuma.com/overtime-calculator.html): Calculate overtime pay from your hourly rate, regular hours, overtime hours and multiplier.
 - [Savings Goal Calculator](https://toolzuma.com/savings-goal-calculator.html): Work out the monthly saving needed to reach a target amount by a deadline, with investment growth.
 - [Percentage Points Calculator](https://toolzuma.com/percentage-points-calculator.html): Work out the difference between two percentages in percentage points, and the relative percent change.
+- [Median Calculator](https://toolzuma.com/median-calculator.html): Find the median of a list of numbers: the list sorted, the middle value, plus the mean and range for context.
 
 ## Converters
 - [Minutes to Hours Converter](https://toolzuma.com/minutes-to-hours.html): Convert minutes to decimal hours and hours/minutes, or hours back to minutes.
@@ -153,6 +157,7 @@ Toolzuma is a collection of free online tools and calculators that run entirely 
 - [Race Finish Time Calculator](https://toolzuma.com/race-finish-time-calculator.html): Predict your race finish time from your pace per kilometre: pick 5K, 10K, half marathon or marathon, or enter any distance.
 - [BMR Calculator](https://toolzuma.com/bmr-calculator.html): Calculate your basal metabolic rate with the Mifflin-St Jeor equation, plus sedentary maintenance calories.
 - [Walking Calories Calculator](https://toolzuma.com/walking-calories-calculator.html): Estimate calories burned walking from your weight, distance, time and pace, with a step count.
+- [Body Fat Calculator](https://toolzuma.com/body-fat-calculator.html): Estimate body fat percentage with the US Navy tape-measure method from height, waist, neck (and hip) measurements, plus fat and lean mass.
 
 ## Creator & Gaming Tools
 - [Minecraft Circle Generator](https://toolzuma.com/minecraft-circle-generator.html): Generate a block-by-block circle or disc for Minecraft, any diameter.
@@ -168,6 +173,9 @@ Toolzuma is a collection of free online tools and calculators that run entirely 
 - [Timestamp Converter](https://toolzuma.com/timestamp-converter.html): Convert a Unix timestamp to a readable UTC date and time, and a date back to a timestamp.
 - [Color Converter](https://toolzuma.com/color-converter.html): Convert a HEX colour to RGB and HSL values, with a live preview swatch.
 - [Binary to Text Converter](https://toolzuma.com/binary-to-text-converter.html): Convert binary (0s and 1s) to readable text, or text back to binary, byte by byte.
+- [Slug Generator](https://toolzuma.com/slug-generator.html): Turn a title or headline into a clean URL slug: lowercase, hyphens instead of spaces, punctuation removed.
+- [JSON to CSV Converter](https://toolzuma.com/json-to-csv-converter.html): Convert a JSON array of objects into CSV: keys become the header row, each object becomes a row, values quoted safely.
+- [Password Strength Checker](https://toolzuma.com/password-strength-checker.html): Check a password's strength locally: length, character classes, estimated entropy in bits and a plain strength label.
 
 ## Site pages
 - [About](https://toolzuma.com/about.html): what Toolzuma is and how the tools work
