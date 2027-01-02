@@ -24,6 +24,7 @@ Toolzuma is a collection of free online tools and calculators that run entirely 
 - [Tweet Character Counter](https://toolzuma.com/tweet-character-counter.html): Count the characters in a post for X (Twitter): how many of the 280 you have used and how many remain.
 - [Lorem Ipsum Generator](https://toolzuma.com/lorem-ipsum-generator.html): Generate placeholder-text paragraphs with a fixed, reproducible output, plus paragraph, word and character counts.
 - [Pages to Words Calculator](https://toolzuma.com/pages-to-words-calculator.html): Convert pages into a word count: pages times words per page, with reading and speaking time for the result.
+- [Remove Line Breaks](https://toolzuma.com/remove-line-breaks.html): Remove line breaks from pasted text, replacing each break with a single space, with original and result character counts and breaks removed.
 
 ## Date & Time Calculators
 - [Age Calculator](https://toolzuma.com/age-calculator.html): Work out an exact age in years, months and days from a date of birth.
@@ -41,6 +42,7 @@ Toolzuma is a collection of free online tools and calculators that run entirely 
 - [Date Calculator](https://toolzuma.com/date-calculator.html): Add or subtract days, weeks, months or years from a date and get the resulting date and weekday.
 - [Age Difference Calculator](https://toolzuma.com/age-difference-calculator.html): Work out the exact age gap between two people or dates, in years, months, days and total days.
 - [Countdown Timer](https://toolzuma.com/countdown-timer.html): Set a countdown in minutes and seconds and see the remaining time as a large MM:SS display with total seconds.
+- [Stopwatch](https://toolzuma.com/stopwatch.html): Time events with a stopwatch showing minutes, seconds and tenths, with start, pause, reset and a lap counter.
 
 ## Math Calculators
 - [Percentage Calculator](https://toolzuma.com/percentage-calculator.html): Calculate percentages three ways: part of a number, proportion, and change.
@@ -116,6 +118,8 @@ Toolzuma is a collection of free online tools and calculators that run entirely 
 - [Savings Goal Calculator](https://toolzuma.com/savings-goal-calculator.html): Work out the monthly saving needed to reach a target amount by a deadline, with investment growth.
 - [Percentage Points Calculator](https://toolzuma.com/percentage-points-calculator.html): Work out the difference between two percentages in percentage points, and the relative percent change.
 - [Median Calculator](https://toolzuma.com/median-calculator.html): Find the median of a list of numbers: the list sorted, the middle value, plus the mean and range for context.
+- [Number Sorter](https://toolzuma.com/number-sorter.html): Sort a list of numbers into ascending and descending order, with the count, smallest and largest values and the range.
+- [Percentage of a Number Calculator](https://toolzuma.com/percentage-of-number-calculator.html): Answer “what is X% of Y?” directly: the result, the remaining amount and the ratio, from a percent and a number.
 
 ## Converters
 - [Minutes to Hours Converter](https://toolzuma.com/minutes-to-hours.html): Convert minutes to decimal hours and hours/minutes, or hours back to minutes.
@@ -144,6 +148,7 @@ Toolzuma is a collection of free online tools and calculators that run entirely 
 - [Cumulative GPA Calculator](https://toolzuma.com/cumulative-gpa-calculator.html): Work out your new cumulative GPA after this semester, from your current GPA, credits and this semester's results.
 - [Grade Calculator](https://toolzuma.com/grade-calculator.html): Work out the grade you need on your final exam to hit your target course grade.
 - [CGPA to Percentage Converter](https://toolzuma.com/cgpa-to-percentage-converter.html): Convert a CGPA out of 10 to a percentage (x 9.5) and back, with the formula explained.
+- [Semester GPA Calculator](https://toolzuma.com/semester-gpa-calculator.html): Calculate the GPA for one semester from a list of letter grades and their credit hours, weighted by credits on the 4.0 scale.
 
 ## Fitness Calculators
 - [Calorie Deficit Calculator](https://toolzuma.com/calorie-deficit-calculator.html): Estimate daily calories for weight loss from your maintenance level and deficit.
@@ -158,6 +163,7 @@ Toolzuma is a collection of free online tools and calculators that run entirely 
 - [BMR Calculator](https://toolzuma.com/bmr-calculator.html): Calculate your basal metabolic rate with the Mifflin-St Jeor equation, plus sedentary maintenance calories.
 - [Walking Calories Calculator](https://toolzuma.com/walking-calories-calculator.html): Estimate calories burned walking from your weight, distance, time and pace, with a step count.
 - [Body Fat Calculator](https://toolzuma.com/body-fat-calculator.html): Estimate body fat percentage with the US Navy tape-measure method from height, waist, neck (and hip) measurements, plus fat and lean mass.
+- [Pace Converter](https://toolzuma.com/pace-converter.html): Convert a running pace between minutes per kilometre and minutes per mile, and into speed in km/h and mph.
 
 ## Creator & Gaming Tools
 - [Minecraft Circle Generator](https://toolzuma.com/minecraft-circle-generator.html): Generate a block-by-block circle or disc for Minecraft, any diameter.
@@ -176,6 +182,8 @@ Toolzuma is a collection of free online tools and calculators that run entirely 
 - [Slug Generator](https://toolzuma.com/slug-generator.html): Turn a title or headline into a clean URL slug: lowercase, hyphens instead of spaces, punctuation removed.
 - [JSON to CSV Converter](https://toolzuma.com/json-to-csv-converter.html): Convert a JSON array of objects into CSV: keys become the header row, each object becomes a row, values quoted safely.
 - [Password Strength Checker](https://toolzuma.com/password-strength-checker.html): Check a password's strength locally: length, character classes, estimated entropy in bits and a plain strength label.
+- [CSV to JSON Converter](https://toolzuma.com/csv-to-json-converter.html): Convert CSV into a JSON array of objects: the header row becomes the keys, quoted cells with commas are parsed correctly.
+- [Text to Binary Converter](https://toolzuma.com/text-to-binary-converter.html): Convert text into binary code: each character becomes its 8-bit binary byte, space-separated, with character, bit and byte counts.
 
 ## Site pages
 - [About](https://toolzuma.com/about.html): what Toolzuma is and how the tools work
